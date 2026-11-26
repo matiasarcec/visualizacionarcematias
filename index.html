@@ -16,6 +16,7 @@
             --bg-plate: #FAF9F5;
             --text-primary: #111111;
             --text-secondary: rgba(17, 17, 17, 0.72);
+            --hairline: rgba(17, 17, 17, 0.11);
             --pill-bg: rgba(255, 255, 255, 0.88);
             --pill-border: rgba(17, 17, 17, 0.22);
             --shadow-glow: rgba(250, 249, 245, 0.96);
@@ -25,6 +26,7 @@
             --bg-plate: #121110;
             --text-primary: #FAF6EE;
             --text-secondary: rgba(250, 246, 238, 0.72);
+            --hairline: rgba(250, 246, 238, 0.13);
             --pill-bg: rgba(24, 23, 21, 0.86);
             --pill-border: rgba(250, 246, 238, 0.24);
             --shadow-glow: rgba(18, 17, 16, 0.94);
@@ -144,31 +146,59 @@
             font-weight: 700;
         }
 
-        /* Desvanecimiento suave sin caja en la zona del texto de portada */
+        /* Navegación superior editorial (separada del bloque tipográfico inferior) */
+        .top-nav-link {
+            position: relative;
+            padding: 0.25rem 0.1rem;
+            color: var(--text-secondary);
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            transition: color 0.25s ease, opacity 0.25s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .top-nav-link:hover {
+            color: var(--text-primary);
+        }
+        .top-nav-link.is-active {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .top-nav-link.is-active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 1.5px;
+            background: var(--text-primary);
+            border-radius: 9999px;
+        }
+
+        /* Desvanecimiento sutil detrás del texto cuando es necesario */
         #introTextFade {
             position: fixed;
             inset: 0;
             z-index: 5;
             pointer-events: none;
-            opacity: 1;
+            opacity: 0.72;
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                         background 0.65s ease;
             background: radial-gradient(
-                ellipse 860px 410px at 10% 94%,
-                rgba(250, 249, 245, 0.98) 0%,
-                rgba(250, 249, 245, 0.96) 34%,
-                rgba(250, 249, 245, 0.82) 56%,
-                rgba(250, 249, 245, 0.36) 76%,
+                ellipse 680px 340px at 8% 95%,
+                rgba(250, 249, 245, 0.95) 0%,
+                rgba(250, 249, 245, 0.88) 38%,
+                rgba(250, 249, 245, 0.48) 68%,
                 rgba(250, 249, 245, 0) 100%
             );
         }
         body.theme-dark #introTextFade {
             background: radial-gradient(
-                ellipse 860px 410px at 10% 94%,
-                rgba(18, 17, 16, 0.98) 0%,
-                rgba(18, 17, 16, 0.96) 34%,
-                rgba(18, 17, 16, 0.82) 56%,
-                rgba(18, 17, 16, 0.36) 76%,
+                ellipse 680px 340px at 8% 95%,
+                rgba(18, 17, 16, 0.95) 0%,
+                rgba(18, 17, 16, 0.88) 38%,
+                rgba(18, 17, 16, 0.48) 68%,
                 rgba(18, 17, 16, 0) 100%
             );
         }
@@ -176,26 +206,34 @@
             opacity: 0;
         }
         #introTextFade.fade-soft {
-            opacity: 0.72;
+            opacity: 0.56;
         }
-        @media (max-width: 640px) {
+        @media (max-width: 767px) {
             #introTextFade {
                 background: radial-gradient(
-                    ellipse 125% 44% at 25% 96%,
+                    ellipse 130% 42% at 50% 98%,
                     rgba(250, 249, 245, 0.98) 0%,
-                    rgba(250, 249, 245, 0.94) 38%,
-                    rgba(250, 249, 245, 0.72) 64%,
+                    rgba(250, 249, 245, 0.92) 45%,
+                    rgba(250, 249, 245, 0.62) 72%,
                     rgba(250, 249, 245, 0) 100%
                 );
             }
             body.theme-dark #introTextFade {
                 background: radial-gradient(
-                    ellipse 125% 44% at 25% 96%,
+                    ellipse 130% 42% at 50% 98%,
                     rgba(18, 17, 16, 0.98) 0%,
-                    rgba(18, 17, 16, 0.94) 38%,
-                    rgba(18, 17, 16, 0.72) 64%,
+                    rgba(18, 17, 16, 0.92) 45%,
+                    rgba(18, 17, 16, 0.62) 72%,
                     rgba(18, 17, 16, 0) 100%
                 );
+            }
+            /* En móvil durante detalle, sube el bloque de texto para que nunca choque con los filtros */
+            body.stage-detail #bottomLeftBlock {
+                bottom: 7.4rem;
+            }
+            body.stage-detail #posterLine4,
+            body.stage-detail #posterLine5 {
+                display: none;
             }
         }
 
@@ -233,6 +271,32 @@
         .stage-fade-in {
             animation: smoothStageFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
+        /* Sección About: composición editorial limpia sin recuadros */
+        #aboutOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background-color: var(--bg-plate);
+            color: var(--text-primary);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.65s ease,
+                        color 0.65s ease;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        #aboutOverlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .editorial-rule {
+            border-top: 1px solid var(--hairline);
+        }
     </style>
 </head>
 <body class="w-screen h-screen overflow-hidden select-none">
@@ -243,11 +307,11 @@
     <div id="introTextFade"></div>
 
     <!-- ==========================================================================
-         ESQUINA SUPERIOR IZQUIERDA: EMBLEMA + CONTROLES PRINCIPALES
+         BARRA SUPERIOR: EMBLEMA + NAVEGACIÓN TERRITORIAL CENTRADA + ABOUT
          ========================================================================== -->
-    <div class="ui-corner top-6 left-7 sm:top-9 sm:left-12 flex flex-wrap items-center gap-3 sm:gap-4 poster-text">
+    <div class="ui-corner top-5 left-6 sm:top-8 sm:left-12 flex flex-wrap items-center gap-2.5 sm:gap-3.5 poster-text">
         <button onclick="handleTopEmblemClick()" class="interactive group focus:outline-none cursor-pointer" title="Cambiar etapa / Volver">
-            <svg id="harmonicEmblem" width="52" height="52" viewBox="-44 -44 88 88" class="overflow-visible transition-transform duration-500">
+            <svg id="harmonicEmblem" width="46" height="46" viewBox="-44 -44 88 88" class="overflow-visible transition-transform duration-500">
             </svg>
         </button>
 
@@ -261,11 +325,225 @@
         </button>
     </div>
 
+    <!-- Navegación territorial limpia centrada en el borde superior (fuera del bloque de texto) -->
+    <nav id="QuickPlaceNav" class="ui-corner hidden top-[4.5rem] lg:top-9 left-6 lg:left-1/2 lg:-translate-x-1/2 poster-text">
+        <div class="interactive flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <button onclick="goToStage('overview')" id="nav-overview" class="top-nav-link">
+                Total · 35
+            </button>
+            <button onclick="enterPlaceDetail('sotomayor')" id="nav-sotomayor" class="top-nav-link">
+                Sotomayor · 15
+            </button>
+            <button onclick="enterPlaceDetail('muelle')" id="nav-muelle" class="top-nav-link">
+                Muelle Prat · 15
+            </button>
+            <button onclick="enterPlaceDetail('muellemujer')" id="nav-muellemujer" class="top-nav-link">
+                Muelle de la Mujer · 3
+            </button>
+            <button onclick="enterPlaceDetail('plazamayo')" id="nav-plazamayo" class="top-nav-link">
+                Plaza de Mayo · 2
+            </button>
+        </div>
+    </nav>
+
+    <!-- ESQUINA SUPERIOR DERECHA: SECCIÓN ABOUT -->
+    <div class="ui-corner top-5 right-6 sm:top-8 sm:right-12 flex items-center gap-3 poster-text">
+        <button id="aboutBtn" onclick="toggleAbout(true)" class="interactive theme-pill">
+            About
+        </button>
+    </div>
+
+    <!-- ==========================================================================
+         SECCIÓN ABOUT: ORIGEN DE LA IDEA (DISEÑO TIPOGRÁFICO SIN RECUADROS)
+         ========================================================================== -->
+    <section id="aboutOverlay" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" class="select-text">
+        <div class="min-h-full w-full px-6 sm:px-12 py-6 sm:py-8 flex flex-col justify-between gap-12">
+            <!-- Barra superior minimalista dentro de About -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="toggleAbout(false)" class="theme-pill">
+                    ← Volver a la visualización
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="togglePlateTheme()" class="theme-pill">
+                        <span id="aboutThemeDot" class="w-2 h-2 rounded-full bg-[#111111]"></span>
+                        <span id="aboutThemeLabel">Fondo: Blanco</span>
+                    </button>
+                    <button onclick="toggleAbout(false)" class="theme-pill">
+                        Cerrar ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenido editorial principal -->
+            <article class="w-full max-w-3xl mx-auto space-y-10 py-2">
+                <header class="space-y-3">
+                    <div class="text-[10.5px] font-semibold uppercase tracking-[0.18em] opacity-55">
+                        Sobre el proyecto · Grupo 2
+                    </div>
+                    <h1 id="aboutTitle" class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12]">
+                        Percepción Sonora
+                    </h1>
+                    <p class="balanced-line text-sm sm:text-base font-medium opacity-75 max-w-2xl">
+                        Visualización de datos de percepción sonora en espacios públicos de Valparaíso y Buenos Aires.
+                    </p>
+                </header>
+
+                <div class="space-y-6 text-[13.5px] sm:text-[15px] leading-[1.78] font-normal opacity-85 max-w-2xl">
+                    <p class="balanced-line">
+                        Esta visualización nace de los experimentos acústicos de Ernst Chladni, donde la vibración de una placa ordena granos de arena en líneas geométricas. Aquí ese fenómeno funciona como metáfora visual: no busca medir decibeles de laboratorio, sino dar forma material a lo que las personas escuchan en la calle.
+                    </p>
+                    <p class="balanced-line">
+                        El trabajo reúne 35 fichas de percepción sonora levantadas en terreno por el Grupo 2 en cuatro espacios públicos: Plaza Sotomayor y Muelle Prat en Valparaíso, junto con el Muelle de la Mujer y Plaza de Mayo en Buenos Aires.
+                    </p>
+                    <p class="balanced-line">
+                        Cada variable del registro controla un único rasgo de la arena: la fuente escuchada define el patrón geométrico, el nivel percibido ajusta su subdivisión y la cantidad de respuestas determina el grosor del trazo. Al superponer las ondas aparece la huella sonora propia de cada lugar.
+                    </p>
+                </div>
+
+                <!-- Referencias visuales de las ondas de Chladni, Hz y porqué de cada pictograma (sin recuadros) -->
+                <div class="editorial-rule space-y-8 pt-10">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-[10.5px] font-semibold uppercase tracking-[0.16em] opacity-55">
+                                Referencia de ondas de Chladni · Frecuencias y asignación
+                            </div>
+                            <p class="text-[12.5px] sm:text-[13.5px] opacity-70">
+                                Cada figura responde a la banda de frecuencias y al carácter físico de su fuente sonora.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="setAboutRefRing(1)" id="aboutRing-1" class="ring-pill">Onda Baja</button>
+                            <button onclick="setAboutRefRing(2)" id="aboutRing-2" class="ring-pill active">Onda Media</button>
+                            <button onclick="setAboutRefRing(3)" id="aboutRing-3" class="ring-pill">Onda Alta</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-10 pt-2">
+                        <!-- 1. Tránsito -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-9">
+                            <div class="shrink-0 flex flex-col items-center gap-2">
+                                <canvas id="aboutPlate-transito" class="w-[132px] h-[132px] block"></canvas>
+                                <span id="aboutModeTag-transito" class="text-[10px] font-semibold tracking-[0.06em] opacity-60">
+                                    Modo (2, 4)
+                                </span>
+                            </div>
+                            <div class="space-y-2 max-w-xl">
+                                <div class="flex items-center gap-2.5 text-[#D97706]">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#D97706] shrink-0"></span>
+                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 13l1.8-5h10.4L19 13"/>
+                                        <rect x="3" y="13" width="18" height="4.2" rx="1.4"/>
+                                        <circle cx="7.2" cy="18.2" r="1.5"/>
+                                        <circle cx="16.8" cy="18.2" r="1.5"/>
+                                    </svg>
+                                    <h2 class="text-sm sm:text-[16px] font-bold tracking-[-0.01em]">Tránsito · Cuadrícula Vial</h2>
+                                </div>
+                                <div id="aboutHz-transito" class="text-[11.5px] sm:text-[12px] font-semibold opacity-65">
+                                    106 – 195 Hz · Registro grave · Onda de Chladni simétrica (2, 4)
+                                </div>
+                                <p class="balanced-line text-[13px] sm:text-[14px] leading-[1.72] opacity-85">
+                                    Los motores, la rodadura y el flujo vehicular producen vibraciones graves y constantes. Se asignó el modo de Chladni simétrico ortogonal porque organiza la arena en una retícula regular que remite a calles, cruces y tráfico continuo.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Obras -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-9">
+                            <div class="shrink-0 flex flex-col items-center gap-2">
+                                <canvas id="aboutPlate-obras" class="w-[132px] h-[132px] block"></canvas>
+                                <span id="aboutModeTag-obras" class="text-[10px] font-semibold tracking-[0.06em] opacity-60">
+                                    7 rayos · 2.65 anillos
+                                </span>
+                            </div>
+                            <div class="space-y-2 max-w-xl">
+                                <div class="flex items-center gap-2.5 text-[#EA580C]">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#EA580C] shrink-0"></span>
+                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14.5 4.5l5 5-2.3 2.3-5-5 2.3-2.3z"/>
+                                        <path d="M12.2 6.8L10.5 5.1c-1-1-2.5-1-3.5 0"/>
+                                        <path d="M4.5 19.5l9.2-9.2"/>
+                                    </svg>
+                                    <h2 class="text-sm sm:text-[16px] font-bold tracking-[-0.01em]">Obras · Estrella Radial de Impacto</h2>
+                                </div>
+                                <div id="aboutHz-obras" class="text-[11.5px] sm:text-[12px] font-semibold opacity-65">
+                                    239 – 442 Hz · Registro medio-agudo percusivo · Onda de Chladni radial
+                                </div>
+                                <p class="balanced-line text-[13px] sm:text-[14px] leading-[1.72] opacity-85">
+                                    Martilleos, herramientas y golpes metálicos irrumpen con impulsos secos y direccionales. Se asignó el modo de Chladni radial porque proyecta rayos agudos y anillos expansivos que traducen el choque mecánico desde el centro hacia afuera.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Personas -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-9">
+                            <div class="shrink-0 flex flex-col items-center gap-2">
+                                <canvas id="aboutPlate-personas" class="w-[132px] h-[132px] block"></canvas>
+                                <span id="aboutModeTag-personas" class="text-[10px] font-semibold tracking-[0.06em] opacity-60">
+                                    Modo (1.5, 1.65)
+                                </span>
+                            </div>
+                            <div class="space-y-2 max-w-xl">
+                                <div class="flex items-center gap-2.5 text-[#0284C7]">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7] shrink-0"></span>
+                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="7.5" r="3.2"/>
+                                        <path d="M6 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>
+                                    </svg>
+                                    <h2 class="text-sm sm:text-[16px] font-bold tracking-[-0.01em]">Personas · Arcos Vocales Enfrentados</h2>
+                                </div>
+                                <div id="aboutHz-personas" class="text-[11.5px] sm:text-[12px] font-semibold opacity-65">
+                                    191 – 368 Hz · Registro medio vocal · Onda de Chladni antisimétrica
+                                </div>
+                                <p class="balanced-line text-[13px] sm:text-[14px] leading-[1.72] opacity-85">
+                                    Las conversaciones y el murmullo colectivo se ubican en la banda media fundamental de la voz humana. Se asignó el modo antisimétrico porque dibuja frentes curvos enfrentados en torno a un eje central, evocando el diálogo y el encuentro.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Naturaleza -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-9">
+                            <div class="shrink-0 flex flex-col items-center gap-2">
+                                <canvas id="aboutPlate-naturaleza" class="w-[132px] h-[132px] block"></canvas>
+                                <span id="aboutModeTag-naturaleza" class="text-[10px] font-semibold tracking-[0.06em] opacity-60">
+                                    4 pétalos · armónico 3.1
+                                </span>
+                            </div>
+                            <div class="space-y-2 max-w-xl">
+                                <div class="flex items-center gap-2.5 text-[#16A34A]">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#16A34A] shrink-0"></span>
+                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16.5 8.5c1.5 0 2.5 1 2.5 2.3 0 3.2-3 6.2-7.5 6.2-2.8 0-5-.8-7.5-2.2l3.8-2.2"/>
+                                        <path d="M19 10l2.2.7-2.2.8"/>
+                                        <path d="M16.5 8.5c-1.8 0-3.2 1.2-4.2 2.8L7.2 5.2c-.3 2.8.8 5.4 3.1 7.2"/>
+                                        <circle cx="16.8" cy="10.2" r="0.6" fill="currentColor" stroke="none"/>
+                                    </svg>
+                                    <h2 class="text-sm sm:text-[16px] font-bold tracking-[-0.01em]">Naturaleza · Roseta Orgánica</h2>
+                                </div>
+                                <div id="aboutHz-naturaleza" class="text-[11.5px] sm:text-[12px] font-semibold opacity-65">
+                                    440 – 881 Hz · Registro agudo envolvente · Onda de Chladni lobular
+                                </div>
+                                <p class="balanced-line text-[13px] sm:text-[14px] leading-[1.72] opacity-85">
+                                    El viento, el borde costero y el canto de las aves ocupan frecuencias más altas y abiertas. Se asignó el modo lobular de pétalos porque sus curvas continuas rompen la rigidez urbana y representan un paisaje sonoro orgánico y fluido.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Pie tipográfico sobrio -->
+            <footer class="text-[11px] font-medium opacity-55 tracking-[0.02em] max-w-3xl w-full mx-auto">
+                Proyecto de Visualización · Grupo 2 · 35 fichas de terreno
+            </footer>
+        </div>
+    </section>
+
     <!-- ==========================================================================
          CONTROLES DE LA SECCIÓN PREVIA: CATÁLOGO DE ONDAS POR PICTOGRAMA
+         Alineados a la misma línea base que el bloque tipográfico izquierdo
          ========================================================================== -->
-    <div id="pictogramCatalogControls" class="ui-corner bottom-6 sm:bottom-8 right-7 sm:right-12 hidden flex-col items-end gap-3 poster-text">
-        <div class="interactive flex flex-wrap items-center gap-2">
+    <div id="pictogramCatalogControls" class="ui-corner bottom-6 sm:bottom-10 right-6 sm:right-12 hidden flex-col items-end gap-3 poster-text">
+        <div class="interactive flex flex-wrap justify-end items-center gap-2">
             <button onclick="setCatalogRingLevel(1)" id="catRing-1" class="ring-pill">
                 Onda Baja
             </button>
@@ -282,10 +560,9 @@
     </div>
 
     <!-- ==========================================================================
-         CONTROLES CENTRADOS DEBAJO DEL CÍRCULO (65% X) EN VISTA DE DETALLE
+         CONTROLES CENTRADOS DEBAJO DEL CÍRCULO (64% X EN DESKTOP) EN VISTA DE DETALLE
          ========================================================================== -->
-    <div id="detailFiltersCorner" class="ui-corner bottom-5 sm:bottom-7 left-1/2 sm:left-[65%] -translate-x-1/2 hidden flex-col items-center gap-3 poster-text w-max max-w-[95vw]">
-        <!-- Fila 1: Los 4 Pictogramas limpios sin cajas ni recuadros -->
+    <div id="detailFiltersCorner" class="ui-corner bottom-4 sm:bottom-9 left-1/2 md:left-[64%] -translate-x-1/2 hidden flex-col items-center gap-2.5 sm:gap-3 poster-text w-max max-w-[94vw]">
         <div class="interactive flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
             <!-- 1. Tránsito (Auto) -->
             <button onclick="setWaveFilter(activeWaveFilter === 'transito' ? 'todas' : 'transito')" id="wf-transito" class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold tracking-[0.01em] text-[#D97706] transition-all hover:scale-105 focus:outline-none cursor-pointer">
@@ -363,46 +640,32 @@
 
     <!-- ==========================================================================
          ESQUINA INFERIOR IZQUIERDA
-         Navegación limpia con todos los lugares + Bloque tipográfico principal
+         Bloque tipográfico editorial limpio con amplio aire visual
          ========================================================================== -->
-    <div id="bottomLeftBlock" class="ui-corner bottom-7 left-7 sm:bottom-10 sm:left-12 max-w-[calc(100vw-3.5rem)] sm:max-w-[540px] lg:max-w-[600px] poster-text transition-all duration-700 ease-out">
+    <div id="bottomLeftBlock" class="ui-corner bottom-6 left-6 sm:bottom-10 sm:left-12 max-w-[calc(100vw-3rem)] sm:max-w-[390px] lg:max-w-[430px] poster-text transition-all duration-700 ease-out">
 
-        <!-- Navegación de etapas y lugares (sin botón de 4 Pictogramas) -->
-        <nav id="QuickPlaceNav" class="interactive hidden mb-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-medium tracking-[0.02em] opacity-85">
-            <button onclick="goToStage('overview')" id="nav-overview" class="hover:opacity-100 hover:underline transition-all cursor-pointer whitespace-nowrap">
-                Total Fichas · 35
-            </button>
-            <button onclick="enterPlaceDetail('sotomayor')" id="nav-sotomayor" class="hover:opacity-100 hover:underline transition-all cursor-pointer whitespace-nowrap">
-                Sotomayor · 15
-            </button>
-            <button onclick="enterPlaceDetail('muelle')" id="nav-muelle" class="hover:opacity-100 hover:underline transition-all cursor-pointer whitespace-nowrap">
-                Muelle Prat · 15
-            </button>
-            <button onclick="enterPlaceDetail('muellemujer')" id="nav-muellemujer" class="hover:opacity-100 hover:underline transition-all cursor-pointer whitespace-nowrap">
-                Muelle de la Mujer · 3
-            </button>
-            <button onclick="enterPlaceDetail('plazamayo')" id="nav-plazamayo" class="hover:opacity-100 hover:underline transition-all cursor-pointer whitespace-nowrap">
-                Plaza de Mayo · 2
-            </button>
-        </nav>
-
-        <!-- Contenedor libre sin caja (el fondo se desvanece suavemente detrás) -->
+        <!-- Contenedor libre sin caja -->
         <div id="posterTextCard" class="transition-all duration-500">
-            <!-- Bloque principal de 5 líneas con jerarquía Montserrat y sin palabras sueltas -->
+            <!-- Indicador discreto de sección / etapa -->
+            <div id="posterEyebrow" class="text-[10px] font-semibold uppercase tracking-[0.18em] opacity-55 mb-2">
+                00 · Valparaíso y Buenos Aires
+            </div>
+
+            <!-- Bloque principal de 5 líneas con jerarquía Montserrat equilibrada -->
             <div class="space-y-1.5">
-                <div id="posterLine1" class="balanced-line text-xl sm:text-[27px] font-bold leading-tight">
+                <div id="posterLine1" class="balanced-line text-xl sm:text-[28px] font-bold leading-[1.16] tracking-[-0.02em]">
                     Percepción Sonora
                 </div>
-                <div id="posterLine2" class="balanced-line text-[13.5px] sm:text-[16.5px] font-semibold opacity-95">
+                <div id="posterLine2" class="balanced-line text-[13px] sm:text-[15.5px] font-semibold opacity-92 pt-0.5">
                     Visualización de datos sonoros · Valparaíso y Buenos Aires
                 </div>
-                <div id="posterLine3" class="balanced-line text-xs sm:text-[14px] font-normal opacity-85">
+                <div id="posterLine3" class="balanced-line text-xs sm:text-[13.5px] font-normal opacity-80">
                     Plaza Sotomayor · Muelle Prat · Muelle de la Mujer · Plaza de Mayo
                 </div>
-                <div id="posterLine4" class="balanced-line text-xs sm:text-[14px] font-normal opacity-80">
+                <div id="posterLine4" class="balanced-line text-xs sm:text-[13.5px] font-normal opacity-75">
                     35 fichas de terreno · 4 fuentes sonoras en arena
                 </div>
-                <div id="posterLine5" class="balanced-line text-xs sm:text-[13.5px] font-normal opacity-75">
+                <div id="posterLine5" class="balanced-line text-xs sm:text-[13px] font-normal opacity-68">
                     Forma por tipo de sonido · grosor por cantidad de respuestas
                 </div>
             </div>
@@ -482,12 +745,19 @@
             naturaleza: [440, 650, 881]
         };
 
+        const ABOUT_REGISTER_NOTES = {
+            transito: 'Registro grave continuo',
+            obras: 'Registro medio-agudo percusivo',
+            personas: 'Registro medio vocal',
+            naturaleza: 'Registro agudo envolvente'
+        };
+
         function computeFichaHz(waveKey, ringLevel, freqMod) {
             const idx = Math.min(3, Math.max(1, ringLevel || 2)) - 1;
             return Math.round(HZ_BASE[waveKey][idx] * (freqMod || 1));
         }
 
-        // 35 Fichas levantadas en terreno (Valparaíso y Buenos Aires) con su frecuencia por ficha
+        // 35 Fichas levantadas en terreno (Valparaíso y Buenos Aires)
         const PLACES_DATA = {
             sotomayor: {
                 id: 'sotomayor',
@@ -570,33 +840,36 @@
             return person && hasRealHz(person.hz) ? person.hz : null;
         }
 
-        function getWaveRingHzAvg(waveKey, ringLevel) {
-            const byRing = globalHzByWaveRing[waveKey] && globalHzByWaveRing[waveKey][ringLevel];
-            if (byRing && byRing.count > 0) return byRing.avg;
-            const byWave = globalHzByWave[waveKey];
-            return byWave && byWave.count > 0 ? byWave.avg : null;
-        }
-
-        function getWaveRingFichaCount(waveKey, ringLevel) {
+        function computeSubsetHzStats(peopleList) {
+            if (!peopleList || peopleList.length === 0) {
+                return { avg: null, min: null, max: null, count: 0 };
+            }
+            let sum = 0;
+            let min = Infinity;
+            let max = -Infinity;
             let count = 0;
-            Object.keys(PLACES_DATA).forEach(pKey => {
-                PLACES_DATA[pKey].people.forEach(p => {
-                    if (p.wave === waveKey && p.ring === Number(ringLevel)) count++;
-                });
+            peopleList.forEach(p => {
+                const hz = getFichaHz(p);
+                if (hz !== null) {
+                    sum += hz;
+                    if (hz < min) min = hz;
+                    if (hz > max) max = hz;
+                    count++;
+                }
             });
-            return count;
+            if (count === 0) return { avg: null, min: null, max: null, count: 0 };
+            return {
+                avg: Math.round(sum / count),
+                min,
+                max,
+                count
+            };
         }
 
-        function getHzBandLabel(waveKey) {
-            const st = globalHzByWave[waveKey];
-            if (!st || st.count === 0) return null;
-            return st.min === st.max ? `${st.min} Hz` : `${st.min}–${st.max} Hz`;
-        }
-
-        function getRingHzRangeLabel(ringLevel) {
-            const st = globalHzByRing[ringLevel];
-            if (!st || st.count === 0) return null;
-            return st.min === st.max ? `${st.min} Hz` : `${st.min}–${st.max} Hz`;
+        function easeInOutCubic(t) {
+            return t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
         }
 
         /**
@@ -626,25 +899,55 @@
 
         let simTime = 0;
         let stageRevealAlpha = 1;
-        let introSettleFrames = 0;
+        let isAboutOpen = false;
+        let aboutRefRing = 2;
 
-        // Animación de entrada por cúmulo de arena -> formación de onda (Pictogramas y Total)
+        // Control de asentamiento: una vez formada la figura, los granos permanecen en su lugar sin deformarla
+        let settleFramesLeft = 0;
+
+        // Animaciones diferenciadas por etapa:
+        // - 'prismSplit' (Pictogramas): separación espectral escalonada izquierda → derecha en cintas armónicas
+        // - 'centerFade' (Total): emanación suave y desvanecida desde el centro hacia los cuatro territorios
         let stageAnimActive = false;
         let stageAnimTime = 0;
-        const STAGE_ANIM_DURATION = 2.55; // segundos
+        let stageAnimMode = 'prismSplit';
+        let stageAnimDuration = 1.65;
+        let prismFromIntro = false;
 
-        // Alta densidad de partículas para portada rica y tupida de arena (46.000 granos)
-        const MAX_PARTICLES = 46000;
+        // Opacidades y progreso independientes para cada coreografía
+        const pictoPlateAlphas = [1, 1, 1, 1];
+        let overviewHubAlpha = 1;
+        let overviewRayProgress = 1;
+        let overviewZonesAlpha = 1;
+        let overviewSandAlpha = 1;
+
+        // Transición suave entre filtros / niveles llenando el 100% de la esfera
+        let morphAnimActive = false;
+        let morphAnimTime = 0;
+        const MORPH_ANIM_DURATION = 0.62;
+
+        // Animación de superposición progresiva de ondas al ingresar al detalle de un lugar
+        let detailLayerAnimActive = false;
+        let detailLayerAnimTime = 0;
+        let detailLayerWaves = [];
+        const DETAIL_LAYER_STAGGER = 0.62;
+        const DETAIL_LAYER_FADE = 0.72;
+        const DETAIL_LAYER_BLEND = 0.85;
+
+        const MAX_PARTICLES = 24000;
         let activeParticleCount = 0;
 
         const px = new Float32Array(MAX_PARTICLES);
         const py = new Float32Array(MAX_PARTICLES);
         const vx = new Float32Array(MAX_PARTICLES);
         const vy = new Float32Array(MAX_PARTICLES);
-        const pAnimStartX = new Float32Array(MAX_PARTICLES);
-        const pAnimStartY = new Float32Array(MAX_PARTICLES);
-        const pHeapAng = new Float32Array(MAX_PARTICLES);
-        const pHeapRad = new Float32Array(MAX_PARTICLES);
+        const pStartX = new Float32Array(MAX_PARTICLES);
+        const pStartY = new Float32Array(MAX_PARTICLES);
+        const pHeapX = new Float32Array(MAX_PARTICLES);
+        const pHeapY = new Float32Array(MAX_PARTICLES);
+        const pTargetX = new Float32Array(MAX_PARTICLES);
+        const pTargetY = new Float32Array(MAX_PARTICLES);
+
         const pZoneAssign = new Uint8Array(MAX_PARTICLES);
         const pWaveColor = new Uint8Array(MAX_PARTICLES);
         const pRingLevel = new Uint8Array(MAX_PARTICLES);
@@ -655,156 +958,32 @@
         const pSize = new Float32Array(MAX_PARTICLES);
         const pHzScale = new Float32Array(MAX_PARTICLES);
 
-        // Grilla precalculada de alta velocidad para evaluar el campo de portada con 46.000 granos a 60 FPS
-        const INTRO_GRID_N = 160;
-        const INTRO_GRID_EXTENT = 3.2;
-        const introFieldVal = new Float32Array(4 * 3 * INTRO_GRID_N * INTRO_GRID_N);
-        const introFieldGx = new Float32Array(4 * 3 * INTRO_GRID_N * INTRO_GRID_N);
-        const introFieldGy = new Float32Array(4 * 3 * INTRO_GRID_N * INTRO_GRID_N);
-
         const placeHarmonicSummary = {};
         let globalTotalSurveys = 0;
         let globalWaveCounts = { transito: 0, obras: 0, personas: 0, naturaleza: 0 };
 
         /**
          * ============================================================================
-         * 3. ECUACIONES DIFERENCIADAS DE ONDAS POR PICTOGRAMA
-         * ============================================================================
-         */
-        function evaluateBourkeChladniMode(waveKey, ringLevel, nx, ny) {
-            const ring = ringLevel || 2;
-            const r = Math.hypot(nx, ny);
-            const theta = Math.atan2(ny, nx);
-
-            if (waveKey === 'transito') {
-                // Onda simétrica (n, m): Cuadrícula Vial · Calles y Cruces
-                const n = ring === 1 ? 1.0 : (ring === 2 ? 2.0 : 3.0);
-                const m = ring === 1 ? 3.0 : (ring === 2 ? 4.0 : 5.0);
-                return 0.5 * (
-                    Math.cos(n * Math.PI * nx) * Math.cos(m * Math.PI * ny) +
-                    Math.cos(m * Math.PI * nx) * Math.cos(n * Math.PI * ny)
-                );
-            }
-
-            if (waveKey === 'obras') {
-                // Onda radial: Estrella Radial de Impacto y Choque (suavizada en el centro)
-                const rays = ring === 1 ? 5 : (ring === 2 ? 7 : 9);
-                const shockRings = ring === 1 ? 1.5 : (ring === 2 ? 2.5 : 3.5);
-                const centerSmooth = Math.tanh(r * 7.5);
-                return centerSmooth * Math.cos(rays * theta) * Math.cos(shockRings * Math.PI * r);
-            }
-
-            if (waveKey === 'personas') {
-                // Onda antisimétrica: Arcos Vocales Enfrentados · Diálogo
-                const freqX = ring === 1 ? 1.0 : (ring === 2 ? 1.5 : 2.0);
-                const freqY = ring === 1 ? 1.15 : (ring === 2 ? 1.65 : 2.15);
-                return (
-                    Math.sin(freqX * Math.PI * nx) * Math.cos(freqY * Math.PI * ny * 0.72) -
-                    0.52 * Math.sin((freqX + 1.0) * Math.PI * nx * 0.82)
-                );
-            }
-
-            // Naturaleza: Onda lobular (4 pétalos): Roseta Orgánica de Pétalos y Olas
-            const radialHarmonic = ring === 1 ? 2.1 : (ring === 2 ? 3.1 : 4.2);
-            const petalMod = ring === 1 ? 0.58 : (ring === 2 ? 0.65 : 0.72);
-            return Math.sin(radialHarmonic * Math.PI * r + petalMod * Math.cos(4.0 * theta));
-        }
-
-        // Nombre limpio de la onda y sus parámetros
-        function getChladniModeName(waveKey, ringLevel) {
-            const ring = ringLevel || 2;
-            if (waveKey === 'transito') {
-                const n = ring === 1 ? 1 : (ring === 2 ? 2 : 3);
-                const m = ring === 1 ? 3 : (ring === 2 ? 4 : 5);
-                return `Onda simétrica ${n}, ${m}`;
-            }
-            if (waveKey === 'obras') {
-                const rays = ring === 1 ? 5 : (ring === 2 ? 7 : 9);
-                const shockRings = ring === 1 ? 1.5 : (ring === 2 ? 2.5 : 3.5);
-                return `Onda radial · ${rays} rayos y ${shockRings} anillos`;
-            }
-            if (waveKey === 'personas') {
-                const freqX = ring === 1 ? 1.0 : (ring === 2 ? 1.5 : 2.0);
-                const freqY = ring === 1 ? 1.15 : (ring === 2 ? 1.65 : 2.15);
-                return `Onda antisimétrica ${freqX.toFixed(1)}, ${freqY.toFixed(2)}`;
-            }
-            const radialHarmonic = ring === 1 ? 2.1 : (ring === 2 ? 3.1 : 4.2);
-            return `Onda lobular · 4 pétalos, armónico ${radialHarmonic.toFixed(1)}`;
-        }
-
-        // Campo abierto de portada: fusión armónica continua de las 4 ondas ponderada por las 35 fichas
-        function evaluateIntroFieldWave(nx, ny, ownWaveKey, ownRing) {
-            let sum = 0;
-            let weightSum = 0;
-            WAVE_KEYS.forEach(wKey => {
-                const w = Math.pow(Math.max(1, globalWaveCounts[wKey]), 1.25);
-                sum += evaluateBourkeChladniMode(wKey, 2, nx, ny) * w;
-                weightSum += w;
-            });
-            const fused = sum / Math.max(1, weightSum);
-            const own = evaluateBourkeChladniMode(ownWaveKey, ownRing, nx, ny);
-            return fused * 0.54 + own * 0.46;
-        }
-
-        // Onda superpuesta para cada lugar (ponderada por cantidad de respuestas)
-        function evaluateZoneTotalWave(nx, ny, zoneKey, ownWaveKey, ownRing, ringFilter) {
-            const summary = placeHarmonicSummary[zoneKey];
-            if (!summary || summary.total === 0) {
-                return evaluateBourkeChladniMode(ownWaveKey, ownRing, nx, ny);
-            }
-
-            const effectiveRing = (ringFilter && ringFilter !== 'todos') ? Number(ringFilter) : ownRing;
-            let superposed = 0;
-            WAVE_KEYS.forEach(wKey => {
-                const weight = summary.waveWeights[wKey] || 0;
-                if (weight > 0.001) {
-                    const avgRing = (ringFilter && ringFilter !== 'todos') ? Number(ringFilter) : 2;
-                    superposed += evaluateBourkeChladniMode(wKey, avgRing, nx, ny) * weight;
-                }
-            });
-
-            const own = evaluateBourkeChladniMode(ownWaveKey, effectiveRing, nx, ny);
-            return superposed * 0.56 + own * 0.44;
-        }
-
-        /**
-         * ============================================================================
-         * 4. RESÚMENES ESTADÍSTICOS POR LUGAR Y GLOBAL (INCLUYENDO HZ DE LAS FICHAS)
+         * 3. RESÚMENES ESTADÍSTICOS POR LUGAR Y GLOBAL
          * ============================================================================
          */
         function precomputeFixedSummaries() {
             globalTotalSurveys = 0;
             globalWaveCounts = { transito: 0, obras: 0, personas: 0, naturaleza: 0 };
 
-            const allHz = [];
-            const hzBucketsWave = { transito: [], obras: [], personas: [], naturaleza: [] };
-            const hzBucketsRing = { 1: [], 2: [], 3: [] };
-            const hzBucketsWaveRing = {
-                transito: { 1: [], 2: [], 3: [] },
-                obras: { 1: [], 2: [], 3: [] },
-                personas: { 1: [], 2: [], 3: [] },
-                naturaleza: { 1: [], 2: [], 3: [] }
-            };
+            const allPeople = [];
 
             Object.keys(PLACES_DATA).forEach(key => {
                 const people = PLACES_DATA[key].people;
                 const waveCounts = { transito: 0, obras: 0, personas: 0, naturaleza: 0 };
                 const ringCounts = { 1: 0, 2: 0, 3: 0 };
-                const placeHzVals = [];
 
                 people.forEach(p => {
                     p.hz = computeFichaHz(p.wave, p.ring, p.freqMod);
+                    allPeople.push(p);
                     waveCounts[p.wave] = (waveCounts[p.wave] || 0) + 1;
                     ringCounts[p.ring] = (ringCounts[p.ring] || 0) + 1;
                     globalWaveCounts[p.wave] = (globalWaveCounts[p.wave] || 0) + 1;
-
-                    if (hasRealHz(p.hz)) {
-                        placeHzVals.push(p.hz);
-                        allHz.push(p.hz);
-                        hzBucketsWave[p.wave].push(p.hz);
-                        hzBucketsRing[p.ring].push(p.hz);
-                        hzBucketsWaveRing[p.wave][p.ring].push(p.hz);
-                    }
                 });
 
                 let dominantWave = 'transito';
@@ -828,11 +1007,7 @@
                     waveWeights[wKey] = sumPow > 0 ? waveWeights[wKey] / sumPow : 0.25;
                 });
 
-                const avgHz = placeHzVals.length
-                    ? Math.round(placeHzVals.reduce((a, b) => a + b, 0) / placeHzVals.length)
-                    : null;
-                const minHz = placeHzVals.length ? Math.min(...placeHzVals) : null;
-                const maxHz = placeHzVals.length ? Math.max(...placeHzVals) : null;
+                const hzStats = computeSubsetHzStats(people);
 
                 placeHarmonicSummary[key] = {
                     total,
@@ -841,114 +1016,213 @@
                     dominantWave,
                     maxCount: Math.max(1, maxCount),
                     waveWeights,
-                    avgHz,
-                    minHz,
-                    maxHz,
-                    hzCount: placeHzVals.length
+                    hzStats
                 };
 
                 globalTotalSurveys += total;
             });
 
-            function summarizeHzArray(arr) {
-                if (!arr || arr.length === 0) return { avg: null, min: null, max: null, count: 0 };
-                const sum = arr.reduce((a, b) => a + b, 0);
-                return {
-                    avg: Math.round(sum / arr.length),
-                    min: Math.min(...arr),
-                    max: Math.max(...arr),
-                    count: arr.length
-                };
-            }
-
-            globalHzOverall = summarizeHzArray(allHz);
+            globalHzOverall = computeSubsetHzStats(allPeople);
 
             WAVE_KEYS.forEach(wKey => {
-                globalHzByWave[wKey] = summarizeHzArray(hzBucketsWave[wKey]);
-                globalHzByWaveRing[wKey] = {
-                    1: summarizeHzArray(hzBucketsWaveRing[wKey][1]),
-                    2: summarizeHzArray(hzBucketsWaveRing[wKey][2]),
-                    3: summarizeHzArray(hzBucketsWaveRing[wKey][3])
-                };
+                globalHzByWave[wKey] = computeSubsetHzStats(allPeople.filter(p => p.wave === wKey));
+                globalHzByWaveRing[wKey] = {};
+                [1, 2, 3].forEach(r => {
+                    globalHzByWaveRing[wKey][r] = computeSubsetHzStats(
+                        allPeople.filter(p => p.wave === wKey && p.ring === r)
+                    );
+                });
             });
 
             [1, 2, 3].forEach(r => {
-                globalHzByRing[r] = summarizeHzArray(hzBucketsRing[r]);
+                globalHzByRing[r] = computeSubsetHzStats(allPeople.filter(p => p.ring === r));
             });
-
-            precomputeIntroFieldGrids();
-        }
-
-        // Precalcula valor y gradiente de las 12 combinaciones (4 pictogramas × 3 ondas) para el fondo de portada
-        function precomputeIntroFieldGrids() {
-            const N = INTRO_GRID_N;
-            const ext = INTRO_GRID_EXTENT;
-            const step = (ext * 2) / (N - 1);
-            const eps = 0.015;
-            const stride = N * N;
-
-            for (let cIdx = 0; cIdx < 4; cIdx++) {
-                const wKey = WAVE_KEYS[cIdx];
-                for (let rIdx = 0; rIdx < 3; rIdx++) {
-                    const rLvl = rIdx + 1;
-                    const offset = (cIdx * 3 + rIdx) * stride;
-                    for (let iy = 0; iy < N; iy++) {
-                        const ny = -ext + iy * step;
-                        const rowBase = offset + iy * N;
-                        for (let ix = 0; ix < N; ix++) {
-                            const nx = -ext + ix * step;
-                            const val = evaluateIntroFieldWave(nx, ny, wKey, rLvl);
-                            const gx = (evaluateIntroFieldWave(nx + eps, ny, wKey, rLvl) - evaluateIntroFieldWave(nx - eps, ny, wKey, rLvl)) / (2 * eps);
-                            const gy = (evaluateIntroFieldWave(nx, ny + eps, wKey, rLvl) - evaluateIntroFieldWave(nx, ny - eps, wKey, rLvl)) / (2 * eps);
-                            const cell = rowBase + ix;
-                            introFieldVal[cell] = val;
-                            introFieldGx[cell] = gx;
-                            introFieldGy[cell] = gy;
-                        }
-                    }
-                }
-            }
         }
 
         /**
          * ============================================================================
-         * 5. GEOMETRÍAS RESPONSIVAS DE CADA ETAPA
+         * 4. ECUACIONES DIFERENCIADAS DE ONDAS DE CHLADNI POR PICTOGRAMA
          * ============================================================================
          */
-        function getIntroFieldGeometry() {
+        function evaluateBourkeChladniMode(waveKey, ringLevel, nx, ny) {
+            const ring = ringLevel || 2;
+            const r = Math.hypot(nx, ny);
+            const theta = Math.atan2(ny, nx);
+
+            if (waveKey === 'transito') {
+                const n = ring === 1 ? 1.0 : (ring === 2 ? 2.0 : 3.0);
+                const m = ring === 1 ? 3.0 : (ring === 2 ? 4.0 : 5.0);
+                return 0.5 * (
+                    Math.cos(n * Math.PI * nx) * Math.cos(m * Math.PI * ny) +
+                    Math.cos(m * Math.PI * nx) * Math.cos(n * Math.PI * ny)
+                );
+            }
+
+            if (waveKey === 'obras') {
+                const rays = ring === 1 ? 5 : (ring === 2 ? 7 : 9);
+                const shockRings = ring === 1 ? 1.65 : (ring === 2 ? 2.65 : 3.65);
+                // Sin envolvente radial en 0: el centro es un antinodo que expande la arena hasta el borde
+                return Math.cos(rays * theta) * Math.cos(shockRings * Math.PI * r);
+            }
+
+            if (waveKey === 'personas') {
+                const freqX = ring === 1 ? 1.0 : (ring === 2 ? 1.5 : 2.0);
+                const freqY = ring === 1 ? 1.15 : (ring === 2 ? 1.65 : 2.15);
+                return (
+                    Math.sin(freqX * Math.PI * nx) * Math.cos(freqY * Math.PI * ny * 0.72) -
+                    0.52 * Math.sin((freqX + 1.0) * Math.PI * nx * 0.82)
+                );
+            }
+
+            const radialHarmonic = ring === 1 ? 2.1 : (ring === 2 ? 3.1 : 4.2);
+            const petalMod = ring === 1 ? 0.58 : (ring === 2 ? 0.65 : 0.72);
+            return Math.sin(radialHarmonic * Math.PI * r + petalMod * Math.cos(4.0 * theta));
+        }
+
+        function getChladniModeName(waveKey, ringLevel) {
+            const ring = ringLevel || 2;
+            if (waveKey === 'transito') {
+                const n = ring === 1 ? 1 : (ring === 2 ? 2 : 3);
+                const m = ring === 1 ? 3 : (ring === 2 ? 4 : 5);
+                return `Onda de Chladni simétrica (${n}, ${m})`;
+            }
+            if (waveKey === 'obras') {
+                const rays = ring === 1 ? 5 : (ring === 2 ? 7 : 9);
+                const shockRings = ring === 1 ? 1.65 : (ring === 2 ? 2.65 : 3.65);
+                return `Onda de Chladni radial (${rays} rayos · ${shockRings} anillos)`;
+            }
+            if (waveKey === 'personas') {
+                const freqX = ring === 1 ? 1.0 : (ring === 2 ? 1.5 : 2.0);
+                const freqY = ring === 1 ? 1.15 : (ring === 2 ? 1.65 : 2.15);
+                return `Onda de Chladni antisimétrica (${freqX.toFixed(1)}, ${freqY.toFixed(2)})`;
+            }
+            const radialHarmonic = ring === 1 ? 2.1 : (ring === 2 ? 3.1 : 4.2);
+            return `Onda de Chladni lobular (4 pétalos · armónico ${radialHarmonic.toFixed(1)})`;
+        }
+
+        function getShortChladniTag(waveKey, ringLevel) {
+            const ring = ringLevel || 2;
+            if (waveKey === 'transito') {
+                const n = ring === 1 ? 1 : (ring === 2 ? 2 : 3);
+                const m = ring === 1 ? 3 : (ring === 2 ? 4 : 5);
+                return `Modo (${n}, ${m})`;
+            }
+            if (waveKey === 'obras') {
+                const rays = ring === 1 ? 5 : (ring === 2 ? 7 : 9);
+                const shockRings = ring === 1 ? 1.65 : (ring === 2 ? 2.65 : 3.65);
+                return `${rays} rayos · ${shockRings} anillos`;
+            }
+            if (waveKey === 'personas') {
+                const freqX = ring === 1 ? 1.0 : (ring === 2 ? 1.5 : 2.0);
+                const freqY = ring === 1 ? 1.15 : (ring === 2 ? 1.65 : 2.15);
+                return `Modo (${freqX.toFixed(1)}, ${freqY.toFixed(2)})`;
+            }
+            const radialHarmonic = ring === 1 ? 2.1 : (ring === 2 ? 3.1 : 4.2);
+            return `4 pétalos · armónico ${radialHarmonic.toFixed(1)}`;
+        }
+
+        function evaluateIntroTotalWave(nx, ny, ownWaveKey, ownRing) {
+            let sum = 0;
+            let weightSum = 0;
+            WAVE_KEYS.forEach(wKey => {
+                const w = Math.pow(Math.max(1, globalWaveCounts[wKey]), 1.18);
+                sum += evaluateBourkeChladniMode(wKey, 2, nx, ny) * w;
+                weightSum += w;
+            });
+            const fused = sum / Math.max(1, weightSum);
+            const own = evaluateBourkeChladniMode(ownWaveKey, ownRing, nx, ny);
+            return fused * 0.54 + own * 0.46;
+        }
+
+        function evaluateZoneTotalWave(nx, ny, zoneKey, ownWaveKey, ownRing, ringFilter) {
+            const summary = placeHarmonicSummary[zoneKey];
+            if (!summary || summary.total === 0) {
+                return evaluateBourkeChladniMode(ownWaveKey, ownRing, nx, ny);
+            }
+
+            const effectiveRing = (ringFilter && ringFilter !== 'todos') ? Number(ringFilter) : ownRing;
+            let superposed = 0;
+            WAVE_KEYS.forEach(wKey => {
+                const weight = summary.waveWeights[wKey] || 0;
+                if (weight > 0.001) {
+                    const avgRing = (ringFilter && ringFilter !== 'todos') ? Number(ringFilter) : 2;
+                    superposed += evaluateBourkeChladniMode(wKey, avgRing, nx, ny) * weight;
+                }
+            });
+
+            const own = evaluateBourkeChladniMode(ownWaveKey, effectiveRing, nx, ny);
+            return superposed * 0.56 + own * 0.44;
+        }
+
+        /**
+         * ============================================================================
+         * 5. GEOMETRÍAS RESPONSIVAS CON EQUILIBRIO EDITORIAL
+         * ============================================================================
+         */
+        function getIntroPlateGeometry() {
+            const isMobile = width < 768;
+            if (isMobile) {
+                return {
+                    cx: width * 0.50,
+                    cy: height * 0.34,
+                    radius: Math.min(width * 0.35, height * 0.22)
+                };
+            }
+            // Composición asimétrica: disco a la derecha-centro dejando aire limpio al bloque editorial izquierdo
             return {
-                originX: width * 0.5,
-                originY: height * 0.5,
-                scale: Math.min(width, height) * 0.42
+                cx: width * 0.62,
+                cy: height * 0.50,
+                radius: Math.min(height * 0.39, width * 0.285)
             };
         }
 
         function getSinglePlateGeometry() {
             const isMobile = width < 768;
-            const minDim = Math.min(width, height);
             if (isMobile) {
                 return {
                     cx: width * 0.50,
-                    cy: height * 0.38,
-                    radius: minDim * 0.34
+                    cy: height * 0.29,
+                    radius: Math.min(width * 0.31, height * 0.175)
                 };
             }
             return {
-                cx: width * 0.65,
-                cy: height * 0.48,
-                radius: Math.min(minDim * 0.39, width * 0.29)
+                cx: width * 0.64,
+                cy: height * 0.45,
+                radius: Math.min(height * 0.315, width * 0.255)
             };
         }
 
         function getPictogramCatalogGeometry() {
             const isMobile = width < 768;
-            const marginX = isMobile ? width * 0.08 : width * 0.085;
+            if (isMobile) {
+                // Grilla 2×2 en móvil para máxima legibilidad de cada onda
+                const r = Math.min(width * 0.165, height * 0.095);
+                const colL = width * 0.29;
+                const colR = width * 0.71;
+                const rowT = height * 0.28;
+                const rowB = height * 0.54;
+                const coords = [
+                    { cx: colL, cy: rowT },
+                    { cx: colR, cy: rowT },
+                    { cx: colL, cy: rowB },
+                    { cx: colR, cy: rowB }
+                ];
+                return {
+                    cy: (rowT + rowB) * 0.5,
+                    plates: WAVE_KEYS.map((key, idx) => ({
+                        key,
+                        cx: coords[idx].cx,
+                        cy: coords[idx].cy,
+                        radius: r
+                    }))
+                };
+            }
+
+            const marginX = Math.max(52, width * 0.075);
             const usableW = width - marginX * 2;
             const stepX = usableW / 4;
-            const radius = isMobile
-                ? Math.min(stepX * 0.44, height * 0.125)
-                : Math.min(stepX * 0.40, height * 0.185);
-            const cy = isMobile ? height * 0.37 : height * 0.41;
+            const radius = Math.min(stepX * 0.39, height * 0.185);
+            const cy = height * 0.44;
 
             const plates = WAVE_KEYS.map((key, idx) => ({
                 key,
@@ -962,40 +1236,63 @@
 
         function getOverviewConstellationGeometry() {
             const isMobile = width < 768;
-            const minDim = Math.min(width, height);
-            const baseR = isMobile ? minDim * 0.155 : minDim * 0.145;
 
             if (isMobile) {
+                const baseR = Math.min(width * 0.15, height * 0.092);
+                const stageCx = width * 0.50;
+                const stageCy = height * 0.39;
+                const dx = width * 0.25;
+                const dy = height * 0.155;
                 return {
-                    hub: { cx: width * 0.50, cy: height * 0.42, radius: 30 },
+                    hub: { cx: stageCx, cy: stageCy, radius: 27 },
                     zones: [
-                        { key: 'sotomayor',   cx: width * 0.26, cy: height * 0.24, radius: baseR * 0.98 },
-                        { key: 'muelle',      cx: width * 0.74, cy: height * 0.24, radius: baseR * 0.95 },
-                        { key: 'muellemujer', cx: width * 0.74, cy: height * 0.58, radius: baseR * 0.78 },
-                        { key: 'plazamayo',   cx: width * 0.26, cy: height * 0.58, radius: baseR * 0.75 }
+                        { key: 'sotomayor',   cx: stageCx - dx, cy: stageCy - dy, radius: baseR * 1.00 },
+                        { key: 'muelle',      cx: stageCx + dx, cy: stageCy - dy, radius: baseR * 1.00 },
+                        { key: 'muellemujer', cx: stageCx - dx, cy: stageCy + dy, radius: baseR * 0.80 },
+                        { key: 'plazamayo',   cx: stageCx + dx, cy: stageCy + dy, radius: baseR * 0.76 }
+                    ],
+                    cityLabels: [
+                        { text: 'VALPARAÍSO · 30 FICHAS', cx: stageCx, cy: stageCy - dy - baseR - 36 },
+                        { text: 'BUENOS AIRES · 5 FICHAS', cx: stageCx, cy: stageCy + dy + baseR + 40 }
                     ]
                 };
             }
 
+            // Arquitectura territorial simétrica en dos horizontes (Valparaíso arriba, Buenos Aires abajo)
+            // desplazada ópticamente hacia la derecha para liberar el bloque editorial inferior izquierdo
+            const stageCx = width * 0.59;
+            const stageCy = height * 0.49;
+            const baseR = Math.min(width * 0.092, height * 0.132);
+            const dxTop = Math.min(width * 0.195, height * 0.30);
+            const dyTop = Math.min(height * 0.185, width * 0.128);
+            const dxBot = Math.min(width * 0.165, height * 0.25);
+            const dyBot = Math.min(height * 0.195, width * 0.138);
+            const hubR = Math.max(35, Math.min(43, baseR * 0.38));
+
             return {
-                hub: { cx: width * 0.56, cy: height * 0.47, radius: 38 },
+                hub: { cx: stageCx, cy: stageCy + 4, radius: hubR },
                 zones: [
-                    { key: 'sotomayor',   cx: width * 0.32, cy: height * 0.34, radius: baseR * 1.08 },
-                    { key: 'muelle',      cx: width * 0.78, cy: height * 0.30, radius: baseR * 1.05 },
-                    { key: 'muellemujer', cx: width * 0.80, cy: height * 0.68, radius: baseR * 0.82 },
-                    { key: 'plazamayo',   cx: width * 0.52, cy: height * 0.76, radius: baseR * 0.78 }
+                    { key: 'sotomayor',   cx: stageCx - dxTop, cy: stageCy - dyTop, radius: baseR * 1.04 },
+                    { key: 'muelle',      cx: stageCx + dxTop, cy: stageCy - dyTop, radius: baseR * 1.04 },
+                    { key: 'muellemujer', cx: stageCx - dxBot, cy: stageCy + dyBot, radius: baseR * 0.80 },
+                    { key: 'plazamayo',   cx: stageCx + dxBot, cy: stageCy + dyBot, radius: baseR * 0.76 }
+                ],
+                cityLabels: [
+                    { text: 'VALPARAÍSO · 30 FICHAS', cx: stageCx, cy: stageCy - dyTop - baseR * 1.04 - 22 },
+                    { text: 'BUENOS AIRES · 5 FICHAS', cx: stageCx, cy: stageCy + dyBot + baseR * 0.80 + 44 }
                 ]
             };
         }
 
         /**
          * ============================================================================
-         * 6. ASIGNACIÓN Y FÍSICA ESTABLE DE PARTÍCULAS (ALTA DENSIDAD, SIN PÉRDIDA)
+         * 6. ASIGNACIÓN, PRE-ASENTAMIENTO AL 100% DE LA ESFERA Y ANIMACIONES
          * ============================================================================
          */
         function getFilteredPeopleInActivePlace() {
-            const people = PLACES_DATA[activePlaceKey].people;
-            return people.filter(p => {
+            const place = PLACES_DATA[activePlaceKey];
+            if (!place) return [];
+            return place.people.filter(p => {
                 const matchWave = activeWaveFilter === 'todas' || p.wave === activeWaveFilter;
                 const matchRing = activeRingFilter === 'todos' || p.ring === Number(activeRingFilter);
                 return matchWave && matchRing;
@@ -1003,9 +1300,106 @@
         }
 
         function assignParticlesToCurrentContext() {
-            let idx = 0;
+            let records = [];
 
-            const maxGlobalPicto = Math.max(
+            if (currentStage === 'intro') {
+                PLACE_ORDER.forEach(k => {
+                    PLACES_DATA[k].people.forEach(p => {
+                        records.push({
+                            ...p,
+                            zoneIdx: 0,
+                            pictoCount: globalWaveCounts[p.wave],
+                            maxCountRef: Math.max(
+                                1,
+                                globalWaveCounts.transito,
+                                globalWaveCounts.obras,
+                                globalWaveCounts.personas,
+                                globalWaveCounts.naturaleza
+                            )
+                        });
+                    });
+                });
+            } else if (currentStage === 'pictograms') {
+                const maxGlobalPicto = Math.max(
+                    1,
+                    globalWaveCounts.transito,
+                    globalWaveCounts.obras,
+                    globalWaveCounts.personas,
+                    globalWaveCounts.naturaleza
+                );
+                // Asignamos bloques balanceados por pictograma para que los 4 discos tengan alta densidad
+                const perPlateBudget = Math.floor(MAX_PARTICLES / 4);
+                let cursor = 0;
+                WAVE_KEYS.forEach((wKey, idx) => {
+                    const countForPicto = Math.max(1, globalWaveCounts[wKey]);
+                    const normThickness = Math.max(0.16, Math.min(1.0, (countForPicto - 1) / Math.max(1, maxGlobalPicto - 1)));
+                    for (let j = 0; j < perPlateBudget && cursor < MAX_PARTICLES; j++, cursor++) {
+                        pZoneAssign[cursor] = idx;
+                        pWaveColor[cursor] = WAVE_TYPES[wKey].colorIndex;
+                        pRingLevel[cursor] = catalogRingLevel;
+                        pStrokeWeight[cursor] = normThickness;
+                        pHzScale[cursor] = 1.0;
+                        const baseGrain = (cursor % 5 === 0) ? 1.55 : 1.18;
+                        pSize[cursor] = baseGrain + normThickness * 1.15;
+                    }
+                });
+                activeParticleCount = cursor;
+                return;
+            } else if (currentStage === 'overview') {
+                // Presupuesto generoso por territorio para que Muelle de la Mujer y Plaza de Mayo se lean densos
+                const budgets = [6600, 6600, 4600, 4200];
+                let cursor = 0;
+                PLACE_ORDER.forEach((pKey, zIdx) => {
+                    const people = PLACES_DATA[pKey].people;
+                    const summary = placeHarmonicSummary[pKey];
+                    const budget = budgets[zIdx] || 4000;
+                    if (!people || people.length === 0) return;
+
+                    for (let j = 0; j < budget && cursor < MAX_PARTICLES; j++, cursor++) {
+                        const rec = people[j % people.length];
+                        const c = summary.waveCounts[rec.wave] || 1;
+                        const normThickness = Math.max(0.18, Math.min(1.0, (c - 1) / Math.max(1, summary.maxCount - 1)));
+                        pZoneAssign[cursor] = zIdx;
+                        pWaveColor[cursor] = WAVE_TYPES[rec.wave].colorIndex;
+                        pRingLevel[cursor] = rec.ring || 2;
+                        pStrokeWeight[cursor] = normThickness;
+                        pHzScale[cursor] = 0.97 + ((rec.freqMod || 1) - 1) * 1.4;
+                        const baseGrain = (cursor % 5 === 0) ? 1.52 : 1.15;
+                        pSize[cursor] = baseGrain + normThickness * 1.10;
+                    }
+                });
+                activeParticleCount = cursor;
+                return;
+            } else {
+                const placeCounts = placeHarmonicSummary[activePlaceKey].waveCounts;
+                const maxPlaceCount = placeHarmonicSummary[activePlaceKey].maxCount;
+                if (isolatedPerson) {
+                    records = [{
+                        ...isolatedPerson,
+                        zoneIdx: 0,
+                        pictoCount: placeCounts[isolatedPerson.wave] || 1,
+                        maxCountRef: maxPlaceCount
+                    }];
+                } else {
+                    records = getFilteredPeopleInActivePlace().map(p => ({
+                        ...p,
+                        zoneIdx: 0,
+                        pictoCount: placeCounts[p.wave] || 1,
+                        maxCountRef: maxPlaceCount
+                    }));
+                }
+            }
+
+            const countSurveys = records.length;
+            if (countSurveys === 0) {
+                activeParticleCount = 0;
+                return;
+            }
+
+            const targetCount = currentStage === 'intro' ? 22000 : 18000;
+            activeParticleCount = Math.min(MAX_PARTICLES, targetCount);
+
+            const maxIntroCount = Math.max(
                 1,
                 globalWaveCounts.transito,
                 globalWaveCounts.obras,
@@ -1013,89 +1407,35 @@
                 globalWaveCounts.naturaleza
             );
 
-            function fillBatch(count, zoneIdx, waveKey, ringLevel, pictoCount, maxRef, sizeScale, fichaHz) {
-                const colorIdx = WAVE_TYPES[waveKey].colorIndex;
-                const normThickness = Math.max(0.16, Math.min(1.0, (pictoCount - 1) / Math.max(1, maxRef - 1)));
-                const refAvgHz = getWaveRingHzAvg(waveKey, ringLevel);
-                const hzRatio = (hasRealHz(fichaHz) && refAvgHz)
-                    ? Math.max(0.92, Math.min(1.08, fichaHz / refAvgHz))
-                    : 1.0;
+            for (let i = 0; i < activeParticleCount; i++) {
+                const rec = records[i % countSurveys];
+                pZoneAssign[i] = rec.zoneIdx || 0;
+                pWaveColor[i] = WAVE_TYPES[rec.wave].colorIndex;
+                pRingLevel[i] = rec.ring || 2;
 
-                for (let n = 0; n < count && idx < MAX_PARTICLES; n++) {
-                    pZoneAssign[idx] = zoneIdx;
-                    pWaveColor[idx] = colorIdx;
-                    pRingLevel[idx] = ringLevel || 2;
-                    pStrokeWeight[idx] = normThickness;
-                    pHzScale[idx] = hzRatio;
-                    const baseGrain = (idx % 4 === 0) ? 2.05 : 1.56;
-                    pSize[idx] = (baseGrain + normThickness * 1.24) * sizeScale;
-                    idx++;
-                }
+                const c = rec.pictoCount !== undefined ? rec.pictoCount : globalWaveCounts[rec.wave];
+                const maxRef = rec.maxCountRef || maxIntroCount;
+                const normThickness = Math.max(0.16, Math.min(1.0, (c - 1) / Math.max(1, maxRef - 1)));
+
+                pStrokeWeight[i] = normThickness;
+                pHzScale[i] = 0.97 + ((rec.freqMod || 1) - 1) * 1.4;
+                const baseGrain = (i % 5 === 0) ? 1.56 : 1.18;
+                pSize[i] = baseGrain + normThickness * 1.18;
             }
-
-            if (currentStage === 'intro') {
-                const allRecords = [
-                    ...PLACES_DATA.sotomayor.people,
-                    ...PLACES_DATA.muelle.people,
-                    ...PLACES_DATA.muellemujer.people,
-                    ...PLACES_DATA.plazamayo.people
-                ];
-                const perRec = Math.floor(MAX_PARTICLES / Math.max(1, allRecords.length));
-                allRecords.forEach(rec => {
-                    fillBatch(perRec, 0, rec.wave, rec.ring, globalWaveCounts[rec.wave], maxGlobalPicto, 1.12, rec.hz);
-                });
-            } else if (currentStage === 'pictograms') {
-                WAVE_KEYS.forEach((k, zIdx) => {
-                    const cnt = globalWaveCounts[k];
-                    const budget = Math.round(5200 + (cnt / maxGlobalPicto) * 2000);
-                    fillBatch(budget, zIdx, k, catalogRingLevel, cnt, maxGlobalPicto, 0.94, getWaveRingHzAvg(k, catalogRingLevel));
-                });
-            } else if (currentStage === 'overview') {
-                const zoneKeys = ['sotomayor', 'muelle', 'muellemujer', 'plazamayo'];
-                const zoneBudgets = {
-                    sotomayor: 8600,
-                    muelle: 8600,
-                    muellemujer: 4400,
-                    plazamayo: 3800
-                };
-
-                zoneKeys.forEach((zKey, zIdx) => {
-                    const people = PLACES_DATA[zKey].people;
-                    if (!people.length) return;
-                    const perPerson = Math.floor(zoneBudgets[zKey] / people.length);
-                    const sum = placeHarmonicSummary[zKey];
-                    people.forEach(p => {
-                        fillBatch(perPerson, zIdx, p.wave, p.ring, sum.waveCounts[p.wave], 6, 0.88, p.hz);
-                    });
-                });
-            } else {
-                const placeCounts = placeHarmonicSummary[activePlaceKey].waveCounts;
-                const maxPlaceCount = placeHarmonicSummary[activePlaceKey].maxCount;
-                const activeList = isolatedPerson ? [isolatedPerson] : getFilteredPeopleInActivePlace();
-
-                if (activeList.length > 0) {
-                    const targetTotal = isolatedPerson
-                        ? 9500
-                        : Math.min(20000, Math.max(9500, activeList.length * 1400));
-                    const perPerson = Math.floor(targetTotal / activeList.length);
-                    activeList.forEach(p => {
-                        fillBatch(perPerson, 0, p.wave, p.ring, placeCounts[p.wave] || 1, maxPlaceCount, 1.02, p.hz);
-                    });
-                }
-            }
-
-            activeParticleCount = idx;
         }
 
-        function distributeParticlesForCurrentStage(preSettleSteps = 8) {
-            stageAnimActive = false;
-            stageRevealAlpha = 1;
+        function seedUniformAcrossCurrentDiscs() {
             if (activeParticleCount === 0) return;
 
             if (currentStage === 'intro') {
+                const plate = getIntroPlateGeometry();
+                const nutClearR = Math.max(16, plate.radius * 0.08);
                 for (let i = 0; i < activeParticleCount; i++) {
-                    px[i] = Math.random() * width;
-                    py[i] = Math.random() * height;
+                    const ang = Math.random() * Math.PI * 2;
+                    const u = Math.pow(Math.random(), 0.46);
+                    const rad = nutClearR + u * (plate.radius * 0.96 - nutClearR);
+                    px[i] = plate.cx + Math.cos(ang) * rad;
+                    py[i] = plate.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
                     vy[i] = 0;
                 }
@@ -1104,7 +1444,7 @@
                 for (let i = 0; i < activeParticleCount; i++) {
                     const plate = plates[pZoneAssign[i]] || plates[0];
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(Math.random()) * plate.radius * 0.90;
+                    const rad = Math.pow(Math.random(), 0.46) * plate.radius * 0.96;
                     px[i] = plate.cx + Math.cos(ang) * rad;
                     py[i] = plate.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
@@ -1115,7 +1455,7 @@
                 for (let i = 0; i < activeParticleCount; i++) {
                     const zone = zones[pZoneAssign[i]] || zones[0];
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(Math.random()) * zone.radius * 0.90;
+                    const rad = Math.pow(Math.random(), 0.46) * zone.radius * 0.96;
                     px[i] = zone.cx + Math.cos(ang) * rad;
                     py[i] = zone.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
@@ -1125,213 +1465,439 @@
                 const plate = getSinglePlateGeometry();
                 for (let i = 0; i < activeParticleCount; i++) {
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(Math.random()) * plate.radius * 0.90;
+                    const rad = Math.pow(Math.random(), 0.46) * plate.radius * 0.96;
                     px[i] = plate.cx + Math.cos(ang) * rad;
                     py[i] = plate.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
                     vy[i] = 0;
                 }
             }
+        }
 
-            for (let s = 0; s < preSettleSteps; s++) {
+        function distributeParticlesForCurrentStage(preSettle = true) {
+            if (activeParticleCount === 0) return;
+            seedUniformAcrossCurrentDiscs();
+
+            if (preSettle) {
+                for (let s = 0; s < 32; s++) {
+                    stepSandSettlement();
+                }
+                settleFramesLeft = 0;
+            } else {
+                settleFramesLeft = 26;
+            }
+        }
+
+        // Precalcula posiciones finales completamente asentadas cubriendo el 100% de cada esfera
+        function computeFullSphereSettledTargets() {
+            if (activeParticleCount === 0) return;
+            seedUniformAcrossCurrentDiscs();
+            for (let s = 0; s < 32; s++) {
                 stepSandSettlement();
             }
+            for (let i = 0; i < activeParticleCount; i++) {
+                pTargetX[i] = px[i];
+                pTargetY[i] = py[i];
+            }
         }
 
-        function easeInOutCubic(t) {
-            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
-
-        // Captura las posiciones actuales de la arena para iniciar el flujo hacia el cúmulo y luego la onda
-        function startSandHeapTransition(prevCount) {
-            if (activeParticleCount === 0) {
-                stageAnimActive = false;
-                stageRevealAlpha = 1;
-                return;
-            }
-
-            if (prevCount > 0) {
-                for (let i = 0; i < activeParticleCount; i++) {
-                    // Permutación uniforme para tomar granos desde toda la arena previa
-                    const srcIdx = (Math.imul(i + 1, 2654435761) >>> 0) % prevCount;
-                    pAnimStartX[i] = px[srcIdx] + (Math.random() - 0.5) * 6;
-                    pAnimStartY[i] = py[srcIdx] + (Math.random() - 0.5) * 6;
-                }
-            } else {
-                for (let i = 0; i < activeParticleCount; i++) {
-                    pAnimStartX[i] = Math.random() * width;
-                    pAnimStartY[i] = Math.random() * height;
-                }
-            }
+        function startSmoothWaveMorph() {
+            if (activeParticleCount === 0) return;
 
             for (let i = 0; i < activeParticleCount; i++) {
-                px[i] = pAnimStartX[i];
-                py[i] = pAnimStartY[i];
+                pStartX[i] = Number.isFinite(px[i]) ? px[i] : width * 0.5;
+                pStartY[i] = Number.isFinite(py[i]) ? py[i] : height * 0.5;
+            }
+
+            computeFullSphereSettledTargets();
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                px[i] = pStartX[i];
+                py[i] = pStartY[i];
                 vx[i] = 0;
                 vy[i] = 0;
             }
 
-            stageAnimActive = true;
-            stageAnimTime = 0;
-            stageRevealAlpha = 0;
+            morphAnimActive = true;
+            morphAnimTime = 0;
+            settleFramesLeft = 0;
         }
 
-        // Coreografía en 3 fases: 1) Arena -> Cúmulo central, 2) Cúmulos en cada placa, 3) Dispersión y onda
-        function stepStageSandHeapAnimation() {
-            const u = Math.min(1, stageAnimTime / STAGE_ANIM_DURATION);
+        function stepSmoothWaveMorph() {
+            const rawT = Math.min(1, morphAnimTime / MORPH_ANIM_DURATION);
+            const t = easeInOutCubic(rawT);
 
-            let hubX = width * 0.5;
-            let hubY = height * 0.45;
-            let centralHeapR = Math.min(width, height) * 0.14;
-            let targets = null;
+            for (let i = 0; i < activeParticleCount; i++) {
+                px[i] = pStartX[i] + (pTargetX[i] - pStartX[i]) * t;
+                py[i] = pStartY[i] + (pTargetY[i] - pStartY[i]) * t;
+            }
 
-            if (currentStage === 'pictograms') {
-                const geom = getPictogramCatalogGeometry();
-                hubX = width * 0.5;
-                hubY = geom.cy;
-                centralHeapR = Math.min(width, height) * 0.135;
-                targets = geom.plates;
-            } else if (currentStage === 'overview') {
-                const geom = getOverviewConstellationGeometry();
-                hubX = geom.hub.cx;
-                hubY = geom.hub.cy;
-                centralHeapR = Math.min(width, height) * 0.14;
-                targets = geom.zones;
-            } else {
-                stageAnimActive = false;
-                stageRevealAlpha = 1;
+            if (rawT >= 1) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pTargetX[i];
+                    py[i] = pTargetY[i];
+                }
+                morphAnimActive = false;
+                settleFramesLeft = 0;
+            }
+        }
+
+        /**
+         * ============================================================================
+         * ANIMACIÓN C · DETALLE POR LUGAR: SUPERPOSICIÓN PROGRESIVA DE ONDAS
+         * Entra capa por capa (desde la fuente predominante) y luego se funde en el total
+         * ============================================================================
+         */
+        function startDetailSuperpositionAnimation() {
+            const summary = placeHarmonicSummary[activePlaceKey];
+            if (!summary || activeParticleCount === 0) {
+                detailLayerAnimActive = false;
+                distributeParticlesForCurrentStage(true);
                 return;
             }
 
-            // Los círculos, íconos y textos emergen suavemente mientras los cúmulos ocupan cada placa
-            stageRevealAlpha = Math.max(0, Math.min(1, (u - 0.26) / 0.36));
+            // Ordenar las fuentes presentes de mayor a menor presencia en el lugar
+            detailLayerWaves = WAVE_KEYS
+                .filter(k => (summary.waveCounts[k] || 0) > 0)
+                .sort((a, b) => (summary.waveCounts[b] || 0) - (summary.waveCounts[a] || 0));
 
-            if (u < 0.32) {
-                // Fase 1: la arena actual confluye suavemente formando un cúmulo central
-                for (let i = 0; i < activeParticleCount; i++) {
-                    const localT = Math.max(0, Math.min(1, (u - pPhase[i] * 0.08) / 0.24));
-                    const e = easeInOutCubic(localT);
-                    const cAng = pHeapAng[i];
-                    const cRad = pHeapRad[i] * centralHeapR;
-                    const hx = hubX + Math.cos(cAng) * cRad;
-                    const hy = hubY + Math.sin(cAng) * cRad;
-
-                    const dx = hx - pAnimStartX[i];
-                    const dy = hy - pAnimStartY[i];
-                    const arc = Math.sin(e * Math.PI) * 0.11 * (pShadeVariant[i] === 1 ? 1 : -1);
-
-                    px[i] = pAnimStartX[i] + dx * e - dy * arc;
-                    py[i] = pAnimStartY[i] + dy * e + dx * arc;
-                    vx[i] = 0;
-                    vy[i] = 0;
-                }
-            } else if (u < 0.60) {
-                // Fase 2: el cúmulo central se reparte en un cúmulo denso en el centro de cada círculo
-                for (let i = 0; i < activeParticleCount; i++) {
-                    const target = targets[pZoneAssign[i]] || targets[0];
-                    const localT = Math.max(0, Math.min(1, (u - 0.32 - pPhase[i] * 0.06) / 0.22));
-                    const e = easeInOutCubic(localT);
-
-                    const cAng = pHeapAng[i];
-                    const cRad = pHeapRad[i] * centralHeapR;
-                    const hx = hubX + Math.cos(cAng) * cRad;
-                    const hy = hubY + Math.sin(cAng) * cRad;
-
-                    const plateHeapR = target.radius * 0.36;
-                    const tx = target.cx + Math.cos(cAng + 0.45) * pHeapRad[i] * plateHeapR;
-                    const ty = target.cy + Math.sin(cAng + 0.45) * pHeapRad[i] * plateHeapR;
-
-                    const dx = tx - hx;
-                    const dy = ty - hy;
-                    const arc = Math.sin(e * Math.PI) * 0.13 * (pPhase[i] > 0.5 ? 1 : -1);
-
-                    px[i] = hx + dx * e - dy * arc;
-                    py[i] = hy + dy * e + dx * arc;
-                    vx[i] = 0;
-                    vy[i] = 0;
-                }
-            } else {
-                // Fase 3: excitación radial desde cada cúmulo y cristalización en la onda de Chladni
-                const p3 = (u - 0.60) / 0.40;
-                if (p3 < 0.40) {
-                    const burstWeight = Math.sin((p3 / 0.40) * Math.PI);
-                    for (let i = 0; i < activeParticleCount; i++) {
-                        const target = targets[pZoneAssign[i]] || targets[0];
-                        const dx = px[i] - target.cx;
-                        const dy = py[i] - target.cy;
-                        const curR = Math.hypot(dx, dy);
-                        const desiredR = Math.sqrt(0.03 + 0.97 * pPhase[i]) * target.radius * 0.89;
-                        const dirAng = curR > 1.0 ? Math.atan2(dy, dx) : (pHeapAng[i] + 0.45);
-
-                        if (curR < desiredR) {
-                            const push = (desiredR - curR) * 0.17 * burstWeight;
-                            px[i] += Math.cos(dirAng) * push;
-                            py[i] += Math.sin(dirAng) * push;
-                        }
-                        px[i] += (Math.random() - 0.5) * 2.1 * burstWeight;
-                        py[i] += (Math.random() - 0.5) * 2.1 * burstWeight;
-                    }
-                }
-
-                stepSandSettlement();
-                if (p3 >= 0.14) {
-                    stepSandSettlement();
-                }
+            if (detailLayerWaves.length <= 1) {
+                detailLayerAnimActive = false;
+                distributeParticlesForCurrentStage(true);
+                return;
             }
 
-            if (u >= 1) {
-                stageAnimActive = false;
-                stageRevealAlpha = 1;
+            const plate = getSinglePlateGeometry();
+
+            // 1. Precalcular la geometría individual pura de cada capa (posición inicial)
+            seedUniformAcrossCurrentDiscs();
+            for (let s = 0; s < 26; s++) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    const wKey = WAVE_KEYS[pWaveColor[i]];
+                    const rLvl = pRingLevel[i];
+                    const hzS = pHzScale[i];
+                    moveParticleToNodalLine(
+                        i,
+                        plate.cx,
+                        plate.cy,
+                        plate.radius,
+                        (nx, ny) => evaluateBourkeChladniMode(wKey, rLvl, nx * hzS, ny * hzS),
+                        0.965,
+                        0.072,
+                        false
+                    );
+                }
+            }
+            for (let i = 0; i < activeParticleCount; i++) {
+                pStartX[i] = px[i];
+                pStartY[i] = py[i];
+            }
+
+            // 2. Desde esa misma arena, calcular la superposición combinada del lugar (destino final)
+            for (let s = 0; s < 26; s++) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    const wKey = WAVE_KEYS[pWaveColor[i]];
+                    const rLvl = pRingLevel[i];
+                    const hzS = pHzScale[i];
+                    moveParticleToNodalLine(
+                        i,
+                        plate.cx,
+                        plate.cy,
+                        plate.radius,
+                        (nx, ny) => evaluateZoneTotalWave(nx * hzS, ny * hzS, activePlaceKey, wKey, rLvl, 'todos'),
+                        0.965,
+                        0.072,
+                        false
+                    );
+                }
+            }
+            for (let i = 0; i < activeParticleCount; i++) {
+                pTargetX[i] = px[i];
+                pTargetY[i] = py[i];
+                px[i] = pStartX[i];
+                py[i] = pStartY[i];
+                vx[i] = 0;
+                vy[i] = 0;
+            }
+
+            detailLayerAnimActive = true;
+            detailLayerAnimTime = 0;
+            settleFramesLeft = 0;
+        }
+
+        function stepDetailSuperpositionAnimation() {
+            const totalLayers = detailLayerWaves.length;
+            const revealEnd = (totalLayers - 1) * DETAIL_LAYER_STAGGER + DETAIL_LAYER_FADE;
+            const blendStart = Math.max(0.55, revealEnd - 0.35);
+            const blendT = easeInOutCubic(
+                Math.max(0, Math.min(1, (detailLayerAnimTime - blendStart) / DETAIL_LAYER_BLEND))
+            );
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                px[i] = pStartX[i] + (pTargetX[i] - pStartX[i]) * blendT;
+                py[i] = pStartY[i] + (pTargetY[i] - pStartY[i]) * blendT;
+            }
+
+            // Sincronizar aparición sutil de los filtros inferiores según entra cada onda
+            WAVE_KEYS.forEach(wKey => {
+                const btn = document.getElementById(`wf-${wKey}`);
+                if (!btn) return;
+                const layerIdx = detailLayerWaves.indexOf(wKey);
+                if (layerIdx === -1) {
+                    btn.style.opacity = '0.28';
+                } else {
+                    const localT = detailLayerAnimTime - layerIdx * DETAIL_LAYER_STAGGER;
+                    const alpha = localT <= 0 ? 0.16 : 0.16 + 0.84 * easeInOutCubic(Math.min(1, localT / DETAIL_LAYER_FADE));
+                    btn.style.opacity = alpha.toFixed(2);
+                }
+            });
+
+            if (detailLayerAnimTime >= blendStart + DETAIL_LAYER_BLEND) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pTargetX[i];
+                    py[i] = pTargetY[i];
+                }
+                detailLayerAnimActive = false;
+                settleFramesLeft = 0;
+                updateDetailFilterUI();
             }
         }
 
-        // Proyección nodal estable dentro de placa circular (sin deriva, sin pérdida de arena)
-        function moveParticleToNodalLine(i, cx, cy, radius, evalFn, maxRRatio = 0.925) {
+        /**
+         * ============================================================================
+         * ANIMACIÓN A · PICTOGRAMAS: DESCOMPOSICIÓN ESPECTRAL EN CINTAS ARMÓNICAS
+         * (Sin cúmulo central: cada fuente se separa por color en cascada izq → der)
+         * ============================================================================
+         */
+        function startPictogramsPrismTransition(fromIntro = false) {
+            stageAnimActive = true;
+            morphAnimActive = false;
+            stageAnimTime = 0;
+            stageAnimMode = 'prismSplit';
+            stageAnimDuration = 1.65;
+            prismFromIntro = fromIntro;
+            stageRevealAlpha = 0.02;
+
+            for (let k = 0; k < 4; k++) pictoPlateAlphas[k] = 0;
+
+            const introPlate = getIntroPlateGeometry();
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                let sx = px[i];
+                let sy = py[i];
+                if (!Number.isFinite(sx) || !Number.isFinite(sy) || (sx === 0 && sy === 0)) {
+                    const a = Math.random() * Math.PI * 2;
+                    const r = Math.sqrt(Math.random()) * introPlate.radius * 0.92;
+                    sx = introPlate.cx + Math.cos(a) * r;
+                    sy = introPlate.cy + Math.sin(a) * r;
+                }
+                pStartX[i] = sx;
+                pStartY[i] = sy;
+            }
+
+            // Precalcular los 4 patrones nodales cubriendo el 100% de cada círculo
+            computeFullSphereSettledTargets();
+
+            // Punto intermedio en arco espectral (elevado o hundido según canal de color)
+            const arcSigns = [-1, 1, -1, 1];
+            for (let i = 0; i < activeParticleCount; i++) {
+                const zIdx = pZoneAssign[i] || 0;
+                const midX = (pStartX[i] + pTargetX[i]) * 0.5;
+                const midY = (pStartY[i] + pTargetY[i]) * 0.5;
+                const ribbonLift = arcSigns[zIdx] * (52 + Math.abs(pBandOffset[i]) * 38);
+                pHeapX[i] = midX + pBandOffset[i] * 26;
+                pHeapY[i] = midY + ribbonLift;
+
+                px[i] = pStartX[i];
+                py[i] = pStartY[i];
+                vx[i] = 0;
+                vy[i] = 0;
+            }
+        }
+
+        function stepPictogramsPrismAnimation() {
+            const pGlobal = Math.min(1, stageAnimTime / stageAnimDuration);
+            stageRevealAlpha = Math.min(1, pGlobal / 0.55);
+
+            // Cada círculo entra de forma escalonada de izquierda a derecha
+            for (let k = 0; k < 4; k++) {
+                const startT = k * 0.10;
+                const localP = Math.max(0, Math.min(1, (pGlobal - startT) / (1 - 0.30)));
+                pictoPlateAlphas[k] = easeInOutCubic(Math.min(1, localP / 0.58));
+            }
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                const zIdx = pZoneAssign[i] || 0;
+                const startT = zIdx * 0.085 + pPhase[i] * 0.04;
+                const span = Math.max(0.45, 1 - startT);
+                const rawT = Math.max(0, Math.min(1, (pGlobal - startT) / span));
+                const t = easeInOutCubic(rawT);
+                const invT = 1 - t;
+
+                // Curva cuadrática de Bézier + ondulación armónica que se amortigua al llegar a la placa
+                const bx = invT * invT * pStartX[i] + 2 * invT * t * pHeapX[i] + t * t * pTargetX[i];
+                const by = invT * invT * pStartY[i] + 2 * invT * t * pHeapY[i] + t * t * pTargetY[i];
+                const ripple = Math.sin(rawT * Math.PI * 2.0 + pPhase[i] * 6.28318) * (1 - rawT) * 7.5;
+
+                px[i] = bx;
+                py[i] = by + ripple;
+            }
+
+            if (pGlobal >= 1) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pTargetX[i];
+                    py[i] = pTargetY[i];
+                }
+                for (let k = 0; k < 4; k++) pictoPlateAlphas[k] = 1;
+                stageAnimActive = false;
+                stageRevealAlpha = 1;
+                settleFramesLeft = 0;
+            }
+        }
+
+        /**
+         * ============================================================================
+         * ANIMACIÓN B · SUPERPOSICIÓN TOTAL: EMANACIÓN DESVANECIDA DESDE EL CENTRO
+         * (Núcleo, arena, ejes y territorios nacen desvanecidos desde el centro)
+         * ============================================================================
+         */
+        function startOverviewCenterFadeTransition() {
+            stageAnimActive = true;
+            morphAnimActive = false;
+            stageAnimTime = 0;
+            stageAnimMode = 'centerFade';
+            stageAnimDuration = 1.75;
+            stageRevealAlpha = 0;
+
+            overviewHubAlpha = 0;
+            overviewRayProgress = 0;
+            overviewZonesAlpha = 0;
+            overviewSandAlpha = 0;
+
+            const { hub } = getOverviewConstellationGeometry();
+
+            // Precalcular las 4 placas territoriales superpuestas al 100% de cada esfera
+            computeFullSphereSettledTargets();
+
+            // Ubicar cada grano desvanecido en el centro, suavemente orientado hacia su destino
+            for (let i = 0; i < activeParticleCount; i++) {
+                const angToTarget = Math.atan2(pTargetY[i] - hub.cy, pTargetX[i] - hub.cx);
+                const spreadAng = angToTarget + pBandOffset[i] * 0.45;
+                const initR = Math.pow(pPhase[i], 0.65) * hub.radius * 0.78;
+
+                pStartX[i] = hub.cx + Math.cos(spreadAng) * initR;
+                pStartY[i] = hub.cy + Math.sin(spreadAng) * initR;
+                px[i] = pStartX[i];
+                py[i] = pStartY[i];
+                vx[i] = 0;
+                vy[i] = 0;
+            }
+        }
+
+        function stepOverviewCenterFadeAnimation() {
+            const p = Math.min(1, stageAnimTime / stageAnimDuration);
+
+            // Aparición desvanecida escalonada desde el centro hacia el exterior
+            overviewHubAlpha = easeInOutCubic(Math.min(1, p / 0.36));
+            overviewSandAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.05) / 0.62)));
+            overviewRayProgress = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.12) / 0.56)));
+            overviewZonesAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.42) / 0.54)));
+            stageRevealAlpha = overviewHubAlpha;
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                const delay = pPhase[i] * 0.14;
+                const rawT = Math.max(0, Math.min(1, (p - delay) / (1 - delay)));
+                const t = easeInOutCubic(rawT);
+
+                px[i] = pStartX[i] + (pTargetX[i] - pStartX[i]) * t;
+                py[i] = pStartY[i] + (pTargetY[i] - pStartY[i]) * t;
+            }
+
+            if (p >= 1) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pTargetX[i];
+                    py[i] = pTargetY[i];
+                }
+                overviewHubAlpha = 1;
+                overviewRayProgress = 1;
+                overviewZonesAlpha = 1;
+                overviewSandAlpha = 1;
+                stageAnimActive = false;
+                stageRevealAlpha = 1;
+                settleFramesLeft = 0;
+            }
+        }
+
+        // Derivada centrada normalizada por gradiente + confinamiento estricto + reciclaje interior
+        function moveParticleToNodalLine(
+            i,
+            cx,
+            cy,
+            radius,
+            evalFn,
+            maxRRatio = 0.965,
+            maxBandWidth = 0.072,
+            allowCursorPush = false
+        ) {
             let nx = (px[i] - cx) / radius;
             let ny = (py[i] - cy) / radius;
 
             let rNorm = Math.hypot(nx, ny);
-            if (rNorm > 1.25 || !Number.isFinite(rNorm)) {
-                const ang = Math.random() * Math.PI * 2;
-                const rad = Math.sqrt(Math.random()) * maxRRatio * 0.88;
+            if (rNorm > 1.3 || !Number.isFinite(rNorm)) {
+                const ang = pPhase[i] * 6.28318 + (i % 13) * 0.45;
+                const rad = (0.14 + Math.sqrt((i % 97) / 97) * 0.76) * maxRRatio;
                 nx = Math.cos(ang) * rad;
                 ny = Math.sin(ang) * rad;
                 px[i] = cx + nx * radius;
                 py[i] = cy + ny * radius;
                 vx[i] = 0;
                 vy[i] = 0;
+                rNorm = rad;
             }
 
             const eps = 0.015;
             const w0 = evalFn(nx, ny);
             const gx = (evalFn(nx + eps, ny) - evalFn(nx - eps, ny)) / (2 * eps);
             const gy = (evalFn(nx, ny + eps) - evalFn(nx, ny - eps)) / (2 * eps);
+            const gMag = Math.hypot(gx, gy);
 
-            const gradMag = Math.sqrt(gx * gx + gy * gy + 0.16);
-            const signedDist = w0 / gradMag;
-            const breathMod = 1 + 0.065 * Math.sin(simTime * 1.25 + pPhase[i] * 6.28318);
-            const spatialBand = (0.015 + pStrokeWeight[i] * 0.052) * breathMod;
-            const targetDist = pBandOffset[i] * spatialBand;
-            const distErr = signedDist - targetDist;
+            const signedDist = w0 / (gMag + 0.38);
+            const bandHalf = 0.012 + pStrokeWeight[i] * maxBandWidth;
+            const distErr = signedDist - pBandOffset[i] * bandHalf;
 
-            let stepX = (-distErr * gx) / gradMag;
-            let stepY = (-distErr * gy) / gradMag;
+            if (gMag > 0.025) {
+                const invG = 1 / gMag;
+                let stepLen = -distErr * 0.56;
+                if (stepLen > 0.068) stepLen = 0.068;
+                else if (stepLen < -0.068) stepLen = -0.068;
 
-            const stepLen = Math.hypot(stepX, stepY);
-            const maxStep = 0.055;
-            if (stepLen > maxStep) {
-                stepX = (stepX / stepLen) * maxStep;
-                stepY = (stepY / stepLen) * maxStep;
+                const stepX = gx * invG * stepLen;
+                const stepY = gy * invG * stepLen;
+
+                vx[i] = vx[i] * 0.54 + stepX * radius * 0.42;
+                vy[i] = vy[i] * 0.54 + stepY * radius * 0.42;
+            } else {
+                const jitterAng = simTime * 2.2 + pPhase[i] * 17.0;
+                vx[i] = vx[i] * 0.58 + Math.cos(jitterAng) * 0.55;
+                vy[i] = vy[i] * 0.58 + Math.sin(jitterAng) * 0.55;
             }
-
-            vx[i] = vx[i] * 0.46 + stepX * radius * 0.34;
-            vy[i] = vy[i] * 0.46 + stepY * radius * 0.34;
 
             const absErr = Math.abs(distErr);
             if (absErr > 0.045) {
-                const ag = Math.min(1.25, absErr * 2.1);
+                const ag = Math.min(1.85, absErr * 2.1);
                 vx[i] += (Math.random() - 0.5) * ag;
                 vy[i] += (Math.random() - 0.5) * ag;
+            }
+
+            if (allowCursorPush && pointerActive) {
+                const cdx = px[i] - pointerX;
+                const cdy = py[i] - pointerY;
+                const cDist = Math.hypot(cdx, cdy);
+                if (cDist > 1 && cDist < 64) {
+                    const push = (1 - cDist / 64) * 1.4;
+                    vx[i] += (cdx / cDist) * push;
+                    vy[i] += (cdy / cDist) * push;
+                }
             }
 
             px[i] += vx[i];
@@ -1342,9 +1908,9 @@
             const dist = Math.hypot(dx, dy);
             const maxR = radius * maxRRatio;
             if (dist > maxR && dist > 0.001) {
-                if (absErr > 0.09) {
+                if (absErr > 0.14 && Math.random() < 0.22) {
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(Math.random()) * maxR * 0.85;
+                    const rad = (0.12 + Math.pow(Math.random(), 0.46) * 0.84) * maxR;
                     px[i] = cx + Math.cos(ang) * rad;
                     py[i] = cy + Math.sin(ang) * rad;
                     vx[i] = 0;
@@ -1357,94 +1923,15 @@
                     vy[i] *= -0.22;
                 }
             }
-        }
 
-        // Proyección nodal en campo abierto rectangular para la portada (sin vibración)
-        function moveParticleOnOpenFieldFast(i, originX, originY, scale, colorIdx, ringLevel) {
-            const hzScale = pHzScale[i];
-            const nx = ((px[i] - originX) / scale) * hzScale;
-            const ny = ((py[i] - originY) / scale) * hzScale;
-
-            if (!Number.isFinite(nx) || !Number.isFinite(ny)) {
-                px[i] = Math.random() * width;
-                py[i] = Math.random() * height;
-                vx[i] = 0;
-                vy[i] = 0;
-                return;
-            }
-
-            const N = INTRO_GRID_N;
-            const ext = INTRO_GRID_EXTENT;
-            const u = ((nx + ext) / (ext * 2)) * (N - 1);
-            const v = ((ny + ext) / (ext * 2)) * (N - 1);
-
-            let w0 = 0;
-            let gx = 0;
-            let gy = 0;
-
-            if (u >= 0 && u < N - 1 && v >= 0 && v < N - 1) {
-                const ix = u | 0;
-                const iy = v | 0;
-                const fx = u - ix;
-                const fy = v - iy;
-                const base = (colorIdx * 3 + (ringLevel - 1)) * N * N + iy * N + ix;
-                const b00 = base;
-                const b10 = base + 1;
-                const b01 = base + N;
-                const b11 = base + N + 1;
-
-                const w00 = (1 - fx) * (1 - fy);
-                const w10 = fx * (1 - fy);
-                const w01 = (1 - fx) * fy;
-                const w11 = fx * fy;
-
-                w0 = introFieldVal[b00] * w00 + introFieldVal[b10] * w10 + introFieldVal[b01] * w01 + introFieldVal[b11] * w11;
-                gx = introFieldGx[b00] * w00 + introFieldGx[b10] * w10 + introFieldGx[b01] * w01 + introFieldGx[b11] * w11;
-                gy = introFieldGy[b00] * w00 + introFieldGy[b10] * w10 + introFieldGy[b01] * w01 + introFieldGy[b11] * w11;
-            } else {
-                const wKey = WAVE_KEYS[colorIdx];
-                const eps = 0.015;
-                w0 = evaluateIntroFieldWave(nx, ny, wKey, ringLevel);
-                gx = (evaluateIntroFieldWave(nx + eps, ny, wKey, ringLevel) - evaluateIntroFieldWave(nx - eps, ny, wKey, ringLevel)) / (2 * eps);
-                gy = (evaluateIntroFieldWave(nx, ny + eps, wKey, ringLevel) - evaluateIntroFieldWave(nx, ny - eps, wKey, ringLevel)) / (2 * eps);
-            }
-
-            const gradMag = Math.sqrt(gx * gx + gy * gy + 0.16);
-            const signedDist = w0 / gradMag;
-            const spatialBand = 0.017 + pStrokeWeight[i] * 0.056;
-            const targetDist = pBandOffset[i] * spatialBand;
-            const distErr = signedDist - targetDist;
-
-            // Cuando el grano ya está asentado, queda completamente quieto en su posición (sin vibración)
-            const absErr = Math.abs(distErr);
-            if (absErr <= 0.03) {
-                vx[i] = 0;
-                vy[i] = 0;
-                return;
-            }
-
-            let stepX = (-distErr * gx) / gradMag;
-            let stepY = (-distErr * gy) / gradMag;
-
-            const stepLen = Math.hypot(stepX, stepY);
-            const maxStep = 0.052;
-            if (stepLen > maxStep) {
-                stepX = (stepX / stepLen) * maxStep;
-                stepY = (stepY / stepLen) * maxStep;
-            }
-
-            vx[i] = vx[i] * 0.42 + stepX * scale * 0.34;
-            vy[i] = vy[i] * 0.42 + stepY * scale * 0.34;
-
-            px[i] += vx[i];
-            py[i] += vy[i];
-
-            const margin = 12;
-            if (px[i] < -margin || px[i] > width + margin || py[i] < -margin || py[i] > height + margin) {
-                px[i] = Math.random() * width;
-                py[i] = Math.random() * height;
-                vx[i] = 0;
-                vy[i] = 0;
+            // En la portada, mantener despejado el centro donde vive la tuerca metálica
+            if (currentStage === 'intro') {
+                const nutClearR = Math.max(15, radius * 0.075);
+                if (dist < nutClearR && dist > 0.001) {
+                    const pushOut = nutClearR / dist;
+                    px[i] = cx + dx * pushOut;
+                    py[i] = cy + dy * pushOut;
+                }
             }
         }
 
@@ -1452,17 +1939,36 @@
             if (activeParticleCount === 0) return;
 
             if (currentStage === 'intro') {
-                const field = getIntroFieldGeometry();
+                const plate = getIntroPlateGeometry();
                 for (let i = 0; i < activeParticleCount; i++) {
-                    moveParticleOnOpenFieldFast(i, field.originX, field.originY, field.scale, pWaveColor[i], pRingLevel[i]);
+                    const wKey = WAVE_KEYS[pWaveColor[i]];
+                    const rLvl = pRingLevel[i];
+                    const hzS = pHzScale[i];
+                    moveParticleToNodalLine(
+                        i,
+                        plate.cx,
+                        plate.cy,
+                        plate.radius,
+                        (nx, ny) => evaluateIntroTotalWave(nx * hzS, ny * hzS, wKey, rLvl),
+                        0.97,
+                        0.062,
+                        false
+                    );
                 }
             } else if (currentStage === 'pictograms') {
                 const { plates } = getPictogramCatalogGeometry();
                 for (let i = 0; i < activeParticleCount; i++) {
                     const plate = plates[pZoneAssign[i]] || plates[0];
                     const wKey = plate.key;
-                    moveParticleToNodalLine(i, plate.cx, plate.cy, plate.radius, (nx, ny) =>
-                        evaluateBourkeChladniMode(wKey, catalogRingLevel, nx, ny)
+                    moveParticleToNodalLine(
+                        i,
+                        plate.cx,
+                        plate.cy,
+                        plate.radius,
+                        (nx, ny) => evaluateBourkeChladniMode(wKey, catalogRingLevel, nx, ny),
+                        0.965,
+                        0.068,
+                        false
                     );
                 }
             } else if (currentStage === 'overview') {
@@ -1472,8 +1978,15 @@
                     const wKey = WAVE_KEYS[pWaveColor[i]];
                     const rLvl = pRingLevel[i];
                     const hzS = pHzScale[i];
-                    moveParticleToNodalLine(i, zone.cx, zone.cy, zone.radius, (nx, ny) =>
-                        evaluateZoneTotalWave(nx * hzS, ny * hzS, zone.key, wKey, rLvl, 'todos')
+                    moveParticleToNodalLine(
+                        i,
+                        zone.cx,
+                        zone.cy,
+                        zone.radius,
+                        (nx, ny) => evaluateZoneTotalWave(nx * hzS, ny * hzS, zone.key, wKey, rLvl, 'todos'),
+                        0.965,
+                        0.068,
+                        false
                     );
                 }
             } else {
@@ -1486,12 +1999,26 @@
                     const hzS = pHzScale[i];
 
                     if (isSingleWaveMode) {
-                        moveParticleToNodalLine(i, plate.cx, plate.cy, plate.radius, (nx, ny) =>
-                            evaluateBourkeChladniMode(wKey, rLvl, nx * hzS, ny * hzS)
+                        moveParticleToNodalLine(
+                            i,
+                            plate.cx,
+                            plate.cy,
+                            plate.radius,
+                            (nx, ny) => evaluateBourkeChladniMode(wKey, rLvl, nx * hzS, ny * hzS),
+                            0.965,
+                            0.072,
+                            false
                         );
                     } else {
-                        moveParticleToNodalLine(i, plate.cx, plate.cy, plate.radius, (nx, ny) =>
-                            evaluateZoneTotalWave(nx * hzS, ny * hzS, activePlaceKey, wKey, rLvl, activeRingFilter)
+                        moveParticleToNodalLine(
+                            i,
+                            plate.cx,
+                            plate.cy,
+                            plate.radius,
+                            (nx, ny) => evaluateZoneTotalWave(nx * hzS, ny * hzS, activePlaceKey, wKey, rLvl, activeRingFilter),
+                            0.965,
+                            0.072,
+                            false
                         );
                     }
                 }
@@ -1500,28 +2027,13 @@
 
         /**
          * ============================================================================
-         * 7. RENDERIZADO DEL LIENZO (ARENA + CIRCUNFERENCIA ÚNICA ESTÁTICA)
+         * 7. RENDERIZADO DEL LIENZO (ARENA + TUERCA CENTRAL + CIRCUNFERENCIA ESTÁTICA)
          * ============================================================================
          */
         function getThemeInk(alpha = 1) {
             return isDarkTheme
                 ? `rgba(250, 246, 238, ${alpha})`
                 : `rgba(17, 17, 17, ${alpha})`;
-        }
-
-        function drawRoundedRectPath(x, y, w, h, r) {
-            const rr = Math.min(r, w * 0.5, h * 0.5);
-            ctx.beginPath();
-            ctx.moveTo(x + rr, y);
-            ctx.lineTo(x + w - rr, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
-            ctx.lineTo(x + w, y + h - rr);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-            ctx.lineTo(x + rr, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
-            ctx.lineTo(x, y + rr);
-            ctx.quadraticCurveTo(x, y, x + rr, y);
-            ctx.closePath();
         }
 
         function drawPictogramCanvasIcon(key, cx, cy, size, colorHex) {
@@ -1532,85 +2044,132 @@
             ctx.lineWidth = 1.85;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
-            const u = size / 20;
-            const tx = x => (x - 12) * u;
-            const ty = y => (y - 12) * u;
+            const s = size * 0.5;
 
             if (key === 'transito') {
                 // Auto
                 ctx.beginPath();
-                ctx.moveTo(tx(5), ty(13));
-                ctx.lineTo(tx(6.8), ty(8));
-                ctx.lineTo(tx(17.2), ty(8));
-                ctx.lineTo(tx(19), ty(13));
-                ctx.stroke();
-
-                drawRoundedRectPath(tx(3), ty(13), 18 * u, 4.2 * u, 1.4 * u);
+                ctx.moveTo(-s * 0.65, 0);
+                ctx.lineTo(-s * 0.42, -s * 0.56);
+                ctx.lineTo(s * 0.42, -s * 0.56);
+                ctx.lineTo(s * 0.65, 0);
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.arc(tx(7.2), ty(18.2), 1.5 * u, 0, Math.PI * 2);
+                ctx.rect(-s * 0.88, 0, s * 1.76, s * 0.44);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(-s * 0.48, s * 0.56, s * 0.19, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.beginPath();
-                ctx.arc(tx(16.8), ty(18.2), 1.5 * u, 0, Math.PI * 2);
+                ctx.arc(s * 0.48, s * 0.56, s * 0.19, 0, Math.PI * 2);
                 ctx.stroke();
             } else if (key === 'obras') {
                 // Martillo
                 ctx.beginPath();
-                ctx.moveTo(tx(14.5), ty(4.5));
-                ctx.lineTo(tx(19.5), ty(9.5));
-                ctx.lineTo(tx(17.2), ty(11.8));
-                ctx.lineTo(tx(12.2), ty(6.8));
+                ctx.moveTo(-s * 0.72, s * 0.72);
+                ctx.lineTo(s * 0.22, -s * 0.22);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(s * 0.08, -s * 0.72);
+                ctx.lineTo(s * 0.72, -s * 0.08);
+                ctx.lineTo(s * 0.44, s * 0.20);
+                ctx.lineTo(-s * 0.20, -s * 0.44);
                 ctx.closePath();
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.moveTo(tx(12.2), ty(6.8));
-                ctx.quadraticCurveTo(tx(9.2), ty(4.0), tx(7.0), ty(5.1));
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(tx(4.5), ty(19.5));
-                ctx.lineTo(tx(13.7), ty(10.3));
+                ctx.moveTo(-s * 0.08, -s * 0.56);
+                ctx.quadraticCurveTo(-s * 0.38, -s * 0.80, -s * 0.58, -s * 0.58);
                 ctx.stroke();
             } else if (key === 'personas') {
                 // Persona
                 ctx.beginPath();
-                ctx.arc(tx(12), ty(7.5), 3.2 * u, 0, Math.PI * 2);
+                ctx.arc(0, -s * 0.36, s * 0.32, 0, Math.PI * 2);
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.moveTo(tx(6), ty(19.5));
-                ctx.bezierCurveTo(tx(6), ty(16.2), tx(8.7), ty(14), tx(12), ty(14));
-                ctx.bezierCurveTo(tx(15.3), ty(14), tx(18), ty(16.2), tx(18), ty(19.5));
+                ctx.arc(0, s * 0.72, s * 0.64, Math.PI * 1.12, Math.PI * 1.88);
                 ctx.stroke();
             } else {
                 // Ave (Naturaleza)
                 ctx.beginPath();
-                ctx.moveTo(tx(16.5), ty(8.5));
-                ctx.bezierCurveTo(tx(18), ty(8.5), tx(19), ty(9.5), tx(19), ty(10.8));
-                ctx.bezierCurveTo(tx(19), ty(14), tx(16), ty(17), tx(11.5), ty(17));
-                ctx.bezierCurveTo(tx(8.7), ty(17), tx(6.5), ty(16.2), tx(4), ty(14.8));
-                ctx.lineTo(tx(7.8), ty(12.6));
+                ctx.moveTo(-s * 0.86, s * 0.34);
+                ctx.quadraticCurveTo(-s * 0.18, s * 0.66, s * 0.42, s * 0.28);
+                ctx.quadraticCurveTo(s * 0.78, s * 0.04, s * 0.68, -s * 0.28);
+                ctx.quadraticCurveTo(s * 0.56, -s * 0.52, s * 0.26, -s * 0.40);
+                ctx.quadraticCurveTo(s * 0.02, -s * 0.26, -s * 0.16, -s * 0.04);
+                ctx.lineTo(-s * 0.86, s * 0.34);
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.moveTo(tx(19), ty(10));
-                ctx.lineTo(tx(21.2), ty(10.7));
-                ctx.lineTo(tx(19), ty(11.5));
+                ctx.moveTo(-s * 0.16, -s * 0.04);
+                ctx.lineTo(-s * 0.54, -s * 0.76);
+                ctx.quadraticCurveTo(-s * 0.14, -s * 0.54, s * 0.10, -s * 0.14);
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.moveTo(tx(16.5), ty(8.5));
-                ctx.bezierCurveTo(tx(14.7), ty(8.5), tx(13.3), ty(9.7), tx(12.3), ty(11.3));
-                ctx.lineTo(tx(7.2), ty(5.2));
-                ctx.bezierCurveTo(tx(6.9), ty(8.0), tx(8.0), ty(10.6), tx(10.3), ty(12.4));
+                ctx.moveTo(s * 0.68, -s * 0.28);
+                ctx.lineTo(s * 0.94, -s * 0.18);
+                ctx.lineTo(s * 0.68, -s * 0.08);
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.arc(tx(16.8), ty(10.2), 0.75 * u, 0, Math.PI * 2);
+                ctx.arc(s * 0.46, -s * 0.26, 1.1, 0, Math.PI * 2);
                 ctx.fill();
             }
+            ctx.restore();
+        }
+
+        function drawCentralNut(cx, cy, alpha = 1) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(cx, cy);
+
+            ctx.beginPath();
+            ctx.arc(0, 1.5, 11.5, 0, Math.PI * 2);
+            ctx.fillStyle = isDarkTheme ? 'rgba(0,0,0,0.48)' : 'rgba(17,17,17,0.16)';
+            ctx.fill();
+
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+                const a = (Math.PI / 3) * i - Math.PI / 6;
+                const x = Math.cos(a) * 10.5;
+                const y = Math.sin(a) * 10.5;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+
+            const metalGrad = ctx.createLinearGradient(-10, -10, 10, 10);
+            if (isDarkTheme) {
+                metalGrad.addColorStop(0, '#D4D4D8');
+                metalGrad.addColorStop(0.5, '#71717A');
+                metalGrad.addColorStop(1, '#3F3F46');
+            } else {
+                metalGrad.addColorStop(0, '#F4F4F5');
+                metalGrad.addColorStop(0.5, '#A1A1AA');
+                metalGrad.addColorStop(1, '#52525B');
+            }
+            ctx.fillStyle = metalGrad;
+            ctx.fill();
+            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = isDarkTheme ? '#E4E4E7' : '#3F3F46';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 5.6, 0, Math.PI * 2);
+            ctx.strokeStyle = isDarkTheme ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.75)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = isDarkTheme ? '#18181B' : '#27272A';
+            ctx.fill();
+
             ctx.restore();
         }
 
@@ -1619,32 +2178,37 @@
 
             const palette = isDarkTheme ? PIGMENT_RGB.dark : PIGMENT_RGB.light;
             const globalAlpha = stageAnimActive
-                ? 1
+                ? (stageAnimMode === 'centerFade' ? overviewSandAlpha : 1)
                 : ((currentStage === 'pictograms' || currentStage === 'overview')
                     ? stageRevealAlpha
                     : 1);
 
-            const isIntro = currentStage === 'intro';
-            const animProgress = stageAnimActive ? Math.min(1, stageAnimTime / STAGE_ANIM_DURATION) : 1;
-            const isFlowingHeap = stageAnimActive && animProgress < 0.60;
-            const waveWakeBoost = (stageAnimActive && animProgress >= 0.60)
-                ? 1 + Math.sin(((animProgress - 0.60) / 0.40) * Math.PI) * 1.15
-                : 1;
-            const tSlow = simTime * 1.15;
-            const tMed = simTime * 5.2;
+            const isFlowing = stageAnimActive || morphAnimActive;
+            const baseOpacity = globalAlpha * (isDarkTheme ? 0.96 : 0.95);
 
             ctx.save();
-            ctx.globalAlpha = globalAlpha * (isDarkTheme ? 0.96 : 0.95);
 
             for (let colorIdx = 0; colorIdx < 4; colorIdx++) {
+                let layerAlpha = 1;
+                if (detailLayerAnimActive && currentStage === 'detail') {
+                    const wKey = WAVE_KEYS[colorIdx];
+                    const layerIdx = detailLayerWaves.indexOf(wKey);
+                    if (layerIdx === -1) continue;
+                    const localT = detailLayerAnimTime - layerIdx * DETAIL_LAYER_STAGGER;
+                    if (localT <= 0) continue;
+                    layerAlpha = easeInOutCubic(Math.min(1, localT / DETAIL_LAYER_FADE));
+                }
+
+                ctx.globalAlpha = baseOpacity * layerAlpha;
+
                 for (let variant = 0; variant < 3; variant++) {
                     const rgb = palette[colorIdx][variant];
                     ctx.fillStyle = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
-                    const varSpeed = 1.6 + variant * 0.65;
+                    const speedX = 1.65 + variant * 0.25;
+                    const speedY = 1.42 + variant * 0.22;
                     ctx.beginPath();
 
-                    if (isIntro || isFlowingHeap) {
-                        // En portada (sin vibración) y durante el viaje hacia el cúmulo, trazado limpio
+                    if (isFlowing) {
                         for (let i = 0; i < activeParticleCount; i++) {
                             if (pWaveColor[i] !== colorIdx || pShadeVariant[i] !== variant) continue;
 
@@ -1658,27 +2222,10 @@
                         for (let i = 0; i < activeParticleCount; i++) {
                             if (pWaveColor[i] !== colorIdx || pShadeVariant[i] !== variant) continue;
 
+                            // Movimiento suave de cada grano en su lugar, sin vibración que deforme la onda
                             const ph = pPhase[i];
-                            const edgeFactor = Math.abs(pBandOffset[i]);
-                            const baseX = px[i];
-                            const baseY = py[i];
-
-                            const pulse = 0.52 + 0.48 * Math.sin(tSlow + ph * 6.28318 + (baseX + baseY) * 0.0075);
-                            const amp = (0.14 + edgeFactor * 0.78) * pulse * waveWakeBoost;
-
-                            let hop = 0;
-                            if (edgeFactor > 0.58) {
-                                const hopWave = Math.sin(simTime * (3.6 + ph * 6.4) + ph * 21.3);
-                                if (hopWave > 0.91) {
-                                    hop = (hopWave - 0.91) * 13.5 * edgeFactor * waveWakeBoost;
-                                }
-                            }
-
-                            const ang = ph * 6.28318 + simTime * varSpeed;
-                            const shimmerX = Math.cos(ang) * amp + Math.sin(tMed + ph * 13.1) * hop;
-                            const shimmerY = Math.sin(ang * 1.19) * amp + Math.cos(tMed + ph * 11.7) * hop;
-                            const x = baseX + shimmerX;
-                            const y = baseY + shimmerY;
+                            const x = px[i] + Math.sin(simTime * speedX + ph * 6.28318) * 0.48;
+                            const y = py[i] + Math.cos(simTime * speedY + ph * 9.42477) * 0.48;
                             const sz = pSize[i];
 
                             ctx.rect(x - sz * 0.5, y - sz * 0.5, sz, sz);
@@ -1690,117 +2237,163 @@
             ctx.restore();
         }
 
+        function renderIntroOverlay() {
+            const plate = getIntroPlateGeometry();
+            drawCentralNut(plate.cx, plate.cy, 1);
+        }
+
         function renderPictogramCatalogOverlay() {
             const { plates } = getPictogramCatalogGeometry();
-            const slideOffset = (1 - stageRevealAlpha) * 10;
 
-            ctx.save();
-            ctx.globalAlpha = stageRevealAlpha;
+            // Si venimos de la portada, la tuerca central se desvanece mientras salen las 4 cintas de color
+            if (stageAnimActive && stageAnimMode === 'prismSplit' && prismFromIntro) {
+                const nutFade = Math.max(0, 1 - (stageAnimTime / (stageAnimDuration * 0.24)));
+                if (nutFade > 0.01) {
+                    const introPlate = getIntroPlateGeometry();
+                    drawCentralNut(introPlate.cx, introPlate.cy, nutFade);
+                }
+            }
 
-            // Sin línea central: los 4 discos flotan limpios con solo su ícono y nombre arriba
-            plates.forEach(p => {
+            plates.forEach((p, idx) => {
+                const alpha = stageAnimActive ? pictoPlateAlphas[idx] : stageRevealAlpha;
+                if (alpha <= 0.01) return;
+
+                const slideOffset = (1 - alpha) * 10;
                 const w = WAVE_TYPES[p.key];
                 const isHovered = hoveredItem && hoveredItem.type === 'pictoPlate' && hoveredItem.key === p.key;
                 const accentHex = isDarkTheme ? w.hexDarkBg : w.hex;
 
+                ctx.save();
+                ctx.globalAlpha = alpha;
+
                 ctx.beginPath();
                 ctx.arc(p.cx, p.cy, p.radius, 0, Math.PI * 2);
-                ctx.strokeStyle = isHovered ? accentHex : getThemeInk(0.30);
-                ctx.lineWidth = isHovered ? 1.85 : 1.15;
+                ctx.strokeStyle = isHovered ? accentHex : getThemeInk(0.26);
+                ctx.lineWidth = isHovered ? 1.85 : 1.1;
                 ctx.stroke();
 
-                // Solo pictograma (ícono) y nombre encima del círculo
-                const labelY = p.cy - p.radius - 16 - slideOffset;
-                drawPictogramCanvasIcon(p.key, p.cx, labelY - 22, 20, accentHex);
+                const iconY = p.cy - p.radius - 28 - slideOffset;
+                drawPictogramCanvasIcon(p.key, p.cx, iconY - 11, 17, accentHex);
 
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillStyle = isHovered ? accentHex : getThemeInk(0.90);
+                ctx.fillStyle = isHovered ? accentHex : getThemeInk(0.88);
                 ctx.font = '600 12.5px Montserrat';
-                ctx.fillText(w.pictogramName, p.cx, labelY);
-            });
+                ctx.fillText(w.pictogramName, p.cx, iconY + 11);
 
-            ctx.restore();
+                ctx.restore();
+            });
         }
 
         function renderOverviewConstellation() {
-            const { hub, zones } = getOverviewConstellationGeometry();
-            const slideOffset = (1 - stageRevealAlpha) * 10;
+            const { hub, zones, cityLabels } = getOverviewConstellationGeometry();
+            const hubAlpha = stageAnimActive ? overviewHubAlpha : stageRevealAlpha;
+            const rayProg = stageAnimActive ? overviewRayProgress : 1;
+            const zonesAlpha = stageAnimActive ? overviewZonesAlpha : stageRevealAlpha;
+            const slideOffset = (1 - zonesAlpha) * 8;
 
-            ctx.save();
-            ctx.globalAlpha = stageRevealAlpha;
+            // 1. Ejes conectores que crecen desde el núcleo central hacia los 4 territorios
+            if (rayProg > 0.01) {
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, rayProg * 1.2) * hubAlpha;
+                zones.forEach(z => {
+                    const angle = Math.atan2(z.cy - hub.cy, z.cx - hub.cx);
+                    const x1 = hub.cx + Math.cos(angle) * (hub.radius + 8);
+                    const y1 = hub.cy + Math.sin(angle) * (hub.radius + 8);
+                    const x2Full = z.cx - Math.cos(angle) * (z.radius + 8);
+                    const y2Full = z.cy - Math.sin(angle) * (z.radius + 8);
+                    const x2 = x1 + (x2Full - x1) * rayProg;
+                    const y2 = y1 + (y2Full - y1) * rayProg;
 
-            zones.forEach(z => {
-                const angle = Math.atan2(z.cy - hub.cy, z.cx - hub.cx);
-                const x1 = hub.cx + Math.cos(angle) * (hub.radius + 8);
-                const y1 = hub.cy + Math.sin(angle) * (hub.radius + 8);
-                const x2 = z.cx - Math.cos(angle) * (z.radius + 8);
-                const y2 = z.cy - Math.sin(angle) * (z.radius + 8);
-
-                ctx.beginPath();
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-                ctx.strokeStyle = getThemeInk(0.16);
-                ctx.lineWidth = 1;
-                ctx.stroke();
-            });
-
-            let startAng = -Math.PI / 2;
-            WAVE_KEYS.forEach(wKey => {
-                const count = globalWaveCounts[wKey];
-                const sweep = (count / Math.max(1, globalTotalSurveys)) * (Math.PI * 2);
-                ctx.beginPath();
-                ctx.arc(hub.cx, hub.cy, hub.radius, startAng, startAng + Math.max(0.05, sweep - 0.05));
-                ctx.strokeStyle = isDarkTheme ? WAVE_TYPES[wKey].hexDarkBg : WAVE_TYPES[wKey].hex;
-                ctx.lineWidth = 3.0;
-                ctx.stroke();
-                startAng += sweep;
-            });
-
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = getThemeInk(0.92);
-            ctx.font = '700 15px Montserrat';
-            ctx.fillText(`${globalTotalSurveys}`, hub.cx, hub.cy - 6);
-            ctx.fillStyle = getThemeInk(0.62);
-            ctx.font = '600 8.5px Montserrat';
-            ctx.fillText('FICHAS', hub.cx, hub.cy + 10);
-
-            if (globalHzOverall.avg !== null) {
-                ctx.fillStyle = getThemeInk(0.68);
-                ctx.font = '600 10px Montserrat';
-                ctx.fillText(`Prom. ${globalHzOverall.avg} Hz`, hub.cx, hub.cy + hub.radius + 16);
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.strokeStyle = getThemeInk(0.16);
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                });
+                ctx.restore();
             }
 
-            zones.forEach(z => {
-                const place = PLACES_DATA[z.key];
-                const summary = placeHarmonicSummary[z.key];
-                const isHovered = hoveredItem && hoveredItem.type === 'zone' && hoveredItem.key === z.key;
-                const domColor = isDarkTheme
-                    ? WAVE_TYPES[summary.dominantWave].hexDarkBg
-                    : WAVE_TYPES[summary.dominantWave].hex;
+            // 2. Núcleo central (35 FICHAS)
+            if (hubAlpha > 0.01) {
+                ctx.save();
+                ctx.globalAlpha = hubAlpha;
 
-                ctx.beginPath();
-                ctx.arc(z.cx, z.cy, z.radius, 0, Math.PI * 2);
-                ctx.strokeStyle = isHovered ? domColor : getThemeInk(0.30);
-                ctx.lineWidth = isHovered ? 2.0 : 1.2;
-                ctx.stroke();
+                let startAng = -Math.PI / 2;
+                WAVE_KEYS.forEach(wKey => {
+                    const count = globalWaveCounts[wKey];
+                    const sweep = (count / Math.max(1, globalTotalSurveys)) * (Math.PI * 2);
+                    ctx.beginPath();
+                    ctx.arc(hub.cx, hub.cy, hub.radius, startAng, startAng + Math.max(0.05, sweep - 0.05));
+                    ctx.strokeStyle = isDarkTheme ? WAVE_TYPES[wKey].hexDarkBg : WAVE_TYPES[wKey].hex;
+                    ctx.lineWidth = 2.8;
+                    ctx.stroke();
+                    startAng += sweep;
+                });
 
-                ctx.fillStyle = getThemeInk(0.94);
-                ctx.font = '700 13px Montserrat';
-                ctx.fillText(place.name, z.cx, z.cy - z.radius - 18 - slideOffset);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = getThemeInk(0.92);
+                ctx.font = '700 15px Montserrat';
+                ctx.fillText(`${globalTotalSurveys}`, hub.cx, hub.cy - 9);
+                ctx.fillStyle = getThemeInk(0.60);
+                ctx.font = '600 8px Montserrat';
+                ctx.fillText('FICHAS', hub.cx, hub.cy + 4);
+                if (globalHzOverall.avg !== null) {
+                    ctx.fillStyle = getThemeInk(0.56);
+                    ctx.font = '600 8.5px Montserrat';
+                    ctx.fillText(`Prom. ${globalHzOverall.avg} Hz`, hub.cx, hub.cy + 16);
+                }
+                ctx.restore();
+            }
 
-                ctx.fillStyle = isHovered ? getThemeInk(0.95) : getThemeInk(0.68);
-                ctx.font = '500 10.5px Montserrat';
-                const bottomInfo = summary.total === 0
-                    ? '0 fichas registradas'
-                    : (summary.avgHz !== null
-                        ? `${WAVE_TYPES[summary.dominantWave].pictogramName} · ${summary.avgHz} Hz · ${summary.total} fichas`
-                        : `${WAVE_TYPES[summary.dominantWave].pictogramName} · ${summary.total} fichas`);
-                ctx.fillText(bottomInfo, z.cx, z.cy + z.radius + 22 + slideOffset);
-            });
+            // 3. Placas territoriales y micro-títulos de ciudad
+            if (zonesAlpha > 0.01) {
+                ctx.save();
+                ctx.globalAlpha = zonesAlpha;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
 
-            ctx.restore();
+                if (cityLabels) {
+                    ctx.fillStyle = getThemeInk(0.42);
+                    ctx.font = '600 9.5px Montserrat';
+                    cityLabels.forEach(lbl => {
+                        ctx.fillText(lbl.text, lbl.cx, lbl.cy);
+                    });
+                }
+
+                zones.forEach(z => {
+                    const place = PLACES_DATA[z.key];
+                    const summary = placeHarmonicSummary[z.key];
+                    const isHovered = hoveredItem && hoveredItem.type === 'zone' && hoveredItem.key === z.key;
+                    const domColor = isDarkTheme
+                        ? WAVE_TYPES[summary.dominantWave].hexDarkBg
+                        : WAVE_TYPES[summary.dominantWave].hex;
+
+                    ctx.beginPath();
+                    ctx.arc(z.cx, z.cy, z.radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = isHovered ? domColor : getThemeInk(0.28);
+                    ctx.lineWidth = isHovered ? 2.0 : 1.15;
+                    ctx.stroke();
+
+                    ctx.fillStyle = getThemeInk(0.94);
+                    ctx.font = '700 12.5px Montserrat';
+                    ctx.fillText(place.name, z.cx, z.cy - z.radius - 16 - slideOffset);
+
+                    ctx.fillStyle = isHovered ? getThemeInk(0.95) : getThemeInk(0.66);
+                    ctx.font = '500 10px Montserrat';
+                    const hzTxt = summary.hzStats && summary.hzStats.avg !== null
+                        ? ` · ${summary.hzStats.avg} Hz`
+                        : '';
+                    const bottomInfo = summary.total === 0
+                        ? '0 fichas'
+                        : `${WAVE_TYPES[summary.dominantWave].pictogramName}${hzTxt} · ${summary.total} fichas`;
+                    ctx.fillText(bottomInfo, z.cx, z.cy + z.radius + 19 + slideOffset);
+                });
+
+                ctx.restore();
+            }
         }
 
         function renderDetailPlateOverlay() {
@@ -1809,13 +2402,24 @@
 
             ctx.save();
 
+            // Una sola circunferencia estática sin animación
             ctx.beginPath();
             ctx.arc(plate.cx, plate.cy, plate.radius, 0, Math.PI * 2);
-            ctx.strokeStyle = getThemeInk(0.32);
-            ctx.lineWidth = 1.3;
+            ctx.strokeStyle = getThemeInk(0.30);
+            ctx.lineWidth = 1.25;
             ctx.stroke();
 
+            // Puntos sutiles de cada ficha sobre el perímetro de la circunferencia
             filtered.forEach(person => {
+                let dotAlpha = 1;
+                if (detailLayerAnimActive) {
+                    const lIdx = detailLayerWaves.indexOf(person.wave);
+                    if (lIdx === -1) return;
+                    const localT = detailLayerAnimTime - lIdx * DETAIL_LAYER_STAGGER;
+                    if (localT <= 0) return;
+                    dotAlpha = easeInOutCubic(Math.min(1, localT / DETAIL_LAYER_FADE));
+                }
+
                 const pxDot = plate.cx + Math.cos(person.angle) * plate.radius;
                 const pyDot = plate.cy + Math.sin(person.angle) * plate.radius;
                 const isIso = isolatedPerson && isolatedPerson.id === person.id;
@@ -1823,27 +2427,34 @@
                 const w = WAVE_TYPES[person.wave];
                 const col = isDarkTheme ? w.hexDarkBg : w.hex;
 
+                ctx.save();
+                ctx.globalAlpha = dotAlpha;
+
                 ctx.beginPath();
-                ctx.arc(pxDot, pyDot, isIso ? 6.2 : (isHov ? 5.2 : 3.4), 0, Math.PI * 2);
+                ctx.arc(pxDot, pyDot, isIso ? 6.2 : (isHov ? 5.2 : 3.5), 0, Math.PI * 2);
                 ctx.fillStyle = col;
                 ctx.fill();
 
                 if (isIso || isHov) {
                     ctx.beginPath();
-                    ctx.arc(pxDot, pyDot, 9.5, 0, Math.PI * 2);
+                    ctx.arc(pxDot, pyDot, 9.2, 0, Math.PI * 2);
                     ctx.strokeStyle = col;
-                    ctx.lineWidth = 1.25;
+                    ctx.lineWidth = 1.2;
                     ctx.stroke();
 
                     const fHz = getFichaHz(person);
-                    const lx = plate.cx + Math.cos(person.angle) * plate.radius * 1.12;
-                    const ly = plate.cy + Math.sin(person.angle) * plate.radius * 1.12;
-                    ctx.textAlign = Math.cos(person.angle) >= 0 ? 'left' : 'right';
-                    ctx.textBaseline = 'middle';
-                    ctx.font = '700 11px Montserrat';
-                    ctx.fillStyle = col;
-                    ctx.fillText(fHz !== null ? `${fHz} Hz` : person.id, lx, ly);
+                    if (fHz !== null) {
+                        const labelOutward = 1.11;
+                        const lx = plate.cx + Math.cos(person.angle) * plate.radius * labelOutward;
+                        const ly = plate.cy + Math.sin(person.angle) * plate.radius * labelOutward;
+                        ctx.textAlign = Math.cos(person.angle) >= 0 ? 'left' : 'right';
+                        ctx.textBaseline = 'middle';
+                        ctx.font = '700 11px Montserrat';
+                        ctx.fillStyle = col;
+                        ctx.fillText(`${fHz} Hz`, lx, ly);
+                    }
                 }
+                ctx.restore();
             });
 
             ctx.restore();
@@ -1866,14 +2477,116 @@
 
         /**
          * ============================================================================
-         * 8. ACTUALIZACIÓN DE INTERFAZ Y TIPOGRAFÍA
+         * 8. PLACAS DE REFERENCIA DE CHLADNI EN ABOUT + INTERFAZ Y TIPOGRAFÍA
          * ============================================================================
          */
+        function setAboutRefRing(level) {
+            aboutRefRing = Number(level);
+            [1, 2, 3].forEach(lvl => {
+                const btn = document.getElementById(`aboutRing-${lvl}`);
+                if (btn) btn.classList.toggle('active', aboutRefRing === lvl);
+            });
+            renderAboutChladniPlates();
+        }
+
+        function renderAboutChladniPlates() {
+            const palette = isDarkTheme ? PIGMENT_RGB.dark : PIGMENT_RGB.light;
+            const plateDpr = Math.min(window.devicePixelRatio || 1, 2);
+            const size = 132;
+            const cx = size * 0.5;
+            const cy = size * 0.5;
+            const radius = size * 0.45;
+
+            WAVE_KEYS.forEach(wKey => {
+                const tagEl = document.getElementById(`aboutModeTag-${wKey}`);
+                if (tagEl) tagEl.textContent = getShortChladniTag(wKey, aboutRefRing);
+
+                const hzEl = document.getElementById(`aboutHz-${wKey}`);
+                if (hzEl) {
+                    const baseArr = HZ_BASE[wKey];
+                    const activeHz = baseArr[aboutRefRing - 1];
+                    const realStats = globalHzByWave[wKey];
+                    const avgPart = realStats && realStats.avg !== null ? ` · Prom. fichas ${realStats.avg} Hz` : '';
+                    hzEl.textContent = `${baseArr[0]}–${baseArr[2]} Hz (${RING_LABELS[aboutRefRing]}: ${activeHz} Hz)${avgPart} · ${ABOUT_REGISTER_NOTES[wKey]}`;
+                }
+
+                const refCanvas = document.getElementById(`aboutPlate-${wKey}`);
+                if (!refCanvas) return;
+
+                refCanvas.width = Math.floor(size * plateDpr);
+                refCanvas.height = Math.floor(size * plateDpr);
+                const rCtx = refCanvas.getContext('2d');
+                rCtx.setTransform(plateDpr, 0, 0, plateDpr, 0, 0);
+                rCtx.clearRect(0, 0, size, size);
+
+                // Circunferencia estática sutil
+                rCtx.beginPath();
+                rCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+                rCtx.strokeStyle = getThemeInk(0.24);
+                rCtx.lineWidth = 1.1;
+                rCtx.stroke();
+
+                // Muestreo determinístico de líneas nodales en toda la esfera (sin concentración en el centro)
+                const colorIdx = WAVE_TYPES[wKey].colorIndex;
+                const rgb = palette[colorIdx][0];
+                const rgbLight = palette[colorIdx][1];
+                const eps = 0.02;
+                const step = 1.65;
+
+                for (let y = cy - radius + 2; y <= cy + radius - 2; y += step) {
+                    for (let x = cx - radius + 2; x <= cx + radius - 2; x += step) {
+                        const nx = (x - cx) / radius;
+                        const ny = (y - cy) / radius;
+                        if (nx * nx + ny * ny > 0.94) continue;
+
+                        const w0 = evaluateBourkeChladniMode(wKey, aboutRefRing, nx, ny);
+                        const gx = (evaluateBourkeChladniMode(wKey, aboutRefRing, nx + eps, ny) -
+                                    evaluateBourkeChladniMode(wKey, aboutRefRing, nx - eps, ny)) / (2 * eps);
+                        const gy = (evaluateBourkeChladniMode(wKey, aboutRefRing, nx, ny + eps) -
+                                    evaluateBourkeChladniMode(wKey, aboutRefRing, nx, ny - eps)) / (2 * eps);
+                        const gMag = Math.hypot(gx, gy);
+                        const dist = Math.abs(w0) / (gMag + 0.35);
+
+                        if (dist < 0.068) {
+                            // Micro-textura determinística de granos de arena
+                            const hash = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+                            const frac = hash - Math.floor(hash);
+                            const density = 1 - dist / 0.068;
+                            if (frac < 0.35 + density * 0.65) {
+                                const tone = frac > 0.5 ? rgb : rgbLight;
+                                const jx = ((frac * 17) % 1 - 0.5) * 1.1;
+                                const jy = ((frac * 31) % 1 - 0.5) * 1.1;
+                                const alpha = (0.38 + density * 0.60).toFixed(2);
+                                rCtx.fillStyle = `rgba(${tone[0]}, ${tone[1]}, ${tone[2]}, ${alpha})`;
+                                const sz = 1.15 + density * 0.75;
+                                rCtx.fillRect(x + jx - sz * 0.5, y + jy - sz * 0.5, sz, sz);
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
         function triggerSmoothTextReveal(el) {
             if (!el) return;
             el.classList.remove('stage-fade-in');
             void el.offsetWidth;
             el.classList.add('stage-fade-in');
+        }
+
+        function setBalancedLine(el, text) {
+            if (!el) return;
+            if (!text) {
+                el.textContent = '';
+                el.classList.add('hidden');
+                return;
+            }
+            el.classList.remove('hidden');
+            // Evita palabras huérfanas al final uniendo las dos últimas palabras y los separadores breves con espacio indivisible
+            let formatted = String(text)
+                .replace(/\s·\s/g, '\u00A0· ')
+                .replace(/\s([^\s]+)$/, '\u00A0$1');
+            el.textContent = formatted;
         }
 
         function updateUIForStage() {
@@ -1884,18 +2597,22 @@
             const bottomLeft = document.getElementById('bottomLeftBlock');
             const introFade = document.getElementById('introTextFade');
 
-            backBtn.classList.toggle('hidden', currentStage === 'intro');
-            pictoControls.classList.toggle('hidden', currentStage !== 'pictograms');
-            pictoControls.classList.toggle('flex', currentStage === 'pictograms');
+            document.body.classList.toggle('stage-detail', currentStage === 'detail');
 
-            detailControls.classList.toggle('hidden', currentStage !== 'detail');
-            detailControls.classList.toggle('flex', currentStage === 'detail');
-
-            quickNav.classList.toggle('hidden', currentStage === 'intro');
+            if (backBtn) backBtn.classList.toggle('hidden', currentStage === 'intro');
+            if (pictoControls) {
+                pictoControls.classList.toggle('hidden', currentStage !== 'pictograms');
+                pictoControls.classList.toggle('flex', currentStage === 'pictograms');
+            }
+            if (detailControls) {
+                detailControls.classList.toggle('hidden', currentStage !== 'detail');
+                detailControls.classList.toggle('flex', currentStage === 'detail');
+            }
+            if (quickNav) quickNav.classList.toggle('hidden', currentStage === 'intro');
 
             if (introFade) {
-                introFade.classList.toggle('fade-hidden', currentStage === 'detail');
-                introFade.classList.toggle('fade-soft', currentStage === 'pictograms' || currentStage === 'overview');
+                introFade.classList.toggle('fade-hidden', currentStage === 'overview' || currentStage === 'detail');
+                introFade.classList.toggle('fade-soft', currentStage === 'pictograms');
             }
 
             const navMap = {
@@ -1908,9 +2625,7 @@
             Object.keys(navMap).forEach(id => {
                 const btn = document.getElementById(id);
                 if (!btn) return;
-                btn.classList.toggle('font-bold', navMap[id]);
-                btn.classList.toggle('underline', navMap[id]);
-                btn.classList.toggle('opacity-100', navMap[id]);
+                btn.classList.toggle('is-active', navMap[id]);
             });
 
             if (currentStage === 'pictograms') {
@@ -1942,8 +2657,9 @@
                 const cnt = document.getElementById(`wfCount-${wKey}`);
                 if (cnt) cnt.textContent = summary.waveCounts[wKey];
                 if (btn) {
-                    const isDimmed = activeWaveFilter !== 'todas' && activeWaveFilter !== wKey;
-                    btn.style.opacity = isDimmed ? '0.32' : '1';
+                    const hasAny = (summary.waveCounts[wKey] || 0) > 0;
+                    const isDimmed = !hasAny || (activeWaveFilter !== 'todas' && activeWaveFilter !== wKey);
+                    btn.style.opacity = isDimmed ? '0.30' : '1';
                     btn.classList.toggle('underline', activeWaveFilter === wKey);
                 }
             });
@@ -1970,33 +2686,13 @@
             if (clearBtn) clearBtn.classList.toggle('hidden', !isolatedPerson);
         }
 
-        // Evita que quede una única palabra huérfana al final de cualquier línea
-        function setBalancedLine(el, text) {
-            if (!el) return;
-            if (!text) {
-                el.textContent = '';
-                el.classList.add('hidden');
-                return;
-            }
-            el.classList.remove('hidden');
-            // Reemplaza el último espacio simple (cuando no es separador ·) por espacio indivisible
-            const cleaned = String(text)
-                .replace(/\s·\s/g, '\u00A0· ')
-                .replace(/([^\s·])\s+([^\s·]+)$/, '$1\u00A0$2');
-            el.textContent = cleaned;
-        }
-
         function updateBottomLeftTypography() {
-            const card = document.getElementById('posterTextCard');
+            const eyebrow = document.getElementById('posterEyebrow');
             const l1 = document.getElementById('posterLine1');
             const l2 = document.getElementById('posterLine2');
             const l3 = document.getElementById('posterLine3');
             const l4 = document.getElementById('posterLine4');
             const l5 = document.getElementById('posterLine5');
-
-            if (card) {
-                card.classList.remove('hidden');
-            }
 
             if (hoveredItem) {
                 if (hoveredItem.type === 'pictoPlate') {
@@ -2006,27 +2702,26 @@
                     const mujerCount = placeHarmonicSummary.muellemujer.waveCounts[hoveredItem.key];
                     const mayoCount = placeHarmonicSummary.plazamayo.waveCounts[hoveredItem.key];
                     const totalPictoCount = sotoCount + muelleCount + mujerCount + mayoCount;
-                    const ringFichaCnt = getWaveRingFichaCount(hoveredItem.key, catalogRingLevel);
 
+                    if (eyebrow) eyebrow.textContent = '01 · Fuente sonora';
                     setBalancedLine(l1, w.pictogramName);
                     setBalancedLine(l2, w.waveQuality);
-                    setBalancedLine(l3, `${getChladniModeName(hoveredItem.key, catalogRingLevel)} · ${RING_LABELS[catalogRingLevel]}`);
-                    setBalancedLine(l4, `${totalPictoCount} respuestas totales · ${ringFichaCnt} ${ringFichaCnt === 1 ? 'ficha' : 'fichas'} en este nivel`);
+                    setBalancedLine(l3, getChladniModeName(hoveredItem.key, catalogRingLevel));
+                    setBalancedLine(l4, `${totalPictoCount} respuestas registradas · ${RING_LABELS[catalogRingLevel]}`);
                     setBalancedLine(l5, `Sotomayor ${sotoCount} · Muelle Prat ${muelleCount} · M. Mujer ${mujerCount} · P. Mayo ${mayoCount}`);
                     return;
                 }
                 if (hoveredItem.type === 'zone') {
                     const p = PLACES_DATA[hoveredItem.key];
                     const s = placeHarmonicSummary[hoveredItem.key];
+                    const hzRange = s.hzStats && s.hzStats.count > 0
+                        ? `Promedio ${s.hzStats.avg} Hz · Rango ${s.hzStats.min}–${s.hzStats.max} Hz`
+                        : 'Sin registros de frecuencia';
+
+                    if (eyebrow) eyebrow.textContent = '02 · Territorio';
                     setBalancedLine(l1, p.name);
-                    setBalancedLine(l2, s.total > 0
-                        ? (s.avgHz !== null
-                            ? `Promedio ${s.avgHz} Hz · Rango ${s.minHz}–${s.maxHz} Hz · ${s.total} fichas`
-                            : `Superposición de ${s.total} fichas de terreno`)
-                        : '0 fichas registradas');
-                    setBalancedLine(l3, s.total > 0
-                        ? `Predomina ${WAVE_TYPES[s.dominantWave].pictogramName} · ${WAVE_TYPES[s.dominantWave].waveQuality}`
-                        : 'Sin datos levantados');
+                    setBalancedLine(l2, `${s.total} fichas superpuestas en terreno`);
+                    setBalancedLine(l3, `Predomina ${WAVE_TYPES[s.dominantWave].pictogramName} · ${hzRange}`);
                     setBalancedLine(l4, `Tránsito ${s.waveCounts.transito} · Obras ${s.waveCounts.obras}`);
                     setBalancedLine(l5, `Personas ${s.waveCounts.personas} · Naturaleza ${s.waveCounts.naturaleza}`);
                     return;
@@ -2035,20 +2730,20 @@
                     const pers = hoveredItem.person;
                     const w = WAVE_TYPES[pers.wave];
                     const placeCnt = placeHarmonicSummary[activePlaceKey].waveCounts[pers.wave];
-                    const placeAvgHz = placeHarmonicSummary[activePlaceKey].avgHz;
                     const fHz = getFichaHz(pers);
-                    setBalancedLine(l1, fHz !== null ? `${pers.id} · ${fHz} Hz` : pers.id);
+
+                    if (eyebrow) eyebrow.textContent = '03 · Registro individual';
+                    setBalancedLine(l1, `${pers.id} · ${PLACES_DATA[activePlaceKey].name}`);
                     setBalancedLine(l2, `${w.pictogramName} · ${w.waveQuality}`);
-                    setBalancedLine(l3, `${getChladniModeName(pers.wave, pers.ring)} · ${RING_LABELS[pers.ring]}`);
-                    setBalancedLine(l4, `${placeCnt} respuestas de esta fuente en ${PLACES_DATA[activePlaceKey].name}`);
-                    setBalancedLine(l5, placeAvgHz !== null
-                        ? `Promedio del lugar · ${placeAvgHz} Hz`
-                        : PLACES_DATA[activePlaceKey].subtitle);
+                    setBalancedLine(l3, getChladniModeName(pers.wave, pers.ring));
+                    setBalancedLine(l4, `${RING_LABELS[pers.ring]} · Ficha registrada en ${fHz} Hz`);
+                    setBalancedLine(l5, `${placeCnt} respuestas de esta fuente en este lugar`);
                     return;
                 }
             }
 
             if (currentStage === 'intro') {
+                if (eyebrow) eyebrow.textContent = '00 · Valparaíso y Buenos Aires';
                 setBalancedLine(l1, 'Percepción Sonora');
                 setBalancedLine(l2, 'Visualización de datos sonoros · Valparaíso y Buenos Aires');
                 setBalancedLine(l3, 'Plaza Sotomayor · Muelle Prat · Muelle de la Mujer · Plaza de Mayo');
@@ -2058,27 +2753,25 @@
             }
 
             if (currentStage === 'pictograms') {
+                if (eyebrow) eyebrow.textContent = '01 · Alfabeto sonoro';
                 setBalancedLine(l1, 'Cuatro Fuentes Sonoras');
-                setBalancedLine(l2, 'Cada pictograma define una forma de onda propia');
+                setBalancedLine(l2, 'Cada pictograma traduce un sonido en una figura de arena');
                 setBalancedLine(l3, 'Tránsito · Obras · Personas · Naturaleza');
-                setBalancedLine(l4, `${RING_LABELS[catalogRingLevel]} · Grosor según cantidad de respuestas`);
-                setBalancedLine(l5, 'Explora cada círculo para ver su onda y registros');
+                setBalancedLine(l4, `${RING_LABELS[catalogRingLevel]} activa · grosor según respuestas`);
+                setBalancedLine(l5, 'Posa el cursor en cada círculo para ver su detalle');
                 return;
             }
 
             if (currentStage === 'overview') {
-                const sotoHz = placeHarmonicSummary.sotomayor.avgHz;
-                const muelleHz = placeHarmonicSummary.muelle.avgHz;
-                const mujerHz = placeHarmonicSummary.muellemujer.avgHz;
-                const mayoHz = placeHarmonicSummary.plazamayo.avgHz;
-
+                const avgTxt = globalHzOverall.avg !== null
+                    ? `Promedio fichas: ${globalHzOverall.avg} Hz (${globalHzOverall.min}–${globalHzOverall.max} Hz)`
+                    : '';
+                if (eyebrow) eyebrow.textContent = '02 · Mapa territorial';
                 setBalancedLine(l1, 'Superposición Total');
-                setBalancedLine(l2, globalHzOverall.avg !== null
-                    ? `${globalTotalSurveys} fichas · Promedio ${globalHzOverall.avg} Hz · Rango ${globalHzOverall.min}–${globalHzOverall.max} Hz`
-                    : `${globalTotalSurveys} fichas de terreno · Valparaíso y Buenos Aires`);
-                setBalancedLine(l3, `Valparaíso · Sotomayor ${sotoHz} Hz · Muelle Prat ${muelleHz} Hz`);
-                setBalancedLine(l4, `Buenos Aires · Muelle de la Mujer ${mujerHz} Hz · Plaza de Mayo ${mayoHz} Hz`);
-                setBalancedLine(l5, 'Forma por fuente sonora · grosor por cantidad de respuestas');
+                setBalancedLine(l2, `${globalTotalSurveys} fichas reunidas · Valparaíso y Buenos Aires`);
+                setBalancedLine(l3, avgTxt);
+                setBalancedLine(l4, `Sotomayor ${PLACES_DATA.sotomayor.people.length} · Muelle Prat ${PLACES_DATA.muelle.people.length}`);
+                setBalancedLine(l5, `Muelle de la Mujer ${PLACES_DATA.muellemujer.people.length} · Plaza de Mayo ${PLACES_DATA.plazamayo.people.length}`);
                 return;
             }
 
@@ -2086,27 +2779,19 @@
             const place = PLACES_DATA[activePlaceKey];
             const summary = placeHarmonicSummary[activePlaceKey];
             const filtered = getFilteredPeopleInActivePlace();
-            const filteredHz = filtered.map(p => p.hz).filter(hasRealHz);
-            const filteredAvgHz = filteredHz.length
-                ? Math.round(filteredHz.reduce((a, b) => a + b, 0) / filteredHz.length)
-                : null;
-            const filteredRange = filteredHz.length
-                ? (Math.min(...filteredHz) === Math.max(...filteredHz)
-                    ? `${Math.min(...filteredHz)} Hz`
-                    : `${Math.min(...filteredHz)}–${Math.max(...filteredHz)} Hz`)
-                : null;
+            const filteredHz = computeSubsetHzStats(filtered);
 
             if (isolatedPerson) {
                 const w = WAVE_TYPES[isolatedPerson.wave];
                 const cnt = summary.waveCounts[isolatedPerson.wave];
                 const fHz = getFichaHz(isolatedPerson);
-                setBalancedLine(l1, fHz !== null ? `${isolatedPerson.id} · ${fHz} Hz` : isolatedPerson.id);
+
+                if (eyebrow) eyebrow.textContent = '03 · Ficha aislada';
+                setBalancedLine(l1, `${isolatedPerson.id} · ${place.name}`);
                 setBalancedLine(l2, `${w.pictogramName} · ${w.waveQuality}`);
-                setBalancedLine(l3, `${getChladniModeName(isolatedPerson.wave, isolatedPerson.ring)} · ${RING_LABELS[isolatedPerson.ring]}`);
-                setBalancedLine(l4, `${cnt} respuestas de esta fuente en ${place.name}`);
-                setBalancedLine(l5, summary.avgHz !== null
-                    ? `Promedio del lugar · ${summary.avgHz} Hz`
-                    : place.subtitle);
+                setBalancedLine(l3, getChladniModeName(isolatedPerson.wave, isolatedPerson.ring));
+                setBalancedLine(l4, `${RING_LABELS[isolatedPerson.ring]} · Ficha en ${fHz} Hz · ${cnt} respuestas aquí`);
+                setBalancedLine(l5, 'Registro individual aislado sobre la placa');
                 return;
             }
 
@@ -2114,69 +2799,59 @@
                 const w = WAVE_TYPES[activeWaveFilter];
                 const ringTxt = activeRingFilter === 'todos' ? 'Todas las intensidades' : RING_LABELS[activeRingFilter];
                 const modeRing = activeRingFilter === 'todos' ? 2 : Number(activeRingFilter);
+                const hzTxt = filteredHz.count > 0
+                    ? `Promedio fichas: ${filteredHz.avg} Hz (${filteredHz.min}–${filteredHz.max} Hz)`
+                    : 'Sin registros en este filtro';
+
+                if (eyebrow) eyebrow.textContent = '03 · Filtro por fuente';
                 setBalancedLine(l1, `${place.name} · ${w.pictogramName}`);
-                setBalancedLine(l2, `${w.waveQuality} · ${getChladniModeName(activeWaveFilter, modeRing)}`);
-                setBalancedLine(l3, filteredAvgHz !== null
-                    ? `${filtered.length} fichas · Promedio ${filteredAvgHz} Hz · ${filteredRange}`
-                    : `${filtered.length} fichas en este filtro`);
-                setBalancedLine(l4, `${ringTxt} · ${summary.waveCounts[activeWaveFilter]} respuestas en el lugar`);
-                setBalancedLine(l5, 'Grosor proporcional a la cantidad de respuestas');
+                setBalancedLine(l2, w.waveQuality);
+                setBalancedLine(l3, getChladniModeName(activeWaveFilter, modeRing));
+                setBalancedLine(l4, `${filtered.length} de ${summary.waveCounts[activeWaveFilter]} respuestas · ${ringTxt}`);
+                setBalancedLine(l5, hzTxt);
                 return;
             }
 
             const ringSuffix = activeRingFilter === 'todos' ? 'Superposición completa' : RING_LABELS[activeRingFilter];
-            const domRing = activeRingFilter === 'todos' ? 2 : Number(activeRingFilter);
+            const hzSummaryTxt = filteredHz.count > 0
+                ? `Promedio fichas: ${filteredHz.avg} Hz · Rango ${filteredHz.min}–${filteredHz.max} Hz`
+                : 'Sin fichas en este nivel';
+
+            if (eyebrow) eyebrow.textContent = '03 · Detalle del lugar';
             setBalancedLine(l1, place.name);
-            setBalancedLine(l2, filteredAvgHz !== null
-                ? `${filtered.length} de ${summary.total} fichas · Promedio ${filteredAvgHz} Hz · ${filteredRange}`
-                : `${filtered.length} de ${summary.total} fichas · ${ringSuffix}`);
-            setBalancedLine(l3, `Predomina ${WAVE_TYPES[summary.dominantWave].pictogramName} · ${getChladniModeName(summary.dominantWave, domRing)}`);
-            setBalancedLine(l4, `Tránsito ${summary.waveCounts.transito} · Obras ${summary.waveCounts.obras} · Personas ${summary.waveCounts.personas} · Naturaleza ${summary.waveCounts.naturaleza}`);
-            setBalancedLine(l5, `${ringSuffix} · Grosor proporcional a las respuestas`);
+            setBalancedLine(l2, `${filtered.length} de ${summary.total} fichas activas · ${ringSuffix}`);
+            setBalancedLine(l3, hzSummaryTxt);
+            setBalancedLine(l4, `Predomina ${WAVE_TYPES[summary.dominantWave].pictogramName} (${summary.waveCounts[summary.dominantWave]} respuestas)`);
+            setBalancedLine(l5, `Tránsito ${summary.waveCounts.transito} · Obras ${summary.waveCounts.obras} · Personas ${summary.waveCounts.personas} · Naturaleza ${summary.waveCounts.naturaleza}`);
         }
 
         /**
          * ============================================================================
-         * 9. CONTROLADORES DE INTERACCIÓN Y NAVEGACIÓN (AVANCE POR CLICK SIN VOLVER A INTRO)
+         * 9. CONTROLADORES DE INTERACCIÓN Y NAVEGACIÓN
          * ============================================================================
          */
-        function advanceVisualization() {
-            if (currentStage === 'intro') {
-                goToStage('pictograms');
-            } else if (currentStage === 'pictograms') {
-                goToStage('overview');
-            } else if (currentStage === 'overview') {
-                enterPlaceDetail(PLACE_ORDER[0]);
-            } else if (currentStage === 'detail') {
-                const idx = PLACE_ORDER.indexOf(activePlaceKey);
-                if (idx >= 0 && idx < PLACE_ORDER.length - 1) {
-                    enterPlaceDetail(PLACE_ORDER[idx + 1]);
-                } else {
-                    // Al completar los 4 lugares, regresa al Total sin volver a la intro
-                    goToStage('overview');
-                }
-            }
-        }
-
         function goToStage(stage) {
-            const prevCount = activeParticleCount;
+            const prevStage = currentStage;
             currentStage = stage;
             hoveredItem = null;
             isolatedPerson = null;
-
-            if (stage === 'intro') {
-                introSettleFrames = 0;
-            }
+            detailLayerAnimActive = false;
 
             assignParticlesToCurrentContext();
 
-            if (stage === 'pictograms' || stage === 'overview') {
-                // Emerge desde la arena formando primero un cúmulo y luego la onda
-                startSandHeapTransition(prevCount);
+            if (stage === 'pictograms') {
+                startPictogramsPrismTransition(prevStage === 'intro');
+            } else if (stage === 'overview') {
+                startOverviewCenterFadeTransition();
             } else {
                 stageAnimActive = false;
                 stageRevealAlpha = 1;
-                distributeParticlesForCurrentStage(stage === 'intro' ? 24 : 8);
+                for (let k = 0; k < 4; k++) pictoPlateAlphas[k] = 1;
+                overviewHubAlpha = 1;
+                overviewRayProgress = 1;
+                overviewZonesAlpha = 1;
+                overviewSandAlpha = 1;
+                distributeParticlesForCurrentStage(true);
             }
 
             updateUIForStage();
@@ -2190,11 +2865,30 @@
             isolatedPerson = null;
             hoveredItem = null;
             currentStage = 'detail';
+            stageAnimActive = false;
+            morphAnimActive = false;
             stageRevealAlpha = 1;
 
             assignParticlesToCurrentContext();
-            distributeParticlesForCurrentStage(8);
+            startDetailSuperpositionAnimation();
             updateUIForStage();
+        }
+
+        function advanceByClick() {
+            if (currentStage === 'intro') {
+                goToStage('pictograms');
+            } else if (currentStage === 'pictograms') {
+                goToStage('overview');
+            } else if (currentStage === 'overview') {
+                enterPlaceDetail(PLACE_ORDER[0]);
+            } else if (currentStage === 'detail') {
+                const idx = PLACE_ORDER.indexOf(activePlaceKey);
+                if (idx >= 0 && idx < PLACE_ORDER.length - 1) {
+                    enterPlaceDetail(PLACE_ORDER[idx + 1]);
+                } else {
+                    goToStage('overview');
+                }
+            }
         }
 
         function stepBack() {
@@ -2212,6 +2906,10 @@
         }
 
         function handleTopEmblemClick() {
+            if (isAboutOpen) {
+                toggleAbout(false);
+                return;
+            }
             if (currentStage === 'intro') {
                 goToStage('pictograms');
             } else {
@@ -2221,8 +2919,12 @@
 
         function setCatalogRingLevel(level) {
             catalogRingLevel = Number(level);
+            stageAnimActive = false;
+            detailLayerAnimActive = false;
+            stageRevealAlpha = 1;
+            for (let k = 0; k < 4; k++) pictoPlateAlphas[k] = 1;
             assignParticlesToCurrentContext();
-            distributeParticlesForCurrentStage(6);
+            startSmoothWaveMorph();
             updateCatalogButtonsUI();
             updateBottomLeftTypography();
         }
@@ -2230,8 +2932,9 @@
         function setWaveFilter(waveKey) {
             activeWaveFilter = waveKey;
             isolatedPerson = null;
+            detailLayerAnimActive = false;
             assignParticlesToCurrentContext();
-            distributeParticlesForCurrentStage(6);
+            startSmoothWaveMorph();
             updateDetailFilterUI();
             updateBottomLeftTypography();
         }
@@ -2239,16 +2942,18 @@
         function setRingFilter(ringVal) {
             activeRingFilter = ringVal === 'todos' ? 'todos' : Number(ringVal);
             isolatedPerson = null;
+            detailLayerAnimActive = false;
             assignParticlesToCurrentContext();
-            distributeParticlesForCurrentStage(6);
+            startSmoothWaveMorph();
             updateDetailFilterUI();
             updateBottomLeftTypography();
         }
 
         function clearIsolatedPerson() {
             isolatedPerson = null;
+            detailLayerAnimActive = false;
             assignParticlesToCurrentContext();
-            distributeParticlesForCurrentStage(6);
+            startSmoothWaveMorph();
             updateDetailFilterUI();
             updateBottomLeftTypography();
         }
@@ -2258,9 +2963,29 @@
             document.body.classList.toggle('theme-dark', isDarkTheme);
             const dot = document.getElementById('themeDot');
             const label = document.getElementById('themeLabel');
-            if (dot) dot.style.backgroundColor = isDarkTheme ? '#FAF6EE' : '#111111';
-            if (label) label.textContent = isDarkTheme ? 'Fondo: Negro' : 'Fondo: Blanco';
+            const aboutDot = document.getElementById('aboutThemeDot');
+            const aboutLabel = document.getElementById('aboutThemeLabel');
+            const dotColor = isDarkTheme ? '#FAF6EE' : '#111111';
+            const textLabel = isDarkTheme ? 'Fondo: Negro' : 'Fondo: Blanco';
+            if (dot) dot.style.backgroundColor = dotColor;
+            if (label) label.textContent = textLabel;
+            if (aboutDot) aboutDot.style.backgroundColor = dotColor;
+            if (aboutLabel) aboutLabel.textContent = textLabel;
             renderHarmonicEmblemSVG();
+            if (isAboutOpen) {
+                renderAboutChladniPlates();
+            }
+        }
+
+        function toggleAbout(open) {
+            const overlay = document.getElementById('aboutOverlay');
+            if (!overlay) return;
+            isAboutOpen = typeof open === 'boolean' ? open : !isAboutOpen;
+            overlay.classList.toggle('is-open', isAboutOpen);
+            if (isAboutOpen) {
+                overlay.scrollTop = 0;
+                renderAboutChladniPlates();
+            }
         }
 
         /**
@@ -2270,7 +2995,7 @@
          */
         function hitTestCanvas(x, y) {
             if (currentStage === 'intro') {
-                return { type: 'introField' };
+                return { type: 'introCanvas' };
             }
 
             if (currentStage === 'pictograms') {
@@ -2302,7 +3027,7 @@
                     const pers = filtered[i];
                     const dx = plate.cx + Math.cos(pers.angle) * plate.radius;
                     const dy = plate.cy + Math.sin(pers.angle) * plate.radius;
-                    if (Math.hypot(x - dx, y - dy) <= 14) {
+                    if (Math.hypot(x - dx, y - dy) <= 13) {
                         return { type: 'person', person: pers };
                     }
                 }
@@ -2332,30 +3057,34 @@
         }
 
         function handleCanvasClick(clientX, clientY) {
+            if (isAboutOpen) return;
+
             const rect = canvas.getBoundingClientRect();
             const x = clientX - rect.left;
             const y = clientY - rect.top;
             const hit = hitTestCanvas(x, y);
 
-            if (hit && hit.type === 'zone') {
-                enterPlaceDetail(hit.key);
-                return;
-            }
-
-            if (hit && hit.type === 'person') {
-                if (isolatedPerson && isolatedPerson.id === hit.person.id) {
-                    clearIsolatedPerson();
-                } else {
-                    isolatedPerson = hit.person;
-                    assignParticlesToCurrentContext();
-                    distributeParticlesForCurrentStage(6);
-                    updateDetailFilterUI();
-                    updateBottomLeftTypography();
+            if (hit) {
+                if (hit.type === 'zone') {
+                    enterPlaceDetail(hit.key);
+                    return;
                 }
-                return;
+                if (hit.type === 'person') {
+                    if (isolatedPerson && isolatedPerson.id === hit.person.id) {
+                        clearIsolatedPerson();
+                    } else {
+                        detailLayerAnimActive = false;
+                        isolatedPerson = hit.person;
+                        assignParticlesToCurrentContext();
+                        startSmoothWaveMorph();
+                        updateDetailFilterUI();
+                        updateBottomLeftTypography();
+                    }
+                    return;
+                }
             }
 
-            advanceVisualization();
+            advanceByClick();
         }
 
         /**
@@ -2374,10 +3103,19 @@
             canvas.style.height = `${height}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            if (currentStage === 'intro') {
-                introSettleFrames = 0;
+            stageAnimActive = false;
+            morphAnimActive = false;
+            detailLayerAnimActive = false;
+            stageRevealAlpha = 1;
+            for (let k = 0; k < 4; k++) pictoPlateAlphas[k] = 1;
+            overviewHubAlpha = 1;
+            overviewRayProgress = 1;
+            overviewZonesAlpha = 1;
+            overviewSandAlpha = 1;
+            distributeParticlesForCurrentStage(true);
+            if (isAboutOpen) {
+                renderAboutChladniPlates();
             }
-            distributeParticlesForCurrentStage(currentStage === 'intro' ? 24 : 6);
         }
 
         function animateLoop() {
@@ -2385,33 +3123,44 @@
 
             if (stageAnimActive) {
                 stageAnimTime += 0.016;
-                stepStageSandHeapAnimation();
+                if (stageAnimMode === 'prismSplit') {
+                    stepPictogramsPrismAnimation();
+                } else {
+                    stepOverviewCenterFadeAnimation();
+                }
+            } else if (morphAnimActive) {
+                morphAnimTime += 0.016;
+                stepSmoothWaveMorph();
+            } else if (detailLayerAnimActive && currentStage === 'detail') {
+                detailLayerAnimTime += 0.016;
+                stepDetailSuperpositionAnimation();
             } else {
                 if (stageRevealAlpha < 1) {
                     stageRevealAlpha = Math.min(1, stageRevealAlpha + 0.032);
                 }
 
-                if (currentStage === 'intro') {
-                    if (introSettleFrames < 32) {
-                        stepSandSettlement();
-                        introSettleFrames++;
-                    }
-                } else {
+                // Solo asentar mientras la figura termina de formarse; luego las partículas permanecen en su lugar
+                if (settleFramesLeft > 0) {
                     stepSandSettlement();
                     stepSandSettlement();
+                    settleFramesLeft--;
                 }
             }
 
+            // Limpiar lienzo con el tono del fondo actual
             ctx.fillStyle = isDarkTheme ? '#121110' : '#FAF9F5';
             ctx.fillRect(0, 0, width, height);
 
+            // Dibujar primero la arena y luego la circunferencia estática / overlays
             renderSandParticles();
 
-            if (currentStage === 'pictograms') {
+            if (currentStage === 'intro') {
+                renderIntroOverlay();
+            } else if (currentStage === 'pictograms') {
                 renderPictogramCatalogOverlay();
             } else if (currentStage === 'overview') {
                 renderOverviewConstellation();
-            } else if (currentStage === 'detail') {
+            } else {
                 renderDetailPlateOverlay();
             }
 
@@ -2422,11 +3171,7 @@
             for (let i = 0; i < MAX_PARTICLES; i++) {
                 pPhase[i] = Math.random();
                 pShadeVariant[i] = i % 3;
-                pBandOffset[i] = Math.random() + Math.random() - 1;
-                pHzScale[i] = 1.0;
-                pHeapAng[i] = Math.random() * Math.PI * 2;
-                // Distribución concentrada al centro para formar un cúmulo orgánico de arena
-                pHeapRad[i] = Math.pow(Math.random(), 1.45) * 0.88 + Math.random() * 0.12;
+                pBandOffset[i] = ((Math.random() + Math.random()) - 1);
             }
 
             precomputeFixedSummaries();
@@ -2434,7 +3179,7 @@
             resizeCanvas();
 
             assignParticlesToCurrentContext();
-            distributeParticlesForCurrentStage(18);
+            distributeParticlesForCurrentStage(true);
             updateUIForStage();
 
             window.addEventListener('resize', resizeCanvas);
@@ -2445,6 +3190,10 @@
 
             canvas.addEventListener('mouseleave', () => {
                 pointerActive = false;
+                if (hoveredItem) {
+                    hoveredItem = null;
+                    updateBottomLeftTypography();
+                }
             });
 
             canvas.addEventListener('click', e => {
@@ -2459,12 +3208,15 @@
             }, { passive: true });
 
             window.addEventListener('keydown', e => {
-                if (e.key === 'Escape' && currentStage !== 'intro') {
-                    stepBack();
+                if (e.key === 'Escape') {
+                    if (isAboutOpen) {
+                        toggleAbout(false);
+                    } else if (currentStage !== 'intro') {
+                        stepBack();
+                    }
                 }
             });
 
-            // Iniciar simulación
             animateLoop();
         };
     </script>
