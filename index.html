@@ -291,7 +291,110 @@
             display: none;
         }
 
+        /* Switch minimalista de modo oscuro (sin texto) */
+        .theme-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 52px;
+            height: 29px;
+            padding: 0 7px;
+            border-radius: 9999px;
+            border: 1px solid var(--pill-border);
+            background: var(--bg-plate-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(20, 19, 17, 0.05);
+            transition: border-color 0.25s ease, background-color 0.35s ease, box-shadow 0.25s ease;
+        }
+        .theme-switch:hover {
+            border-color: var(--text-primary);
+            box-shadow: 0 4px 14px rgba(20, 19, 17, 0.09);
+        }
+        .theme-switch-icon {
+            width: 12px;
+            height: 12px;
+            opacity: 0.45;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .theme-switch-icon.icon-sun {
+            opacity: 0.85;
+        }
+        body.theme-dark .theme-switch-icon.icon-sun {
+            opacity: 0.38;
+        }
+        body.theme-dark .theme-switch-icon.icon-moon {
+            opacity: 0.92;
+        }
+        .theme-switch-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 21px;
+            height: 21px;
+            border-radius: 9999px;
+            background: var(--text-primary);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+            pointer-events: none;
+        }
+        body.theme-dark .theme-switch-thumb {
+            transform: translateX(23px);
+        }
+
+        /* Lista tipográfica radial en arco con subíndices numéricos para cambiar de lugar */
+        .wheel-place-label {
+            position: fixed;
+            z-index: 20;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.3rem;
+            padding: 0.16rem 0.28rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            transform-origin: left center;
+            transition: color 0.32s ease, opacity 0.32s ease;
+        }
+        @media (min-width: 768px) {
+            .wheel-place-label {
+                font-size: 11px;
+            }
+        }
+        @media (min-width: 1280px) {
+            .wheel-place-label {
+                font-size: 12px;
+            }
+        }
+        .wheel-place-label:hover {
+            color: var(--text-primary);
+        }
+        .wheel-place-label.is-active {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .wheel-place-label.hidden {
+            display: none;
+        }
+
         /* Barra de navegación central limpia y sin caja: se repliega al visualizar */
+        .no-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
         #topHeader {
             position: fixed;
             top: 58px;
@@ -299,7 +402,7 @@
             transform: translateX(-50%) translateY(0);
             max-width: calc(100vw - 2rem);
             z-index: 32;
-            padding: 0.42rem 0.95rem;
+            padding: 0.32rem 0.95rem;
             border-radius: 9999px;
             background: var(--bg-plate-glass);
             backdrop-filter: blur(10px);
@@ -314,20 +417,24 @@
         }
         @media (min-width: 1280px) {
             #topHeader {
-                top: 15px;
-                max-width: calc(100vw - 34rem);
+                top: 14px;
+                max-width: calc(100vw - 27.5rem);
                 background: transparent;
                 backdrop-filter: none;
                 -webkit-backdrop-filter: none;
                 border-color: transparent;
                 box-shadow: none;
-                padding: 0.42rem 0.5rem;
+                padding: 0.28rem 0.5rem;
             }
         }
         #topHeader.is-receded {
             transform: translateX(-50%) translateY(-160%);
             opacity: 0;
             pointer-events: none;
+        }
+        #QuickPlaceNav {
+            overflow-x: auto;
+            overflow-y: hidden;
         }
 
         /* Indicador central discreto cuando la barra está replegada */
@@ -381,14 +488,15 @@
             display: inline-flex;
             align-items: center;
             gap: 0.3rem;
-            padding: 0.22rem 0.05rem;
+            padding: 0.28rem 0.08rem 0.36rem;
             color: var(--text-muted);
             font-size: 10.5px;
             font-weight: 500;
-            letter-spacing: 0.025em;
+            letter-spacing: 0.02em;
             transition: color 0.24s ease, opacity 0.24s ease;
             cursor: pointer;
             white-space: nowrap;
+            flex-shrink: 0;
         }
         .top-nav-link:hover {
             color: var(--text-primary);
@@ -402,7 +510,7 @@
             position: absolute;
             left: 0;
             right: 0;
-            bottom: -3px;
+            bottom: 1px;
             height: 1.25px;
             background: var(--text-primary);
             border-radius: 9999px;
@@ -464,103 +572,10 @@
             opacity: 0.56;
         }
         body.stage-pictograms #introTextFade {
-            background: radial-gradient(
-                ellipse 760px 340px at 14% 96%,
-                rgba(244, 241, 234, 0.96) 0%,
-                rgba(244, 241, 234, 0.86) 44%,
-                rgba(244, 241, 234, 0.42) 72%,
-                rgba(244, 241, 234, 0) 100%
-            );
-        }
-        body.theme-dark.stage-pictograms #introTextFade {
-            background: radial-gradient(
-                ellipse 760px 340px at 14% 96%,
-                rgba(18, 17, 16, 0.96) 0%,
-                rgba(18, 17, 16, 0.86) 44%,
-                rgba(18, 17, 16, 0.42) 72%,
-                rgba(18, 17, 16, 0) 100%
-            );
-        }
-        @media (max-width: 767px) {
-            #introTextFade {
-                background: radial-gradient(
-                    ellipse 130% 44% at 50% 98%,
-                    rgba(244, 241, 234, 0.98) 0%,
-                    rgba(244, 241, 234, 0.92) 45%,
-                    rgba(244, 241, 234, 0.62) 72%,
-                    rgba(244, 241, 234, 0) 100%
-                );
-            }
-            body.theme-dark #introTextFade {
-                background: radial-gradient(
-                    ellipse 130% 44% at 50% 98%,
-                    rgba(18, 17, 16, 0.98) 0%,
-                    rgba(18, 17, 16, 0.92) 45%,
-                    rgba(18, 17, 16, 0.62) 72%,
-                    rgba(18, 17, 16, 0) 100%
-                );
-            }
-            body.stage-overview #introTextFade.fade-hidden {
-                opacity: 0.88;
-            }
-            body.stage-overview #bottomLeftBlock {
-                bottom: 1.4rem;
-            }
-            body.stage-overview #posterPara3 {
-                display: none;
-            }
-            /* En móvil durante detalle, sube el bloque de texto para que nunca choque con los filtros */
-            body.stage-detail #bottomLeftBlock {
-                bottom: 7.8rem;
-            }
-            body.stage-detail #posterPara2 {
-                display: none;
-            }
+            opacity: 0.56;
         }
 
-        /* Oculta scrollbar horizontal en la barra superior en pantallas angostas */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Animación sutil para el emblema superior */
-        @keyframes surcosSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes surcoBreathe {
-            0%, 100% { transform: scaleY(1) scaleX(1); }
-            50% { transform: scaleY(1.16) scaleX(0.92); }
-        }
-        .surcos-rotor {
-            transform-origin: 0px 0px;
-            animation: surcosSpin 26s linear infinite;
-            transition: animation-duration 0.4s ease;
-        }
-        .group:hover .surcos-rotor {
-            animation-duration: 7s;
-        }
-        .surco-blade-1 { animation: surcoBreathe 3.2s ease-in-out infinite 0s; }
-        .surco-blade-2 { animation: surcoBreathe 3.2s ease-in-out infinite 0.5s; }
-        .surco-blade-3 { animation: surcoBreathe 3.2s ease-in-out infinite 1.0s; }
-
-        @keyframes smoothStageFade {
-            0% {
-                opacity: 0;
-            }
-            100% {
-                opacity: 1;
-            }
-        }
-        .stage-fade-in {
-            animation: smoothStageFade 0.7s ease-out forwards;
-        }
-
-        /* Sección About: composición editorial limpia sin recuadros (aparición tenue) */
+        /* Sección About: lenguaje editorial suizo limpio inspirado en la referencia */
         #aboutOverlay {
             position: fixed;
             inset: 0;
@@ -581,6 +596,134 @@
         }
         .editorial-rule {
             border-top: 1px solid var(--hairline);
+        }
+        .about-text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: transparent;
+            border: none;
+            padding: 0.2rem 0;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .about-text-link:hover {
+            color: var(--text-primary);
+        }
+        .about-wiki-block-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            width: 100%;
+            padding: 0.62rem 1rem;
+            border-radius: 2px;
+            border: 1px solid var(--text-primary);
+            background: var(--text-primary);
+            color: var(--bg-plate);
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+        .about-wiki-block-btn:hover {
+            opacity: 0.86;
+        }
+        .about-tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.15rem 0;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        .about-tab-btn:hover {
+            color: var(--text-primary);
+        }
+        .about-tab-btn.active {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .about-tab-btn.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -3px;
+            height: 1px;
+            background: var(--text-primary);
+        }
+        .about-scan-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 2px;
+            background-color: var(--frame-tint, rgba(20, 19, 17, 0.04));
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 2.5px,
+                rgba(20, 19, 17, 0.055) 2.5px,
+                rgba(20, 19, 17, 0.055) 3.5px
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body.theme-dark .about-scan-frame {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 2.5px,
+                rgba(250, 246, 238, 0.06) 2.5px,
+                rgba(250, 246, 238, 0.06) 3.5px
+            );
+        }
+        .about-map-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 2px;
+            background-color: transparent;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .about-map-frame {
+                aspect-ratio: 16 / 10;
+            }
+        }
+        .about-map-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: default;
+        }
+        .about-coord-mono {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.015em;
+        }
+        .about-variable-item {
+            border-top: 1px solid var(--hairline);
+            padding-top: 0.75rem;
+        }
+        #aboutOverlay p,
+        #aboutOverlay h1,
+        #aboutOverlay h2,
+        #aboutOverlay h3,
+        #aboutOverlay li,
+        #aboutOverlay span {
+            user-select: text;
         }
 
         /* Ejes de círculos translúcidos superpuestos (Superposición Total) */
@@ -610,7 +753,7 @@
     <!-- ==========================================================================
          CONTROLES SUPERIORES SIEMPRE VISIBLES + BARRA CENTRAL FLOTANTE DEPURADA
          ========================================================================== -->
-    <!-- Izquierda fija: Emblema + Volver + Fondo (misma línea y estética de píldoras) -->
+    <!-- Izquierda fija: Emblema + Volver -->
     <div id="topLeftFloating" class="fixed top-3.5 left-5 sm:left-12 z-[35] flex items-center gap-2 sm:gap-2.5">
         <button type="button" onclick="handleTopEmblemClick()" class="group inline-flex items-center gap-2 text-left focus:outline-none" title="Percepción Sonora · Inicio">
             <svg id="harmonicEmblem" viewBox="-40 -40 80 80" class="w-8 h-8 shrink-0"></svg>
@@ -622,10 +765,6 @@
             <span>←</span>
             <span>Volver</span>
         </button>
-        <button type="button" onclick="togglePlateTheme()" class="floating-top-pill" aria-label="Cambiar color de fondo">
-            <span id="themeDot" class="w-2 h-2 rounded-full shrink-0" style="background-color: #141311;"></span>
-            <span id="themeLabel">Fondo: Blanco</span>
-        </button>
     </div>
 
     <!-- Centro: Indicador discreto que despliega la navegación libre -->
@@ -635,7 +774,7 @@
     </button>
 
     <header id="topHeader" class="flex items-center">
-        <nav id="QuickPlaceNav" aria-label="Navegación de etapas y lugares" class="interactive flex items-center gap-x-4 sm:gap-x-5 overflow-x-auto no-scrollbar">
+        <nav id="QuickPlaceNav" aria-label="Navegación de etapas y lugares" class="interactive flex items-center gap-x-3.5 sm:gap-x-4 no-scrollbar">
             <button id="nav-intro" type="button" onclick="goToStage('intro')" class="top-nav-link is-active">
                 Inicio
             </button>
@@ -643,25 +782,35 @@
                 Pictogramas
             </button>
             <button id="nav-overview" type="button" onclick="goToStage('overview')" class="top-nav-link">
-                Total · 35
+                Superposición Total
             </button>
             <button id="nav-sotomayor" type="button" onclick="enterPlaceDetail('sotomayor')" class="top-nav-link">
-                Sotomayor · 15
+                Plaza Sotomayor
             </button>
             <button id="nav-muelle" type="button" onclick="enterPlaceDetail('muelle')" class="top-nav-link">
-                Muelle Prat · 15
+                Muelle Prat
             </button>
             <button id="nav-muellemujer" type="button" onclick="enterPlaceDetail('muellemujer')" class="top-nav-link">
-                Muelle de la Mujer · 3
+                Muelle de la Mujer
             </button>
             <button id="nav-plazamayo" type="button" onclick="enterPlaceDetail('plazamayo')" class="top-nav-link">
-                Plaza de Mayo · 2
+                Plaza de Mayo
             </button>
         </nav>
     </header>
 
-    <!-- Derecha fija: Botón About estilo píldora -->
-    <div id="topRightFloating" class="fixed top-3.5 right-5 sm:right-12 z-[35] flex items-center gap-2">
+    <!-- Derecha fija: Switch de modo oscuro + Botón About estilo píldora -->
+    <div id="topRightFloating" class="fixed top-3.5 right-5 sm:right-12 z-[35] flex items-center gap-2 sm:gap-2.5">
+        <button id="themeSwitch" type="button" role="switch" aria-checked="false" onclick="togglePlateTheme()" class="theme-switch" aria-label="Alternar modo oscuro" title="Modo oscuro">
+            <svg class="theme-switch-icon icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.4" />
+                <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3" />
+            </svg>
+            <svg class="theme-switch-icon icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15.8 12.2A6.2 6.2 0 0 1 7.8 4.2a6.4 6.4 0 1 0 8 8z" />
+            </svg>
+            <span class="theme-switch-thumb" aria-hidden="true"></span>
+        </button>
         <button type="button" onclick="toggleAbout(true)" class="floating-top-pill" aria-label="Acerca del proyecto">
             <span>About</span>
         </button>
@@ -678,7 +827,7 @@
             </h1>
             <div class="flex flex-col gap-2.5 w-full">
                 <p id="posterPara1" class="editorial-body text-[13.5px] sm:text-[14.25px] font-normal opacity-85 w-full">
-                    Esta visualización responde esa pregunta a partir de 35 escuchas levantadas en Valparaíso y Buenos Aires: Plaza Sotomayor, Muelle Prat, Muelle de la Mujer y Plaza de Mayo.
+                    Esta visualización responde esa pregunta a partir de 57 escuchas levantadas en Valparaíso y Buenos Aires: Plaza Sotomayor, Muelle Prat, Muelle de la Mujer y Plaza de Mayo.
                 </p>
                 <p id="posterPara2" class="editorial-body text-[13.5px] sm:text-[14.25px] font-normal opacity-85 w-full">
                     La arena se agrupa por color y geometría según lo que se oyó en cada esquina; los trazos más espesos delatan los sonidos más persistentes.
@@ -765,8 +914,22 @@
         </button>
     </div>
 
-    <!-- Filtros de la vista de Detalle por lugar (centrados bajo la esfera) -->
-    <div id="detailFiltersCorner" class="ui-corner hidden bottom-5 sm:bottom-8 left-4 right-4 md:left-[63.5%] md:right-auto md:-translate-x-1/2 interactive flex-col items-center gap-2.5 poster-text">
+    <!-- Etiquetas radiales que giran en arco con separación uniforme para cambiar de lugar -->
+    <button id="wheelLabel-sotomayor" type="button" onclick="enterPlaceDetail('sotomayor')" class="wheel-place-label hidden" aria-label="Plaza Sotomayor">
+        <span>Plaza Sotomayor</span>
+    </button>
+    <button id="wheelLabel-muelle" type="button" onclick="enterPlaceDetail('muelle')" class="wheel-place-label hidden" aria-label="Muelle Prat">
+        <span>Muelle Prat</span>
+    </button>
+    <button id="wheelLabel-muellemujer" type="button" onclick="enterPlaceDetail('muellemujer')" class="wheel-place-label hidden" aria-label="Muelle de la Mujer">
+        <span>Muelle de la Mujer</span>
+    </button>
+    <button id="wheelLabel-plazamayo" type="button" onclick="enterPlaceDetail('plazamayo')" class="wheel-place-label hidden" aria-label="Plaza de Mayo">
+        <span>Plaza de Mayo</span>
+    </button>
+
+    <!-- Filtros de la vista de Detalle por lugar (centrados bajo la esfera activa) -->
+    <div id="detailFiltersCorner" class="ui-corner hidden bottom-5 sm:bottom-8 left-4 right-4 md:left-[56.5%] md:right-auto md:-translate-x-1/2 interactive flex-col items-center gap-2.5 poster-text">
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             <button id="wf-transito" type="button" onclick="setWaveFilter('transito')" class="wave-inline-btn" style="color: var(--c-transito);">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background: currentColor;"></span>
@@ -826,108 +989,250 @@
     </div>
 
     <!-- ==========================================================================
-         SECCIÓN EDITORIAL ABOUT (SOBRE EL PROYECTO Y PLACAS DE CHLADNI)
+         SECCIÓN EDITORIAL ABOUT (ESTILO EDITORIAL + MAPA DE COORDENADAS CON GRANO)
          ========================================================================== -->
     <section id="aboutOverlay" aria-label="Sobre el proyecto">
-        <div class="max-w-5xl mx-auto px-7 sm:px-14 py-8 sm:py-12">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-8">
-                <button type="button" onclick="toggleAbout(false)" class="theme-pill">
-                    ← Volver a la visualización
+        <div class="max-w-5xl mx-auto px-6 sm:px-12 py-7 sm:py-10">
+            <!-- Barra superior minimalista -->
+            <div class="flex items-center justify-between gap-4 pb-6">
+                <button type="button" onclick="toggleAbout(false)" class="about-text-link">
+                    <span aria-hidden="true">←</span>
+                    <span>Volver a la visualización</span>
                 </button>
-                <button type="button" onclick="togglePlateTheme()" class="theme-pill">
-                    <span id="aboutThemeDot" class="w-2 h-2 rounded-full" style="background-color: #111111;"></span>
-                    <span id="aboutThemeLabel">Fondo claro</span>
-                </button>
+                <div class="flex items-center gap-4">
+                    <a
+                        href="https://wiki.ead.pucv.cl/Visualizaci%C3%B3n_de_Datos_Interactiva_TDS_2026_-_Matias_Arce_Cordova"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="about-text-link"
+                    >
+                        <span>Wiki e[ad]</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button id="aboutThemeSwitch" type="button" role="switch" aria-checked="false" onclick="togglePlateTheme()" class="theme-switch" aria-label="Alternar modo oscuro" title="Modo oscuro">
+                        <svg class="theme-switch-icon icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="10" cy="10" r="3.4" />
+                            <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3" />
+                        </svg>
+                        <svg class="theme-switch-icon icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15.8 12.2A6.2 6.2 0 0 1 7.8 4.2a6.4 6.4 0 1 0 8 8z" />
+                        </svg>
+                        <span class="theme-switch-thumb" aria-hidden="true"></span>
+                    </button>
+                </div>
             </div>
 
-            <div class="space-y-12 pb-16">
-                <header class="space-y-4">
-                    <p class="editorial-kicker">Acerca del proyecto</p>
-                    <h1 class="editorial-title text-[26px] sm:text-[34px] font-bold max-w-2xl">
-                        Visualizar el paisaje sonoro a través de la arena
-                    </h1>
-                    <p class="editorial-body about-measure text-[14.5px] sm:text-[15.5px] opacity-85">
-                        Este proyecto personal de visualización trabaja sobre 35 fichas de percepción sonora levantadas colectivamente por el Grupo 2 en cuatro espacios públicos de Valparaíso y Buenos Aires: Plaza Sotomayor, Muelle Prat, Muelle de la Mujer y Plaza de Mayo.
-                    </p>
-                    <p class="editorial-body about-measure text-[14.5px] sm:text-[15.5px] opacity-85">
-                        La metáfora visual retoma los experimentos acústicos de Ernst Chladni en el siglo XVIII, donde granos de arena sobre una placa vibrante migran hacia las líneas de reposo y revelan la geometría oculta del sonido.
-                    </p>
+            <div class="space-y-14 pb-16">
+                <!-- 1. Cabecera gráfica tipográfica ABOUT en curvas armónicas finas de colores -->
+                <header class="space-y-5 pt-2">
+                    <div class="w-full py-2 sm:py-4">
+                        <svg viewBox="0 0 960 165" class="w-full h-auto block overflow-visible" fill="none" role="img" aria-label="ABOUT">
+                            <!-- A · Obras (Rojo): trazo inclinado con lazo horizontal de onda -->
+                            <path d="M 22 146 C 50 96, 86 42, 118 18 C 144 46, 174 96, 198 146" stroke="var(--c-obras)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M 46 106 C 76 86, 138 86, 178 102 C 196 109, 188 120, 154 114 C 110 106, 62 118, 46 106 Z" stroke="var(--c-obras)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- B · Naturaleza (Verde): asta continua y doble lazo armónico -->
+                            <path d="M 224 146 C 230 104, 238 60, 244 18 C 304 12, 370 20, 366 48 C 362 76, 296 82, 236 80 C 314 78, 386 92, 378 122 C 370 152, 286 150, 224 146" stroke="var(--c-naturaleza)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- O · Personas (Amarillo): óvalo armónico inclinado -->
+                            <path d="M 492 18 C 548 18, 570 58, 550 102 C 530 146, 466 154, 424 134 C 386 116, 386 64, 416 34 C 438 14, 468 18, 492 18 Z" stroke="var(--c-personas)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- U · Tránsito (Azul): curva continua con retorno sutil en el asta derecha -->
+                            <path d="M 602 18 C 594 58, 582 108, 606 132 C 632 156, 694 152, 718 120 C 736 96, 740 54, 748 18 C 740 66, 736 112, 746 146" stroke="var(--c-transito)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- T · Tinta (Neutro): barra superior en onda cerrada y asta diagonal limpia -->
+                            <path d="M 774 26 C 814 14, 902 14, 942 22 C 912 34, 818 36, 774 26 Z" stroke="var(--text-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M 864 22 C 856 64, 845 106, 834 146" stroke="var(--text-primary)" stroke-width="1.55" stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span class="font-medium">Percepción Sonora · Grupo 2 · Taller de Diseño de Servicios 2026</span>
+                        <span id="aboutHeroMetaRight" class="opacity-55 about-coord-mono">Valparaíso y Buenos Aires · 57 fichas</span>
+                    </div>
                 </header>
 
-                <div class="editorial-rule pt-10 space-y-6">
-                    <div class="flex flex-wrap items-end justify-between gap-4">
-                        <div class="space-y-2">
-                            <p class="editorial-kicker">Pictogramas por ondas</p>
-                            <h2 class="editorial-title text-[20px] sm:text-[24px] font-bold">
-                                Cuatro fuentes sonoras y su escala real de 52 a 86 Hz
+                <!-- 2. El estudio, las ondas y documentación (retícula en 3 columnas) -->
+                <div class="editorial-rule pt-6 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-9 items-start">
+                    <div class="space-y-2">
+                        <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-55 m-0">
+                            El estudio
+                        </h2>
+                        <p id="aboutIntroPara" class="text-[12.5px] leading-[1.64] font-normal m-0">
+                            Este proyecto parte de una pregunta simple: cómo pueden las personas entender y visualizar el sonido de los lugares que habitan. Para responderla levantamos 57 fichas de escucha en terreno en cuatro espacios públicos de Valparaíso y Buenos Aires, comparando dos plazas cívicas rodeadas de tránsito frente a dos muelles abiertos al agua.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-55 m-0">
+                            Las ondas de Chladni
+                        </h2>
+                        <p class="text-[12.5px] leading-[1.64] opacity-75 m-0">
+                            El sistema gráfico adapta las figuras de Chladni. Cuando una superficie cubierta de arena vibra a cierta frecuencia los granos huyen de las zonas activas y se acumulan en las líneas nodales donde el movimiento es cero. Aquí cada fuente sonora activa una ecuación nodal propia para traducir la escucha en una huella física visible.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-55 m-0">
+                            Registro de proceso
+                        </h2>
+                        <p class="text-[12.5px] leading-[1.6] opacity-72 m-0">
+                            Las fichas originales de observación, la metodología de campo, el artefacto de registro y las maquetas previas están publicadas en la Wiki Casiopea.
+                        </p>
+                        <a
+                            href="https://wiki.ead.pucv.cl/Visualizaci%C3%B3n_de_Datos_Interactiva_TDS_2026_-_Matias_Arce_Cordova"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="about-wiki-block-btn"
+                        >
+                            <span>Ver documentación en Wiki e[ad]</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Mapa de puntos en perspectiva separado por color predominante de cada lugar -->
+                <div class="editorial-rule pt-6 space-y-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <div class="space-y-0.5">
+                            <h2 class="text-[13px] font-semibold tracking-[-0.01em] m-0">
+                                Dónde se levantaron las fichas
                             </h2>
+                            <p class="text-[11.5px] opacity-62 m-0">
+                                Dos pares homólogos entre Valparaíso y Buenos Aires señalados por su color sonoro predominante. Haz clic en cualquier punto para abrir su placa.
+                            </p>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <button id="aboutRing-1" type="button" onclick="setAboutRefRing(1)" class="ring-pill">Onda Baja</button>
-                            <button id="aboutRing-2" type="button" onclick="setAboutRefRing(2)" class="ring-pill active">Onda Media</button>
-                            <button id="aboutRing-3" type="button" onclick="setAboutRefRing(3)" class="ring-pill">Onda Alta</button>
+                        <span id="aboutMapHoverHint" class="text-[11px] opacity-55 about-coord-mono">
+                            América · Valparaíso y Buenos Aires
+                        </span>
+                    </div>
+
+                    <div class="about-map-frame">
+                        <canvas id="aboutMap-america" class="about-map-canvas" aria-label="Mapa de puntos de América completa con las coordenadas y color predominante de Plaza Sotomayor, Muelle Prat, Plaza de Mayo y Muelle de la Mujer"></canvas>
+                    </div>
+
+                    <!-- Índice de coordenadas y color predominante de los 4 lugares -->
+                    <div id="aboutPlacesList" class="editorial-rule pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </div>
+
+                <!-- 4. Cómo funciona la visualización: las 4 variables y las 4 ondas -->
+                <div class="editorial-rule pt-6 space-y-6">
+                    <div class="flex flex-wrap items-baseline justify-between gap-3">
+                        <div class="space-y-0.5">
+                            <h2 class="text-[13px] font-semibold tracking-[-0.01em] m-0">
+                                Cómo se traduce el sonido en arena
+                            </h2>
+                            <p class="text-[11.5px] opacity-62 m-0">
+                                Cada dato de las fichas controla una única variable visual sobre placas circulares sin bordes rígidos.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button id="aboutRing-1" type="button" onclick="setAboutRefRing(1)" class="about-tab-btn">Onda Baja</button>
+                            <button id="aboutRing-2" type="button" onclick="setAboutRefRing(2)" class="about-tab-btn active">Onda Media</button>
+                            <button id="aboutRing-3" type="button" onclick="setAboutRefRing(3)" class="about-tab-btn">Onda Alta</button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-2">
-                        <article class="space-y-3">
-                            <canvas id="aboutPlate-transito" class="w-[132px] h-[132px] block"></canvas>
-                            <div class="space-y-1">
-                                <h3 class="text-[14px] font-bold flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--c-transito);"></span>
-                                    Tránsito
-                                </h3>
-                                <p id="aboutModeTag-transito" class="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-55">Rejilla 2 × 4</p>
-                                <p id="aboutHz-transito" class="editorial-body text-[12.5px] opacity-80"></p>
+                    <!-- 4 variables visuales -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-[11.5px] leading-[1.58]">
+                        <div class="about-variable-item space-y-1">
+                            <span class="font-semibold block">01 · Fuente sonora</span>
+                            <p class="opacity-68 m-0">Define el color y la ecuación nodal de la onda. Así se distinguen tránsito, obras, personas y naturaleza al superponerse.</p>
+                        </div>
+                        <div class="about-variable-item space-y-1">
+                            <span class="font-semibold block">02 · Cantidad de fichas</span>
+                            <p class="opacity-68 m-0">Controla la densidad y el grosor del trazo. Mientras más personas oyeron una fuente más arena se acumula en su forma.</p>
+                        </div>
+                        <div class="about-variable-item space-y-1">
+                            <span class="font-semibold block">03 · Intensidad percibida</span>
+                            <p class="opacity-68 m-0">Subdivide la figura en Onda Baja, Media o Alta y cambia el diámetro de los círculos en el eje inferior de comparación.</p>
+                        </div>
+                        <div class="about-variable-item space-y-1">
+                            <span class="font-semibold block">04 · Frecuencia (52 a 86 Hz)</span>
+                            <p class="opacity-68 m-0">Tensa la escala interna de cada registro sobre la placa y posiciona las 57 escuchas a lo largo del eje horizontal.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4 placas de Chladni con tramas horizontales -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+                        <article class="space-y-2">
+                            <div class="about-scan-frame" style="--frame-tint: rgba(2, 132, 199, 0.10);">
+                                <canvas id="aboutPlate-transito" class="w-[82%] h-[82%] block"></canvas>
                             </div>
+                            <div class="flex items-baseline justify-between gap-2 text-[11px]">
+                                <span class="font-semibold inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full" style="background: var(--c-transito);"></span>
+                                    <span>Tránsito</span>
+                                </span>
+                                <span id="aboutCount-transito" class="opacity-55 about-coord-mono"></span>
+                            </div>
+                            <p id="aboutHz-transito" class="text-[11px] leading-[1.52] opacity-68 m-0"></p>
                         </article>
 
-                        <article class="space-y-3">
-                            <canvas id="aboutPlate-obras" class="w-[132px] h-[132px] block"></canvas>
-                            <div class="space-y-1">
-                                <h3 class="text-[14px] font-bold flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--c-obras);"></span>
-                                    Obras
-                                </h3>
-                                <p id="aboutModeTag-obras" class="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-55">7 rayos de impacto</p>
-                                <p id="aboutHz-obras" class="editorial-body text-[12.5px] opacity-80"></p>
+                        <article class="space-y-2">
+                            <div class="about-scan-frame" style="--frame-tint: rgba(220, 38, 38, 0.10);">
+                                <canvas id="aboutPlate-obras" class="w-[82%] h-[82%] block"></canvas>
                             </div>
+                            <div class="flex items-baseline justify-between gap-2 text-[11px]">
+                                <span class="font-semibold inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full" style="background: var(--c-obras);"></span>
+                                    <span>Obras</span>
+                                </span>
+                                <span id="aboutCount-obras" class="opacity-55 about-coord-mono"></span>
+                            </div>
+                            <p id="aboutHz-obras" class="text-[11px] leading-[1.52] opacity-68 m-0"></p>
                         </article>
 
-                        <article class="space-y-3">
-                            <canvas id="aboutPlate-personas" class="w-[132px] h-[132px] block"></canvas>
-                            <div class="space-y-1">
-                                <h3 class="text-[14px] font-bold flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--c-personas);"></span>
-                                    Personas
-                                </h3>
-                                <p id="aboutModeTag-personas" class="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-55">Arcos enfrentados</p>
-                                <p id="aboutHz-personas" class="editorial-body text-[12.5px] opacity-80"></p>
+                        <article class="space-y-2">
+                            <div class="about-scan-frame" style="--frame-tint: rgba(202, 138, 4, 0.12);">
+                                <canvas id="aboutPlate-personas" class="w-[82%] h-[82%] block"></canvas>
                             </div>
+                            <div class="flex items-baseline justify-between gap-2 text-[11px]">
+                                <span class="font-semibold inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full" style="background: var(--c-personas);"></span>
+                                    <span>Personas</span>
+                                </span>
+                                <span id="aboutCount-personas" class="opacity-55 about-coord-mono"></span>
+                            </div>
+                            <p id="aboutHz-personas" class="text-[11px] leading-[1.52] opacity-68 m-0"></p>
                         </article>
 
-                        <article class="space-y-3">
-                            <canvas id="aboutPlate-naturaleza" class="w-[132px] h-[132px] block"></canvas>
-                            <div class="space-y-1">
-                                <h3 class="text-[14px] font-bold flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--c-naturaleza);"></span>
-                                    Naturaleza
-                                </h3>
-                                <p id="aboutModeTag-naturaleza" class="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-55">Roseta de 4 pétalos</p>
-                                <p id="aboutHz-naturaleza" class="editorial-body text-[12.5px] opacity-80"></p>
+                        <article class="space-y-2">
+                            <div class="about-scan-frame" style="--frame-tint: rgba(22, 163, 74, 0.10);">
+                                <canvas id="aboutPlate-naturaleza" class="w-[82%] h-[82%] block"></canvas>
                             </div>
+                            <div class="flex items-baseline justify-between gap-2 text-[11px]">
+                                <span class="font-semibold inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full" style="background: var(--c-naturaleza);"></span>
+                                    <span>Naturaleza</span>
+                                </span>
+                                <span id="aboutCount-naturaleza" class="opacity-55 about-coord-mono"></span>
+                            </div>
+                            <p id="aboutHz-naturaleza" class="text-[11px] leading-[1.52] opacity-68 m-0"></p>
                         </article>
                     </div>
                 </div>
 
-                <div class="editorial-rule pt-10 space-y-3">
-                    <p class="editorial-kicker">Metodología y lectura</p>
-                    <p class="editorial-body about-measure text-[14px] opacity-85">
-                        Cada canal visual responde a una única variable: el color y la geometría identifican la fuente sonora, la complejidad del patrón refleja la intensidad percibida y el grosor del trazo de arena representa cuántas personas coincidieron en escuchar ese mismo sonido.
-                    </p>
-                    <p class="editorial-body about-measure text-[14px] opacity-85">
-                        Al comparar las cuatro placas se vuelve evidente el contraste territorial: las plazas se tensan alrededor de los 73 Hz por el peso del tránsito y las obras, mientras los muelles descienden hacia los 67 Hz con un predominio de naturaleza y voces que favorece la permanencia.
-                    </p>
+                <!-- 5. Qué reveló el levantamiento y créditos -->
+                <div class="editorial-rule pt-6 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-9 text-[12px] leading-[1.62]">
+                    <div class="space-y-1.5">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <span class="font-semibold">Plazas cívicas</span>
+                            <span id="aboutPlazasStat" class="opacity-55 about-coord-mono"></span>
+                        </div>
+                        <p id="aboutPlazasDesc" class="opacity-72 m-0"></p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <span class="font-semibold">Muelles y bordes de agua</span>
+                            <span id="aboutMuellesStat" class="opacity-55 about-coord-mono"></span>
+                        </div>
+                        <p id="aboutMuellesDesc" class="opacity-72 m-0"></p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <span class="font-semibold block">Cómo recorrer y créditos</span>
+                        <p class="opacity-72 m-0">
+                            Avanza haciendo clic en el lienzo, acerca el cursor al borde superior para abrir el menú o gira la lista lateral dentro de cada lugar para ver cómo la arena vuelve a una base neutra y reconstruye el siguiente espacio. Matías Arce Córdova · Grupo 2 · TDS 2026 e[ad] PUCV.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -990,20 +1295,28 @@
                 [[2, 108, 168], [2, 128, 196], [8, 86, 138]],      // 0: Tránsito (Azul)
                 [[204, 30, 30], [226, 44, 44], [168, 22, 26]],     // 1: Obras (Rojo)
                 [[202, 146, 4], [226, 170, 8], [174, 122, 4]],     // 2: Personas (Amarillo)
-                [[16, 136, 58], [20, 158, 70], [14, 110, 48]]      // 3: Naturaleza (Verde)
+                [[20, 148, 66], [30, 174, 82], [16, 118, 52]]      // 3: Naturaleza (Verde)
             ],
             dark: [
-                [[56, 189, 248], [125, 211, 252], [14, 165, 233]], // 0: Tránsito (Azul)
-                [[248, 113, 113], [252, 165, 165], [239, 68, 68]], // 1: Obras (Rojo)
-                [[250, 204, 21], [253, 224, 71], [234, 179, 8]],   // 2: Personas (Amarillo)
-                [[74, 222, 128], [134, 239, 172], [34, 197, 94]]   // 3: Naturaleza (Verde)
+                [[56, 189, 248], [100, 212, 255], [14, 165, 233]], // 0: Tránsito (Azul claro)
+                [[248, 113, 113], [252, 152, 152], [239, 68, 68]], // 1: Obras (Rojo claro)
+                [[250, 204, 21], [253, 224, 71], [234, 179, 8]],   // 2: Personas (Amarillo claro)
+                [[74, 222, 128], [118, 238, 162], [34, 197, 94]]   // 3: Naturaleza (Verde claro)
             ]
         };
 
-        // Tono mineral neutro para la capa inicial homogénea de arena que rellena el círculo completo
+        // Tonos neutros de arena homogénea para la forma base sin patrón antes de cristalizar capas
         const HOMO_SAND_RGB = {
-            light: [[148, 138, 125], [168, 158, 144], [126, 117, 105]],
-            dark:  [[192, 184, 170], [212, 205, 192], [166, 158, 145]]
+            light: [
+                [136, 130, 120],
+                [156, 149, 138],
+                [116, 110, 101]
+            ],
+            dark: [
+                [168, 162, 152],
+                [190, 184, 174],
+                [142, 136, 126]
+            ]
         };
 
         const RING_LABELS = {
@@ -1012,7 +1325,7 @@
             3: 'Onda Alta'
         };
 
-        // 35 Fichas levantadas en terreno (Valparaíso y Buenos Aires) con valores reales en la escala de las fichas (52–86 Hz)
+        // 57 Fichas levantadas en terreno (30 Valparaíso + 27 Buenos Aires de TABLA FICHAS)
         const PLACES_DATA = {
             sotomayor: {
                 id: 'sotomayor',
@@ -1061,25 +1374,171 @@
             muellemujer: {
                 id: 'muellemujer',
                 name: 'Muelle de la Mujer',
-                subtitle: 'Buenos Aires · Puerto Madero · 3 fichas BA',
+                subtitle: 'Buenos Aires · Puente de la Mujer, Puerto Madero · 16 fichas',
                 people: [
-                    { id: 'Ficha BA-01',   ring: 3, wave: 'personas',   angle: 0.65, hz: 72 },
-                    { id: 'Ficha BA-M-12', ring: 3, wave: 'personas',   angle: 2.75, hz: 70 },
-                    { id: 'Ficha BA-05',   ring: 2, wave: 'naturaleza', angle: 4.85, hz: 57 }
+                    { id: 'BA-S-01',  ring: 1, wave: 'personas',   angle: 0.12, hz: 60, source: 'Música junto al paseo comercial' },
+                    { id: 'BA-CC-01', ring: 2, wave: 'transito',   angle: 0.51, hz: 67, source: 'Zumbido de tránsito lejano en Av. Alicia Moreau de Justo' },
+                    { id: 'BA-SR-01', ring: 2, wave: 'naturaleza', angle: 0.90, hz: 69, source: 'Ráfagas de viento sobre el dique' },
+                    { id: 'BA-M-02',  ring: 3, wave: 'transito',   angle: 1.30, hz: 73, source: 'Vehículos en la ciudad' },
+                    { id: 'BA-SV-01', ring: 2, wave: 'personas',   angle: 1.69, hz: 71, source: 'Conversaciones de grupos almorzando en terraza' },
+                    { id: 'BA-M-12',  ring: 2, wave: 'personas',   angle: 2.08, hz: 70, source: 'Conversaciones de turistas' },
+                    { id: 'BA-SV-02', ring: 2, wave: 'personas',   angle: 2.47, hz: 70, source: 'Conversaciones y risas en terrazas y paseo' },
+                    { id: 'BA-SR-02', ring: 1, wave: 'naturaleza', angle: 2.87, hz: 59, source: 'Viento en el dique y follaje' },
+                    { id: 'BA-M-03',  ring: 1, wave: 'naturaleza', angle: 3.26, hz: 60, source: 'Golpe suave del agua contra el muro del dique' },
+                    { id: 'BA-M-14',  ring: 3, wave: 'personas',   angle: 3.65, hz: 82, source: 'Música de bares en horario nocturno' },
+                    { id: 'BA-MA-03', ring: 2, wave: 'transito',   angle: 4.05, hz: 65, source: 'Tránsito lejano de la ciudad' },
+                    { id: 'BA-PI-13', ring: 2, wave: 'transito',   angle: 4.44, hz: 66, source: 'Vehículos en la ciudad' },
+                    { id: 'BA-CC-03', ring: 2, wave: 'personas',   angle: 4.83, hz: 72, source: 'Murmullo denso de conversaciones en terrazas y paseo' },
+                    { id: 'BA-PI-04', ring: 2, wave: 'personas',   angle: 5.22, hz: 71, source: 'Conversaciones continuas y risas de paseantes' },
+                    { id: 'BA-M-13',  ring: 2, wave: 'personas',   angle: 5.62, hz: 71, source: 'Gente conversando en terrazas' },
+                    { id: 'BA-S-03',  ring: 1, wave: 'naturaleza', angle: 6.01, hz: 53, source: 'Ambiente sereno con viento medio en Puerto Madero' }
                 ]
             },
             plazamayo: {
                 id: 'plazamayo',
                 name: 'Plaza de Mayo',
-                subtitle: 'Buenos Aires · Monserrat · 2 fichas BA',
+                subtitle: 'Buenos Aires · Monserrat · 11 fichas',
                 people: [
-                    { id: 'Ficha BA-P1-12', ring: 2, wave: 'transito', angle: 1.15, hz: 74 },
-                    { id: 'Ficha BA-04',    ring: 2, wave: 'obras',    angle: 4.25, hz: 70 }
+                    { id: 'BA-PI-01', ring: 2, wave: 'transito', angle: 0.18, hz: 72, source: 'Autos pasando por Av. Rivadavia' },
+                    { id: 'BA-MA-01', ring: 2, wave: 'transito', angle: 0.75, hz: 69, source: 'Motores y colectivos en el perímetro de la plaza' },
+                    { id: 'BA-PI-02', ring: 3, wave: 'transito', angle: 1.32, hz: 74, source: 'Frenado y aceleración de colectivos en Bolívar' },
+                    { id: 'BA-PI-12', ring: 3, wave: 'transito', angle: 1.89, hz: 74, source: 'Autos pasando por Av. Rivadavia' },
+                    { id: 'BA-M-15',  ring: 2, wave: 'transito', angle: 2.46, hz: 70, source: 'Colectivos frenando y arrancando' },
+                    { id: 'BA-CC-02', ring: 1, wave: 'transito', angle: 3.04, hz: 61, source: 'Autos particulares aislados frente a Casa Rosada' },
+                    { id: 'BA-MA-02', ring: 2, wave: 'transito', angle: 3.61, hz: 62, source: 'Autos particulares y taxis dispersos' },
+                    { id: 'BA-M-04',  ring: 2, wave: 'personas', angle: 4.18, hz: 64, source: 'Conversaciones de grupos tomando mate' },
+                    { id: 'BA-PI-03', ring: 2, wave: 'transito', angle: 4.75, hz: 70, source: 'Autos y colectivos en Av. Rivadavia' },
+                    { id: 'BA-S-02',  ring: 2, wave: 'transito', angle: 5.32, hz: 68, source: 'Flujo vehicular junto a la calle principal' },
+                    { id: 'BA-SR-03', ring: 2, wave: 'transito', angle: 5.89, hz: 70, source: 'Autos y colectivos en calle Bolívar' }
                 ]
             }
         };
 
         const PLACE_ORDER = ['sotomayor', 'muelle', 'muellemujer', 'plazamayo'];
+
+        // Coordenadas geográficas reales de los 4 puntos de levantamiento de fichas
+        const PLACE_COORDS = {
+            sotomayor: {
+                cityKey: 'valpo',
+                cityName: 'Valparaíso',
+                sector: 'Barrio Puerto · Plaza cívica',
+                lat: -33.0386,
+                lon: -71.6289,
+                mapLon: -71.25,
+                mapLat: -34.45,
+                dms: "33°02'19\"S, 71°37'44\"W",
+                dec: '-33.0386, -71.6289'
+            },
+            muelle: {
+                cityKey: 'valpo',
+                cityName: 'Valparaíso',
+                sector: 'Barrio Puerto · Borde costero',
+                lat: -33.0367,
+                lon: -71.6272,
+                mapLon: -72.05,
+                mapLat: -31.55,
+                dms: "33°02'12\"S, 71°37'38\"W",
+                dec: '-33.0367, -71.6272'
+            },
+            plazamayo: {
+                cityKey: 'ba',
+                cityName: 'Buenos Aires',
+                sector: 'Monserrat · Plaza cívica',
+                lat: -34.6083,
+                lon: -58.3722,
+                mapLon: -59.20,
+                mapLat: -33.40,
+                dms: "34°36'30\"S, 58°22'20\"W",
+                dec: '-34.6083, -58.3722'
+            },
+            muellemujer: {
+                cityKey: 'ba',
+                cityName: 'Buenos Aires',
+                sector: 'Puerto Madero · Dique 3',
+                lat: -34.6079,
+                lon: -58.3650,
+                mapLon: -57.55,
+                mapLat: -35.80,
+                dms: "34°36'28\"S, 58°21'54\"W",
+                dec: '-34.6079, -58.3650'
+            }
+        };
+
+        let aboutMapHotspots = [];
+        let hoveredAboutMapPlace = null;
+
+        // Polígonos geográficos de América completa (Norteamérica, Centroamérica, Caribe y Sudamérica)
+        const AMERICA_POLYS = [
+            // Norteamérica y Centroamérica
+            [
+                [-166.0, 65.5], [-164.0, 68.5], [-156.5, 71.3], [-141.0, 69.8],
+                [-130.0, 70.0], [-115.0, 68.8], [-98.0, 68.2], [-88.0, 66.5],
+                [-94.5, 60.5], [-92.0, 57.0], [-82.0, 54.5], [-79.0, 51.5],
+                [-77.5, 56.5], [-78.5, 62.0], [-70.0, 61.5], [-64.5, 60.0],
+                [-55.5, 52.0], [-60.0, 46.0], [-65.5, 43.5], [-70.0, 42.0],
+                [-74.0, 40.5], [-75.5, 35.5], [-81.0, 31.0], [-80.1, 25.4],
+                [-82.5, 27.5], [-84.0, 30.0], [-90.0, 29.2], [-97.2, 26.0],
+                [-97.8, 22.0], [-95.5, 18.5], [-90.8, 19.5], [-90.2, 21.3],
+                [-86.8, 21.4], [-87.6, 18.2], [-88.4, 15.8], [-83.5, 15.6],
+                [-83.2, 11.0], [-81.5, 9.0], [-77.5, 8.6], [-78.0, 7.6],
+                [-80.5, 7.5], [-83.5, 8.6], [-85.8, 10.5], [-87.8, 13.0],
+                [-92.2, 14.5], [-96.5, 15.8], [-103.5, 18.5], [-105.6, 20.5],
+                [-109.0, 25.5], [-114.2, 31.5], [-112.5, 26.5], [-109.8, 22.9],
+                [-111.5, 24.5], [-114.5, 28.0], [-117.1, 32.5], [-120.5, 34.5],
+                [-124.2, 40.5], [-124.5, 48.2], [-130.5, 54.5], [-138.0, 59.5],
+                [-148.0, 60.8], [-154.0, 57.5], [-162.5, 55.0], [-166.5, 60.0]
+            ],
+            // Sudamérica completa
+            [
+                [-77.5, 8.6], [-75.5, 10.8], [-71.8, 12.2], [-68.0, 10.6],
+                [-62.0, 10.5], [-58.0, 6.8], [-52.0, 4.5], [-50.0, 1.5],
+                [-48.0, -0.8], [-41.0, -2.8], [-35.0, -5.8], [-34.8, -8.2],
+                [-38.5, -13.0], [-39.2, -18.0], [-41.0, -22.8], [-44.5, -23.5],
+                [-48.5, -26.5], [-49.8, -29.4], [-52.5, -32.6], [-53.5, -33.8],
+                [-55.0, -34.9], [-58.1, -34.2], [-58.4, -34.7], [-57.0, -36.5],
+                [-57.5, -38.2], [-62.1, -39.0], [-65.0, -40.8], [-63.7, -42.6],
+                [-65.2, -44.2], [-67.3, -45.9], [-65.8, -47.7], [-67.6, -50.2],
+                [-68.4, -52.4], [-65.2, -54.8], [-67.4, -55.8], [-71.4, -54.4],
+                [-73.9, -52.5], [-75.3, -49.6], [-74.9, -46.8], [-74.3, -43.5],
+                [-73.8, -41.9], [-73.3, -39.9], [-73.6, -38.4], [-73.2, -36.9],
+                [-72.1, -34.7], [-71.65, -33.04], [-71.4, -29.9], [-70.8, -27.2],
+                [-70.5, -23.6], [-70.2, -20.4], [-70.3, -18.5], [-71.6, -17.5],
+                [-76.2, -14.0], [-78.8, -9.2], [-81.3, -4.7], [-80.1, -2.2],
+                [-80.9, -1.0], [-79.9, 1.0], [-77.9, 4.0], [-77.8, 7.4]
+            ],
+            // Isla Baffin
+            [[-85.0, 71.5], [-73.0, 72.5], [-64.0, 66.5], [-66.0, 62.5], [-75.0, 64.5], [-83.0, 68.5]],
+            // Isla Victoria
+            [[-118.0, 72.5], [-104.0, 72.0], [-102.0, 69.0], [-115.0, 68.8]],
+            // Cuba
+            [[-84.9, 21.8], [-82.0, 23.1], [-77.5, 21.8], [-74.2, 20.2], [-76.0, 19.8], [-81.5, 22.0]],
+            // La Española
+            [[-74.4, 18.5], [-71.5, 19.9], [-68.4, 18.6], [-71.5, 17.8]],
+            // Islas Malvinas
+            [[-61.3, -51.8], [-59.6, -51.2], [-57.8, -51.6], [-58.1, -52.3], [-60.9, -52.3]]
+        ];
+
+        function pointInPoly(lon, lat, poly) {
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                const xi = poly[i][0], yi = poly[i][1];
+                const xj = poly[j][0], yj = poly[j][1];
+                const intersect = ((yi > lat) !== (yj > lat)) &&
+                    (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-9) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        }
+
+        function isInAmerica(lon, lat) {
+            for (let k = 0; k < AMERICA_POLYS.length; k++) {
+                if (pointInPoly(lon, lat, AMERICA_POLYS[k])) return true;
+            }
+            return false;
+        }
+
+        // Separación angular contenida entre lugares sobre el arco radial (14.5°) para mantener todo en el sector medio
+        const WHEEL_STEP_ANGLE = (14.5 * Math.PI) / 180;
 
         // Estadísticas de Hz calculadas desde los registros de las fichas
         const globalHzByWave = {};
@@ -1159,6 +1618,17 @@
         let pointerX = -9999;
         let pointerY = -9999;
         let pointerActive = false;
+        let isDraggingClockDial = false;
+        let wheelDragStartAng = 0;
+        let wheelDragStartRot = 0;
+        let wheelDragMoved = false;
+
+        // Estado continuo de la rueda giratoria en la vista de Detalle (ángulo 0 = activo frente al indicador)
+        let wheelAngle = 0;
+        let wheelFromAngle = 0;
+        let wheelTargetAngle = 0;
+        let wheelPrevActiveIdx = 0;
+        let wheelSnapTimer = null;
 
         let simTime = 0;
         let stageRevealAlpha = 1;
@@ -1207,14 +1677,19 @@
         let detailLayerAnimTime = 0;
         let detailLayerStage = 'detail';
         let detailLayerWaves = [];
+        let detailHasDissolve = false;
+        let detailDissolveDuration = 0.46;
+        let detailHoldDuration = 0.14;
+        let detailDissolveColorMix = 0;
+        let detailWheelAnimDuration = 0.72;
         const detailLayerProgress = new Float32Array(4);
         const detailLayerColorMix = new Float32Array(4);
         const detailLayerEnergy = new Float32Array(4);
-        const DETAIL_HOMO_HOLD = 0.52;
-        const DETAIL_LAYER_STAGGER = 0.58;
-        const DETAIL_LAYER_FORM = 1.05;
-        const DETAIL_LAYER_PAUSE = 0.28;
-        const DETAIL_LAYER_BLEND = 1.15;
+        const DETAIL_HOMO_HOLD = 0.22;
+        const DETAIL_LAYER_STAGGER = 0.24;
+        const DETAIL_LAYER_FORM = 0.66;
+        const DETAIL_LAYER_PAUSE = 0.08;
+        const DETAIL_LAYER_BLEND = 0.48;
 
         const MAX_PARTICLES = 24000;
         let activeParticleCount = 0;
@@ -1227,11 +1702,14 @@
         const pStartY = new Float32Array(MAX_PARTICLES);
         const pHeapX = new Float32Array(MAX_PARTICLES);
         const pHeapY = new Float32Array(MAX_PARTICLES);
+        const pLayerX = new Float32Array(MAX_PARTICLES);
+        const pLayerY = new Float32Array(MAX_PARTICLES);
         const pTargetX = new Float32Array(MAX_PARTICLES);
         const pTargetY = new Float32Array(MAX_PARTICLES);
 
         const pZoneAssign = new Uint8Array(MAX_PARTICLES);
         const pWaveColor = new Uint8Array(MAX_PARTICLES);
+        const pPrevWaveColor = new Uint8Array(MAX_PARTICLES);
         const pRingLevel = new Uint8Array(MAX_PARTICLES);
         const pPhase = new Float32Array(MAX_PARTICLES);
         const pShadeVariant = new Uint8Array(MAX_PARTICLES);
@@ -1481,14 +1959,39 @@
             if (isMobile) {
                 return {
                     cx: width * 0.50,
-                    cy: height * 0.30,
-                    radius: Math.min(width * 0.33, height * 0.19)
+                    cy: height * 0.31,
+                    radius: Math.min(width * 0.27, height * 0.16)
                 };
             }
             return {
-                cx: width * 0.635,
-                cy: height * 0.465,
-                radius: Math.min(height * 0.36, width * 0.26)
+                cx: width * 0.565,
+                cy: height * 0.455,
+                radius: Math.min(height * 0.305, width * 0.215)
+            };
+        }
+
+        // Geometría del arco tipográfico radial a la derecha de la esfera:
+        // acotada en el sector derecho medio para no invadir el borde ni los filtros inferiores
+        function getDetailWheelGeometry() {
+            const activePlate = getSinglePlateGeometry();
+            const isMobile = width < 768;
+            const arcRadius = activePlate.radius * 1.13;
+            const maxSafeBottom = height - (isMobile ? 132 : 124);
+
+            return {
+                hubX: activePlate.cx,
+                hubY: activePlate.cy,
+                arcRadius: isMobile ? Math.min(width * 0.44, height * 0.25) : arcRadius,
+                maxSafeBottom,
+                activePlate
+            };
+        }
+
+        function getWheelSlotCenter(slotAngle, wheelGeom) {
+            return {
+                x: wheelGeom.hubX + Math.cos(slotAngle) * wheelGeom.arcRadius,
+                y: wheelGeom.hubY + Math.sin(slotAngle) * wheelGeom.arcRadius,
+                worldAng: slotAngle
             };
         }
 
@@ -1762,7 +2265,7 @@
                     });
                 });
             } else if (currentStage === 'overviewVisual' || currentStage === 'overview') {
-                const zoneBudgets = [3600, 3600, 2900, 2800];
+                const zoneBudgets = [3500, 3500, 3600, 3100];
                 PLACE_ORDER.forEach((pKey, zIdx) => {
                     const people = PLACES_DATA[pKey].people;
                     const summary = placeHarmonicSummary[pKey];
@@ -1810,38 +2313,42 @@
             }
 
             let cursor = 0;
-            for (let g = 0; g < groups.length; g++) {
-                const grp = groups[g];
-                const recs = grp.records;
-                const nRecs = recs.length;
-                if (nRecs === 0) continue;
+            groups.forEach(g => {
+                const count = Math.min(g.budget, MAX_PARTICLES - cursor);
+                const recs = g.records;
+                const recLen = recs.length;
+                if (recLen === 0 || count <= 0) return;
 
-                const targetEnd = Math.min(MAX_PARTICLES, cursor + grp.budget);
-                for (let i = cursor; i < targetEnd; i++) {
-                    const rec = recs[(i - cursor) % nRecs];
-                    const wKey = rec.wave;
-                    pZoneAssign[i] = rec.zoneIdx || 0;
-                    pWaveColor[i] = WAVE_TYPES[wKey].colorIndex;
-                    pRingLevel[i] = rec.ring || 2;
+                for (let k = 0; k < count; k++) {
+                    const idx = cursor++;
+                    const rec = recs[k % recLen];
+                    const wInfo = WAVE_TYPES[rec.wave] || WAVE_TYPES.transito;
+                    pZoneAssign[idx] = rec.zoneIdx || 0;
+                    pWaveColor[idx] = wInfo.colorIndex;
+                    pRingLevel[idx] = rec.ring || 2;
 
-                    const c = rec.pictoCount !== undefined ? rec.pictoCount : (globalWaveCounts[wKey] || 1);
-                    const maxRef = Math.max(1, rec.maxCountRef || maxGlobalWave);
-                    const normThickness = maxRef <= 1
-                        ? 0.66
-                        : Math.max(0.22, Math.min(1.0, 0.22 + ((c - 1) / Math.max(1, maxRef - 1)) * 0.78));
+                    const countRatio = Math.min(1, (rec.pictoCount || 1) / Math.max(1, rec.maxCountRef || 1));
+                    let strokeW = 0.22 + Math.pow(countRatio, 0.72) * 0.78;
+                    let dotSz = 1.65 + countRatio * 0.50;
 
-                    pStrokeWeight[i] = normThickness;
-                    const baseGrain = (i % 5 === 0) ? 1.55 : 1.15;
-                    pSize[i] = baseGrain + normThickness * 1.05;
+                    if (currentStage === 'detail') {
+                        const isLowDensityPlace = recLen <= 4;
+                        if (isLowDensityPlace) {
+                            strokeW = Math.max(strokeW, 0.56);
+                            dotSz = Math.max(dotSz, 1.98);
+                        } else {
+                            strokeW = Math.max(strokeW, 0.34);
+                            dotSz = Math.max(dotSz, 1.82);
+                        }
+                    }
 
-                    const waveAvgHz = (globalHzByWave[wKey] && globalHzByWave[wKey].avg) || 70;
-                    const recHz = hasRealHz(rec.hz) ? rec.hz : waveAvgHz;
-                    const rawScale = waveAvgHz > 0 ? Math.pow(recHz / waveAvgHz, 0.14) : 1;
-                    pHzScale[i] = currentStage === 'pictograms' ? 1 : Math.max(0.92, Math.min(1.08, rawScale));
+                    pStrokeWeight[idx] = strokeW;
+                    pSize[idx] = dotSz;
+
+                    const hzVal = getFichaHz(rec);
+                    pHzScale[idx] = hzVal !== null ? (0.86 + ((hzVal - 50) / 40) * 0.28) : 1.0;
                 }
-                cursor = targetEnd;
-                if (cursor >= MAX_PARTICLES) break;
-            }
+            });
 
             activeParticleCount = cursor;
         }
@@ -1851,13 +2358,11 @@
 
             if (currentStage === 'intro') {
                 const plate = getIntroPlateGeometry();
-                const minR = Math.max(16, plate.radius * 0.08);
-                const maxR = plate.radius * 0.965;
-                const minR2 = minR * minR;
+                const maxR = plate.radius * 0.968;
                 const maxR2 = maxR * maxR;
                 for (let i = 0; i < activeParticleCount; i++) {
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(minR2 + Math.random() * (maxR2 - minR2));
+                    const rad = Math.sqrt(Math.random() * maxR2);
                     px[i] = plate.cx + Math.cos(ang) * rad;
                     py[i] = plate.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
@@ -1868,7 +2373,7 @@
                 for (let i = 0; i < activeParticleCount; i++) {
                     const plate = plates[pZoneAssign[i]] || plates[0];
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(Math.random()) * plate.radius * 0.955;
+                    const rad = Math.sqrt(Math.random()) * plate.radius * 0.965;
                     px[i] = plate.cx + Math.cos(ang) * rad;
                     py[i] = plate.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
@@ -1881,7 +2386,7 @@
                 for (let i = 0; i < activeParticleCount; i++) {
                     const zone = zones[pZoneAssign[i]] || zones[0];
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(Math.random()) * zone.radius * 0.955;
+                    const rad = Math.sqrt(Math.random()) * zone.radius * 0.965;
                     px[i] = zone.cx + Math.cos(ang) * rad;
                     py[i] = zone.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
@@ -1891,7 +2396,7 @@
                 const plate = getSinglePlateGeometry();
                 for (let i = 0; i < activeParticleCount; i++) {
                     const ang = Math.random() * Math.PI * 2;
-                    const rad = Math.sqrt(Math.random()) * plate.radius * 0.955;
+                    const rad = Math.sqrt(Math.random()) * plate.radius * 0.965;
                     px[i] = plate.cx + Math.cos(ang) * rad;
                     py[i] = plate.cy + Math.sin(ang) * rad;
                     vx[i] = 0;
@@ -1900,14 +2405,213 @@
             }
         }
 
+        // Rotación orbital suave sobre el arco tipográfico entre los 4 lugares
+        function startDetailClockTransition(fromPlaceKey, toPlaceKey, forcedDir = null) {
+            const toIdx = Math.max(0, PLACE_ORDER.indexOf(toPlaceKey));
+            const targetAngle = -toIdx * WHEEL_STEP_ANGLE;
+
+            wheelPrevActiveIdx = Math.max(0, PLACE_ORDER.indexOf(fromPlaceKey));
+            wheelFromAngle = wheelAngle;
+            wheelTargetAngle = targetAngle;
+
+            if (activeParticleCount === 0) {
+                wheelAngle = wheelTargetAngle;
+                distributeParticlesForCurrentStage(true);
+                return;
+            }
+
+            const plate = getSinglePlateGeometry();
+            for (let i = 0; i < activeParticleCount; i++) {
+                pStartX[i] = Number.isFinite(px[i]) ? px[i] : plate.cx;
+                pStartY[i] = Number.isFinite(py[i]) ? py[i] : plate.cy;
+            }
+
+            computeFullSphereSettledTargets();
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                px[i] = pStartX[i];
+                py[i] = pStartY[i];
+                vx[i] = 0;
+                vy[i] = 0;
+            }
+
+            stageAnimActive = true;
+            morphAnimActive = false;
+            detailLayerAnimActive = false;
+            stageAnimTime = 0;
+            stageAnimMode = 'detailClock';
+            stageAnimDuration = 1.25;
+            stageRevealAlpha = 0;
+            flowVibMix = 0.25;
+            settleFramesLeft = 0;
+        }
+
+        function stepDetailClockTransition() {
+            const p = Math.min(1, stageAnimTime / stageAnimDuration);
+            const tAngle = easeInOutCubic(p);
+
+            wheelAngle = wheelFromAngle + (wheelTargetAngle - wheelFromAngle) * tAngle;
+            stageRevealAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.14) / 0.72)));
+            flowVibMix = 0.25 + 0.75 * easeInOutCubic(p);
+
+            const plate = getSinglePlateGeometry();
+            const dAngle = wheelTargetAngle - wheelFromAngle;
+            const orbitSway = dAngle * 0.42;
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                const delay = pPhase[i] * 0.16;
+                const rawT = Math.max(0, Math.min(1, (p - delay) / (1 - delay)));
+                const t = easeInOutQuart(rawT);
+
+                const bx = pStartX[i] + (pTargetX[i] - pStartX[i]) * t;
+                const by = pStartY[i] + (pTargetY[i] - pStartY[i]) * t;
+
+                const swirl = Math.sin(rawT * Math.PI) * orbitSway;
+                const cosS = Math.cos(swirl);
+                const sinS = Math.sin(swirl);
+                const rx = bx - plate.cx;
+                const ry = by - plate.cy;
+
+                px[i] = plate.cx + rx * cosS - ry * sinS;
+                py[i] = plate.cy + rx * sinS + ry * cosS;
+            }
+
+            positionDetailClockControls();
+
+            if (p >= 1) {
+                wheelAngle = wheelTargetAngle;
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pTargetX[i];
+                    py[i] = pTargetY[i];
+                }
+                stageAnimActive = false;
+                stageRevealAlpha = 1;
+                flowVibMix = 1;
+                settleFramesLeft = 0;
+                positionDetailClockControls();
+            }
+        }
+
+        // Transición fluida desde Superposición Total hacia un lugar en particular:
+        // toma las partículas exactas del disco elegido en la matriz y las expande suavemente
+        // hacia la placa central mientras los otros tres discos se disuelven hacia el borde
+        function startOverviewToDetailTransition(placeKey, sourceSnapshot) {
+            const targetPlaceIdx = Math.max(0, PLACE_ORDER.indexOf(placeKey));
+            const overviewGeom = getOverviewConstellationGeometry();
+            const srcZone = overviewGeom.zones[targetPlaceIdx] || overviewGeom.zones[0];
+            const dstPlate = getSinglePlateGeometry();
+
+            const selectedX = [];
+            const selectedY = [];
+            const otherX = [];
+            const otherY = [];
+
+            if (sourceSnapshot && sourceSnapshot.count > 0) {
+                for (let k = 0; k < sourceSnapshot.count; k++) {
+                    if (sourceSnapshot.zones[k] === targetPlaceIdx) {
+                        selectedX.push(sourceSnapshot.x[k]);
+                        selectedY.push(sourceSnapshot.y[k]);
+                    } else {
+                        otherX.push(sourceSnapshot.x[k]);
+                        otherY.push(sourceSnapshot.y[k]);
+                    }
+                }
+            }
+
+            computeFullSphereSettledTargets();
+
+            const selLen = selectedX.length;
+            const othLen = otherX.length;
+            const scaleRatio = dstPlate.radius / Math.max(1, srcZone.radius);
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                const useSelected = selLen > 0 && (i % 5 !== 0 || othLen === 0);
+                if (useSelected) {
+                    const sIdx = (i * 37) % selLen;
+                    pStartX[i] = selectedX[sIdx];
+                    pStartY[i] = selectedY[sIdx];
+                    // Trayectoria curva suave desde el disco de origen hacia la placa de detalle
+                    const relX = selectedX[sIdx] - srcZone.cx;
+                    const relY = selectedY[sIdx] - srcZone.cy;
+                    const midCx = (srcZone.cx + dstPlate.cx) * 0.5;
+                    const midCy = (srcZone.cy + dstPlate.cy) * 0.5 - 24;
+                    const midScale = (1 + scaleRatio) * 0.5;
+                    pHeapX[i] = midCx + relX * midScale + pBandOffset[i] * 14;
+                    pHeapY[i] = midCy + relY * midScale;
+                } else if (othLen > 0) {
+                    const oIdx = (i * 53) % othLen;
+                    pStartX[i] = otherX[oIdx];
+                    pStartY[i] = otherY[oIdx];
+                    pHeapX[i] = (pStartX[i] + pTargetX[i]) * 0.5 + pBandOffset[i] * 26;
+                    pHeapY[i] = (pStartY[i] + pTargetY[i]) * 0.5 - 28;
+                } else {
+                    const ang = pPhase[i] * Math.PI * 2;
+                    const rad = Math.sqrt((i % 97) / 97) * srcZone.radius * 0.9;
+                    pStartX[i] = srcZone.cx + Math.cos(ang) * rad;
+                    pStartY[i] = srcZone.cy + Math.sin(ang) * rad;
+                    pHeapX[i] = (pStartX[i] + pTargetX[i]) * 0.5;
+                    pHeapY[i] = (pStartY[i] + pTargetY[i]) * 0.5;
+                }
+
+                px[i] = pStartX[i];
+                py[i] = pStartY[i];
+                vx[i] = 0;
+                vy[i] = 0;
+            }
+
+            stageAnimActive = true;
+            morphAnimActive = false;
+            detailLayerAnimActive = false;
+            stageAnimTime = 0;
+            stageAnimMode = 'overviewToDetail';
+            stageAnimDuration = 1.45;
+            stageRevealAlpha = 0;
+            flowVibMix = 0.25;
+            settleFramesLeft = 0;
+        }
+
+        function stepOverviewToDetailTransition() {
+            const p = Math.min(1, stageAnimTime / stageAnimDuration);
+            stageRevealAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.18) / 0.72)));
+            flowVibMix = 0.2 + 0.8 * easeInOutCubic(p);
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                const delay = pPhase[i] * 0.14;
+                const rawT = Math.max(0, Math.min(1, (p - delay) / (1 - delay)));
+                const t = easeInOutQuart(rawT);
+                const invT = 1 - t;
+
+                px[i] = invT * invT * pStartX[i] + 2 * invT * t * pHeapX[i] + t * t * pTargetX[i];
+                py[i] = invT * invT * pStartY[i] + 2 * invT * t * pHeapY[i] + t * t * pTargetY[i];
+            }
+
+            positionDetailClockControls();
+
+            if (p >= 1) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pTargetX[i];
+                    py[i] = pTargetY[i];
+                }
+                stageAnimActive = false;
+                stageRevealAlpha = 1;
+                flowVibMix = 1;
+                settleFramesLeft = 0;
+                positionDetailClockControls();
+            }
+        }
+
         /**
          * ============================================================================
-         * ANIMACIÓN C · ENTRADA LATERAL EN PORTADA / TOTAL HOMOGÉNEO EN DETALLE
+         * ANIMACIÓN C · ENTRADA LATERAL EN PORTADA / FORMA BASE NEUTRA -> CAPAS EN DETALLE
+         * Al entrar o cambiar de lugar específico, la arena pasa primero a un disco
+         * base homogéneo sin forma ni color y enseguida se cristaliza capa por capa
+         * de manera progresiva y ágil.
          * ============================================================================
          */
-        function startDetailSuperpositionAnimation(mode = 'detail') {
+        function startDetailSuperpositionAnimation(mode = 'detail', transitionOpts = null) {
             if (activeParticleCount === 0) {
                 detailLayerAnimActive = false;
+                detailHasDissolve = false;
                 distributeParticlesForCurrentStage(true);
                 return;
             }
@@ -1921,6 +2625,7 @@
 
             if (!countsSource) {
                 detailLayerAnimActive = false;
+                detailHasDissolve = false;
                 distributeParticlesForCurrentStage(true);
                 return;
             }
@@ -1931,18 +2636,33 @@
 
             if (detailLayerWaves.length === 0) {
                 detailLayerAnimActive = false;
+                detailHasDissolve = false;
                 distributeParticlesForCurrentStage(true);
                 return;
             }
 
+            // Configura la fase 1 de disolución hacia la forma base sin nada cuando viene de otro lugar u overview
+            const hasPrevSnap = !isIntroMode && transitionOpts && transitionOpts.prevCount > 0 && (transitionOpts.dissolveDuration || 0) > 0;
+            detailHasDissolve = Boolean(hasPrevSnap);
+            detailDissolveDuration = hasPrevSnap ? transitionOpts.dissolveDuration : 0;
+            detailHoldDuration = !isIntroMode && transitionOpts && typeof transitionOpts.holdDuration === 'number'
+                ? transitionOpts.holdDuration
+                : (isIntroMode ? 0.14 : DETAIL_HOMO_HOLD);
+            detailDissolveColorMix = detailHasDissolve ? (transitionOpts.initialColorMix !== undefined ? transitionOpts.initialColorMix : 1) : 0;
+
+            if (!isIntroMode && transitionOpts && typeof transitionOpts.toWheelAngle === 'number') {
+                wheelFromAngle = typeof transitionOpts.fromWheelAngle === 'number' ? transitionOpts.fromWheelAngle : wheelAngle;
+                wheelTargetAngle = transitionOpts.toWheelAngle;
+                detailWheelAnimDuration = 0.72;
+            }
+
             const maxR = plate.radius * (isIntroMode ? 0.968 : 0.965);
-            const minR = isIntroMode ? Math.max(16, plate.radius * 0.08) : 0;
-            const minR2 = minR * minR;
             const maxR2 = maxR * maxR;
 
+            // 1) Posición de forma base circular uniforme (arena neutra sin figura)
             for (let i = 0; i < activeParticleCount; i++) {
                 const ang = Math.random() * Math.PI * 2;
-                const rad = Math.sqrt(minR2 + Math.random() * (maxR2 - minR2));
+                const rad = Math.sqrt(Math.random() * maxR2);
                 const hx = plate.cx + Math.cos(ang) * rad;
                 const hy = plate.cy + Math.sin(ang) * rad;
                 pHeapX[i] = hx;
@@ -1953,6 +2673,7 @@
                 vy[i] = 0;
             }
 
+            // 2) Destino individual por onda (cada fuente en su figura de Chladni)
             const bandWidth = isIntroMode ? 0.062 : 0.072;
             const maxRatio = isIntroMode ? 0.97 : 0.965;
             for (let s = 0; s < 28; s++) {
@@ -1973,10 +2694,11 @@
                 }
             }
             for (let i = 0; i < activeParticleCount; i++) {
-                pStartX[i] = px[i];
-                pStartY[i] = py[i];
+                pLayerX[i] = px[i];
+                pLayerY[i] = py[i];
             }
 
+            // 3) Destino final superpuesto del lugar (o portada)
             for (let s = 0; s < 28; s++) {
                 for (let i = 0; i < activeParticleCount; i++) {
                     const wKey = WAVE_KEYS[pWaveColor[i]];
@@ -1997,24 +2719,39 @@
                 }
             }
 
+            const prevCount = hasPrevSnap ? transitionOpts.prevCount : 0;
             for (let i = 0; i < activeParticleCount; i++) {
                 pTargetX[i] = px[i];
                 pTargetY[i] = py[i];
 
                 if (isIntroMode) {
                     const lateralDepth = Math.max(220, width * 0.36);
-                    const biasX = pStartX[i] + pBandOffset[i] * plate.radius * 0.28;
+                    const biasX = pLayerX[i] + pBandOffset[i] * plate.radius * 0.28;
                     const fromLeft = (i % 9 === 0) ? (biasX >= plate.cx) : (biasX < plate.cx);
                     const depthOffset = 20 + Math.pow(Math.random(), 0.78) * lateralDepth;
 
                     pHeapX[i] = fromLeft ? -depthOffset : (width + depthOffset);
-                    const spreadY = plate.cy + (pStartY[i] - plate.cy) * (1.26 + Math.random() * 0.58)
+                    const spreadY = plate.cy + (pLayerY[i] - plate.cy) * (1.26 + Math.random() * 0.58)
                         + (Math.random() - 0.5) * height * 0.22;
                     pHeapY[i] = Math.max(-40, Math.min(height + 40, spreadY));
+
+                    px[i] = pHeapX[i];
+                    py[i] = pHeapY[i];
+                } else if (hasPrevSnap) {
+                    const srcIdx = i < prevCount ? i : ((i * 37) % prevCount);
+                    pStartX[i] = transitionOpts.prevX[srcIdx];
+                    pStartY[i] = transitionOpts.prevY[srcIdx];
+                    pPrevWaveColor[i] = transitionOpts.prevColor[srcIdx];
+                    px[i] = pStartX[i];
+                    py[i] = pStartY[i];
+                } else {
+                    pStartX[i] = pHeapX[i];
+                    pStartY[i] = pHeapY[i];
+                    pPrevWaveColor[i] = pWaveColor[i];
+                    px[i] = pHeapX[i];
+                    py[i] = pHeapY[i];
                 }
 
-                px[i] = pHeapX[i];
-                py[i] = pHeapY[i];
                 vx[i] = 0;
                 vy[i] = 0;
             }
@@ -2036,15 +2773,58 @@
             const plate = isIntroMode ? getIntroPlateGeometry() : getSinglePlateGeometry();
             const invPlateR = 1 / Math.max(1, plate.radius);
 
-            const holdTime = isIntroMode ? 0.14 : DETAIL_HOMO_HOLD;
+            // Giro suave de la lista lateral de lugares sincronizado con la transición
+            if (!isIntroMode) {
+                const wheelT = Math.min(1, detailLayerAnimTime / Math.max(0.01, detailWheelAnimDuration));
+                wheelAngle = wheelFromAngle + (wheelTargetAngle - wheelFromAngle) * easeInOutCubic(wheelT);
+                positionDetailClockControls();
+            }
+
+            // FASE 1 (solo en detalle cuando viene de otro lugar o de Superposición Total):
+            // disuelve la figura previa hacia el disco base circular neutro sin forma ni color
+            if (!isIntroMode && detailHasDissolve && detailLayerAnimTime < detailDissolveDuration) {
+                const pD = Math.min(1, detailLayerAnimTime / Math.max(0.01, detailDissolveDuration));
+                const fadeOut = 1 - easeInOutCubic(Math.min(1, pD * 1.12));
+                detailDissolveColorMix = Math.max(0, fadeOut);
+
+                for (let c = 0; c < 4; c++) {
+                    detailLayerProgress[c] = 0;
+                    detailLayerColorMix[c] = 0;
+                    detailLayerEnergy[c] = 0.16;
+                }
+
+                for (let i = 0; i < activeParticleCount; i++) {
+                    const delay = pPhase[i] * 0.16;
+                    const rawT = Math.max(0, Math.min(1, (pD - delay) / (1 - delay)));
+                    const t = easeInOutCubic(rawT);
+                    const sway = Math.sin(rawT * Math.PI) * pBandOffset[i] * 8.5;
+                    px[i] = pStartX[i] + (pHeapX[i] - pStartX[i]) * t + sway;
+                    py[i] = pStartY[i] + (pHeapY[i] - pStartY[i]) * t - sway * 0.45;
+                }
+
+                WAVE_KEYS.forEach(wKey => {
+                    const btn = document.getElementById(`wf-${wKey}`);
+                    if (btn) btn.style.opacity = '0.26';
+                });
+                return;
+            }
+
+            detailDissolveColorMix = 0;
+
+            // FASE 2: desde el disco base neutro sin nada, cada capa sonora despierta y se forma de a poco
+            const phase2Time = isIntroMode
+                ? detailLayerAnimTime
+                : Math.max(0, detailLayerAnimTime - (detailHasDissolve ? detailDissolveDuration : 0));
+
+            const holdTime = isIntroMode ? 0.14 : detailHoldDuration;
             const staggerTime = isIntroMode ? 0.66 : DETAIL_LAYER_STAGGER;
             const formDuration = isIntroMode ? 2.15 : DETAIL_LAYER_FORM;
             const pauseBeforeBlend = isIntroMode ? 0.44 : DETAIL_LAYER_PAUSE;
             const blendDuration = isIntroMode ? 1.75 : DETAIL_LAYER_BLEND;
 
             const blendStart = holdTime + (totalLayers - 1) * staggerTime + formDuration + pauseBeforeBlend;
-            const blendRaw = Math.max(0, Math.min(1, (detailLayerAnimTime - blendStart) / blendDuration));
-            const wakeRatio = Math.max(0, Math.min(1, detailLayerAnimTime / Math.max(0.01, holdTime)));
+            const blendRaw = Math.max(0, Math.min(1, (phase2Time - blendStart) / blendDuration));
+            const wakeRatio = Math.max(0, Math.min(1, phase2Time / Math.max(0.01, holdTime)));
 
             for (let c = 0; c < 4; c++) {
                 const wKey = WAVE_KEYS[c];
@@ -2057,23 +2837,22 @@
                 }
 
                 const layerStart = holdTime + layerIdx * staggerTime;
-                const rawForm = Math.max(0, Math.min(1, (detailLayerAnimTime - layerStart) / formDuration));
+                const rawForm = Math.max(0, Math.min(1, (phase2Time - layerStart) / formDuration));
                 detailLayerProgress[c] = rawForm;
 
                 const superposeBoost = (blendRaw > 0 && blendRaw < 1)
-                    ? Math.sin(blendRaw * Math.PI) * 0.68
+                    ? Math.sin(blendRaw * Math.PI) * 0.56
                     : 0;
 
                 if (isIntroMode) {
                     detailLayerColorMix[c] = 0.35 + 0.65 * easeInOutCubic(Math.min(1, rawForm * 1.25));
                     detailLayerEnergy[c] = (rawForm < 0.85 ? (0.20 + rawForm * 0.65) : 1.0) + superposeBoost;
                 } else {
-                    detailLayerColorMix[c] = easeInOutCubic(Math.min(1, rawForm * 1.38));
+                    detailLayerColorMix[c] = easeInOutCubic(Math.min(1, rawForm * 1.32));
                     if (rawForm <= 0) {
-                        // Pulso de despertar acústico que recorre el lecho homogéneo antes de separarse
-                        detailLayerEnergy[c] = 0.14 + easeInOutCubic(wakeRatio) * 0.62;
+                        detailLayerEnergy[c] = 0.14 + easeInOutCubic(wakeRatio) * 0.45;
                     } else if (rawForm < 1) {
-                        detailLayerEnergy[c] = 0.92 + Math.sin(rawForm * Math.PI) * 1.18;
+                        detailLayerEnergy[c] = 0.86 + Math.sin(rawForm * Math.PI) * 0.96;
                     } else {
                         detailLayerEnergy[c] = 1.0 + superposeBoost;
                     }
@@ -2088,12 +2867,12 @@
                 let blendSwayX = 0;
                 let blendSwayY = 0;
                 if (blendRaw > 0) {
-                    const localBlendRaw = Math.max(0, Math.min(1, (blendRaw - pPhase[i] * 0.24) / 0.76));
+                    const localBlendRaw = Math.max(0, Math.min(1, (blendRaw - pPhase[i] * 0.22) / 0.78));
                     localBlendT = easeInOutQuart(localBlendRaw);
                     const bEnv = Math.sin(localBlendRaw * Math.PI);
-                    const bAng = pPhase[i] * 6.28318 + localBlendRaw * 2.4;
-                    blendSwayX = bEnv * Math.cos(bAng) * (3.2 + Math.abs(pBandOffset[i]) * 4.0);
-                    blendSwayY = bEnv * Math.sin(bAng) * (3.2 + Math.abs(pBandOffset[i]) * 4.0);
+                    const bAng = pPhase[i] * 6.28318 + localBlendRaw * 2.2;
+                    blendSwayX = bEnv * Math.cos(bAng) * (2.6 + Math.abs(pBandOffset[i]) * 3.2);
+                    blendSwayY = bEnv * Math.sin(bAng) * (2.6 + Math.abs(pBandOffset[i]) * 3.2);
                 }
 
                 if (rawForm <= 0) {
@@ -2101,13 +2880,13 @@
                         px[i] = pHeapX[i];
                         py[i] = pHeapY[i];
                     } else {
-                        // Onda expansiva sutil desde el centro que despierta la arena homogénea
+                        // Onda expansiva sutil que recorre la arena base neutra antes de empezar a esculpirse
                         const dx0 = pHeapX[i] - plate.cx;
                         const dy0 = pHeapY[i] - plate.cy;
                         const rNorm = Math.hypot(dx0, dy0) * invPlateR;
                         const frontDist = Math.abs(rNorm - wakeRatio * 1.18);
                         const ripple = Math.max(0, 1 - frontDist * 3.4) * Math.sin(wakeRatio * Math.PI);
-                        const radialPush = ripple * 3.8 * (0.45 + Math.abs(pBandOffset[i]) * 0.75);
+                        const radialPush = ripple * 3.2 * (0.45 + Math.abs(pBandOffset[i]) * 0.7);
                         const invD = rNorm > 0.001 ? (1 / (rNorm * plate.radius)) : 0;
                         px[i] = pHeapX[i] + dx0 * invD * radialPush;
                         py[i] = pHeapY[i] + dy0 * invD * radialPush;
@@ -2118,28 +2897,28 @@
                     const windArc = Math.sin(localRaw * Math.PI) * (
                         pBandOffset[i] * 54 + Math.sin(pPhase[i] * 12.56 + localRaw * 3.6) * 18
                     );
-                    const wx = pHeapX[i] + (pStartX[i] - pHeapX[i]) * formT;
-                    const wy = pHeapY[i] + (pStartY[i] - pHeapY[i]) * formT + windArc;
-                    px[i] = wx + (pTargetX[i] - pStartX[i]) * localBlendT + blendSwayX;
-                    py[i] = wy + (pTargetY[i] - pStartY[i]) * localBlendT + blendSwayY;
+                    const wx = pHeapX[i] + (pLayerX[i] - pHeapX[i]) * formT;
+                    const wy = pHeapY[i] + (pLayerY[i] - pHeapY[i]) * formT + windArc;
+                    px[i] = wx + (pTargetX[i] - pLayerX[i]) * localBlendT + blendSwayX;
+                    py[i] = wy + (pTargetY[i] - pLayerY[i]) * localBlendT + blendSwayY;
                 } else {
-                    // Migración radial escalonada con deriva perpendicular orgánica hacia la línea nodal
+                    // Migración orgánica progresiva desde la arena base circular hacia cada línea nodal
                     const rNorm = Math.min(1, Math.hypot(pHeapX[i] - plate.cx, pHeapY[i] - plate.cy) * invPlateR);
-                    const delay = rNorm * 0.16 + pPhase[i] * 0.14;
+                    const delay = rNorm * 0.14 + pPhase[i] * 0.14;
                     const localRaw = Math.max(0, Math.min(1, (rawForm - delay) / (1 - delay)));
                     const formT = easeInOutQuart(localRaw);
 
-                    const dx = pStartX[i] - pHeapX[i];
-                    const dy = pStartY[i] - pHeapY[i];
+                    const dx = pLayerX[i] - pHeapX[i];
+                    const dy = pLayerY[i] - pHeapY[i];
                     const dLen = Math.hypot(dx, dy);
-                    const arch = Math.sin(localRaw * Math.PI) * Math.min(20, dLen * 0.22) * pBandOffset[i];
+                    const arch = Math.sin(localRaw * Math.PI) * Math.min(16, dLen * 0.20) * pBandOffset[i];
                     const perpX = dLen > 0.5 ? (-dy / dLen) * arch : 0;
                     const perpY = dLen > 0.5 ? (dx / dLen) * arch : 0;
 
                     const wx = pHeapX[i] + dx * formT + perpX;
                     const wy = pHeapY[i] + dy * formT + perpY;
-                    px[i] = wx + (pTargetX[i] - pStartX[i]) * localBlendT + blendSwayX * 0.75;
-                    py[i] = wy + (pTargetY[i] - pStartY[i]) * localBlendT + blendSwayY * 0.75;
+                    px[i] = wx + (pTargetX[i] - pLayerX[i]) * localBlendT + blendSwayX * 0.7;
+                    py[i] = wy + (pTargetY[i] - pLayerY[i]) * localBlendT + blendSwayY * 0.7;
                 }
             }
 
@@ -2151,13 +2930,13 @@
                     if (layerIdx === -1) {
                         btn.style.opacity = '0.26';
                     } else {
-                        const alpha = 0.22 + 0.78 * detailLayerColorMix[cIdx];
+                        const alpha = 0.24 + 0.76 * detailLayerColorMix[cIdx];
                         btn.style.opacity = alpha.toFixed(2);
                     }
                 });
             }
 
-            if (detailLayerAnimTime >= blendStart + blendDuration) {
+            if (phase2Time >= blendStart + blendDuration) {
                 for (let i = 0; i < activeParticleCount; i++) {
                     px[i] = pTargetX[i];
                     py[i] = pTargetY[i];
@@ -2167,7 +2946,13 @@
                     detailLayerColorMix[c] = 1;
                     detailLayerEnergy[c] = 1;
                 }
+                if (!isIntroMode) {
+                    wheelAngle = wheelTargetAngle;
+                    positionDetailClockControls();
+                }
                 detailLayerAnimActive = false;
+                detailHasDissolve = false;
+                detailDissolveColorMix = 0;
                 settleFramesLeft = 0;
                 if (detailLayerStage === 'detail') {
                     updateDetailFilterUI();
@@ -2574,94 +3359,9 @@
             }
         }
 
-        // Transición fluida desde la viñeta puramente visual (centrada) hacia Superposición Total con descripciones
-        function startOverviewRevealFromVisual(wasMidAnim = false) {
-            const fromZones = getOverviewVisualGeometry().zones;
-            const toZones = getOverviewConstellationGeometry().zones;
-
-            overviewRevealFromZones = fromZones;
-            overviewRevealToZones = toZones;
-
-            for (let i = 0; i < activeParticleCount; i++) {
-                pStartX[i] = Number.isFinite(px[i]) ? px[i] : width * 0.5;
-                pStartY[i] = Number.isFinite(py[i]) ? py[i] : height * 0.5;
-            }
-
-            if (wasMidAnim) {
-                computeFullSphereSettledTargets();
-                for (let i = 0; i < activeParticleCount; i++) {
-                    px[i] = pStartX[i];
-                    py[i] = pStartY[i];
-                }
-            } else {
-                // Mapeo proporcional exacto de cada grano para trasladar los patrones intactos sin desordenarlos
-                for (let i = 0; i < activeParticleCount; i++) {
-                    const zIdx = pZoneAssign[i] || 0;
-                    const z0 = fromZones[zIdx] || fromZones[0];
-                    const z1 = toZones[zIdx] || toZones[0];
-                    const relX = (pStartX[i] - z0.cx) / Math.max(1, z0.radius);
-                    const relY = (pStartY[i] - z0.cy) / Math.max(1, z0.radius);
-                    pTargetX[i] = z1.cx + relX * z1.radius;
-                    pTargetY[i] = z1.cy + relY * z1.radius;
-                }
-            }
-
-            stageAnimActive = true;
-            morphAnimActive = false;
-            stageAnimTime = 0;
-            stageAnimMode = 'overviewReveal';
-            stageAnimDuration = 1.25;
-            stageRevealAlpha = 0;
-
-            overviewSandAlpha = 1;
-            overviewHubAlpha = 0;
-            overviewRayProgress = 0;
-            overviewZonesAlpha = 0;
-            settleFramesLeft = 0;
-        }
-
-        function stepOverviewRevealAnimation() {
-            const p = Math.min(1, stageAnimTime / stageAnimDuration);
-
-            overviewSandAlpha = 1;
-            overviewHubAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.22) / 0.44)));
-            overviewRayProgress = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.28) / 0.46)));
-            overviewZonesAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.44) / 0.54)));
-            stageRevealAlpha = overviewHubAlpha;
-
-            for (let i = 0; i < activeParticleCount; i++) {
-                const delay = pPhase[i] * 0.08;
-                const rawT = Math.max(0, Math.min(1, (p - delay) / Math.max(0.25, 0.78 - delay)));
-                const t = easeInOutCubic(rawT);
-
-                px[i] = pStartX[i] + (pTargetX[i] - pStartX[i]) * t;
-                py[i] = pStartY[i] + (pTargetY[i] - pStartY[i]) * t;
-            }
-
-            if (p >= 1) {
-                for (let i = 0; i < activeParticleCount; i++) {
-                    px[i] = pTargetX[i];
-                    py[i] = pTargetY[i];
-                }
-                overviewHubAlpha = 1;
-                overviewRayProgress = 1;
-                overviewZonesAlpha = 1;
-                overviewSandAlpha = 1;
-                overviewRevealFromZones = null;
-                overviewRevealToZones = null;
-                stageAnimActive = false;
-                stageRevealAlpha = 1;
-                settleFramesLeft = 0;
-            }
-        }
-
-        // Regreso suave desde Superposición Total hacia la viñeta puramente visual centrada
         function startVisualFromOverviewTransition(wasMidAnim = false) {
             const fromZones = getOverviewConstellationGeometry().zones;
             const toZones = getOverviewVisualGeometry().zones;
-
-            overviewRevealFromZones = fromZones;
-            overviewRevealToZones = toZones;
 
             for (let i = 0; i < activeParticleCount; i++) {
                 pStartX[i] = Number.isFinite(px[i]) ? px[i] : width * 0.5;
@@ -2690,24 +3390,21 @@
             morphAnimActive = false;
             stageAnimTime = 0;
             stageAnimMode = 'overviewHideInfo';
-            stageAnimDuration = 0.95;
+            stageAnimDuration = 1.05;
             stageRevealAlpha = 1;
-            overviewSandAlpha = 1;
-            overviewZonesAlpha = 1;
             settleFramesLeft = 0;
         }
 
         function stepVisualFromOverviewAnimation() {
             const p = Math.min(1, stageAnimTime / stageAnimDuration);
-            overviewSandAlpha = 1;
-            overviewZonesAlpha = 1;
-            stageRevealAlpha = 1;
+
+            overviewZonesAlpha = 1 - easeInOutCubic(Math.min(1, p / 0.45));
+            overviewRayProgress = 1 - easeInOutCubic(Math.min(1, p / 0.55));
+            overviewHubAlpha = 1 - easeInOutCubic(Math.min(1, p / 0.55));
+            stageRevealAlpha = overviewHubAlpha;
 
             for (let i = 0; i < activeParticleCount; i++) {
-                const delay = pPhase[i] * 0.08;
-                const rawT = Math.max(0, Math.min(1, (p - delay) / (1 - delay)));
-                const t = easeInOutCubic(rawT);
-
+                const t = easeInOutCubic(p);
                 px[i] = pStartX[i] + (pTargetX[i] - pStartX[i]) * t;
                 py[i] = pStartY[i] + (pTargetY[i] - pStartY[i]) * t;
             }
@@ -2717,12 +3414,88 @@
                     px[i] = pTargetX[i];
                     py[i] = pTargetY[i];
                 }
-                overviewRevealFromZones = null;
-                overviewRevealToZones = null;
+                overviewHubAlpha = 0;
+                overviewRayProgress = 0;
+                overviewZonesAlpha = 0;
                 stageAnimActive = false;
                 stageRevealAlpha = 1;
                 settleFramesLeft = 0;
             }
+        }
+
+        function startOverviewRevealFromVisual(wasMidAnim = false) {
+            const fromZones = getOverviewVisualGeometry().zones;
+            const toZones = getOverviewConstellationGeometry().zones;
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                pStartX[i] = Number.isFinite(px[i]) ? px[i] : width * 0.5;
+                pStartY[i] = Number.isFinite(py[i]) ? py[i] : height * 0.5;
+            }
+
+            if (wasMidAnim) {
+                computeFullSphereSettledTargets();
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pStartX[i];
+                    py[i] = pStartY[i];
+                }
+            } else {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    const zIdx = pZoneAssign[i] || 0;
+                    const z0 = fromZones[zIdx] || fromZones[0];
+                    const z1 = toZones[zIdx] || toZones[0];
+                    const relX = (pStartX[i] - z0.cx) / Math.max(1, z0.radius);
+                    const relY = (pStartY[i] - z0.cy) / Math.max(1, z0.radius);
+                    pTargetX[i] = z1.cx + relX * z1.radius;
+                    pTargetY[i] = z1.cy + relY * z1.radius;
+                }
+            }
+
+            stageAnimActive = true;
+            morphAnimActive = false;
+            stageAnimTime = 0;
+            stageAnimMode = 'overviewReveal';
+            stageAnimDuration = 1.15;
+            stageRevealAlpha = 0;
+            overviewHubAlpha = 0;
+            overviewRayProgress = 0;
+            overviewZonesAlpha = 0;
+            overviewSandAlpha = 1;
+            settleFramesLeft = 0;
+        }
+
+        function stepOverviewRevealAnimation() {
+            const p = Math.min(1, stageAnimTime / stageAnimDuration);
+
+            overviewHubAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.18) / 0.56)));
+            overviewRayProgress = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.24) / 0.58)));
+            overviewZonesAlpha = easeInOutCubic(Math.max(0, Math.min(1, (p - 0.34) / 0.62)));
+            stageRevealAlpha = overviewHubAlpha;
+
+            for (let i = 0; i < activeParticleCount; i++) {
+                const t = easeInOutCubic(p);
+                px[i] = pStartX[i] + (pTargetX[i] - pStartX[i]) * t;
+                py[i] = pStartY[i] + (pTargetY[i] - pStartY[i]) * t;
+            }
+
+            if (p >= 1) {
+                for (let i = 0; i < activeParticleCount; i++) {
+                    px[i] = pTargetX[i];
+                    py[i] = pTargetY[i];
+                }
+                overviewHubAlpha = 1;
+                overviewRayProgress = 1;
+                overviewZonesAlpha = 1;
+                stageAnimActive = false;
+                stageRevealAlpha = 1;
+                settleFramesLeft = 0;
+            }
+        }
+
+        function getShortestAngleDelta(fromAng, toAng) {
+            let diff = toAng - fromAng;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            return diff;
         }
 
         // Derivada centrada normalizada por gradiente + confinamiento estricto + reciclaje interior
@@ -2818,15 +3591,6 @@
                     py[i] = cy + dy * clampRatio;
                     vx[i] *= -0.22;
                     vy[i] *= -0.22;
-                }
-            }
-
-            if (currentStage === 'intro') {
-                const nutClearR = Math.max(15, radius * 0.075);
-                if (dist < nutClearR && dist > 0.001) {
-                    const pushOut = nutClearR / dist;
-                    px[i] = cx + dx * pushOut;
-                    py[i] = cy + dy * pushOut;
                 }
             }
         }
@@ -3073,7 +3837,9 @@
             const palette = isDarkTheme ? PIGMENT_RGB.dark : PIGMENT_RGB.light;
             const homoPalette = isDarkTheme ? HOMO_SAND_RGB.dark : HOMO_SAND_RGB.light;
             const globalAlpha = stageAnimActive
-                ? (stageAnimMode === 'centerFade' ? overviewSandAlpha : 1)
+                ? (stageAnimMode === 'centerFade'
+                    ? overviewSandAlpha
+                    : (stageAnimMode === 'detailClock' ? stageRevealAlpha : 1))
                 : ((currentStage === 'pictograms' || currentStage === 'overviewVisual' || currentStage === 'overview')
                     ? stageRevealAlpha
                     : 1);
@@ -3081,10 +3847,12 @@
             const activeVibScale = morphAnimActive
                 ? 0
                 : (stageAnimActive
-                    ? (stageAnimMode === 'pictoToVisual' || stageAnimMode === 'prismSplit' ? flowVibMix : 0)
+                    ? (stageAnimMode === 'pictoToVisual' || stageAnimMode === 'prismSplit' || stageAnimMode === 'detailClock' || stageAnimMode === 'overviewToDetail' ? flowVibMix : 0)
                     : 1);
             const isFlowing = activeVibScale <= 0.01;
             const isHomogeneousIntroOrDetail = detailLayerAnimActive && (currentStage === 'detail' || currentStage === 'intro');
+            const isDetailDissolving = detailLayerAnimActive && currentStage === 'detail' && detailHasDissolve && detailLayerAnimTime < detailDissolveDuration;
+            const colorSourceArr = isDetailDissolving ? pPrevWaveColor : pWaveColor;
             const baseOpacity = globalAlpha * (isDarkTheme ? 0.96 : 0.95);
 
             const waveVibFreq = [13.5, 22.0, 16.5, 25.0];
@@ -3094,8 +3862,12 @@
             ctx.save();
 
             for (let colorIdx = 0; colorIdx < 4; colorIdx++) {
-                const colorMix = isHomogeneousIntroOrDetail ? detailLayerColorMix[colorIdx] : 1;
-                const layerEnergy = (isHomogeneousIntroOrDetail ? detailLayerEnergy[colorIdx] : 1) * activeVibScale;
+                const colorMix = isDetailDissolving
+                    ? detailDissolveColorMix
+                    : (isHomogeneousIntroOrDetail ? detailLayerColorMix[colorIdx] : 1);
+                const layerEnergy = isDetailDissolving
+                    ? (0.20 * detailDissolveColorMix * activeVibScale)
+                    : ((isHomogeneousIntroOrDetail ? detailLayerEnergy[colorIdx] : 1) * activeVibScale);
 
                 ctx.globalAlpha = baseOpacity;
 
@@ -3116,7 +3888,7 @@
 
                     if (isFlowing) {
                         for (let i = 0; i < activeParticleCount; i++) {
-                            if (pWaveColor[i] !== colorIdx || pShadeVariant[i] !== variant) continue;
+                            if (colorSourceArr[i] !== colorIdx || pShadeVariant[i] !== variant) continue;
 
                             const x = px[i];
                             const y = py[i];
@@ -3126,7 +3898,7 @@
                         }
                     } else {
                         for (let i = 0; i < activeParticleCount; i++) {
-                            if (pWaveColor[i] !== colorIdx || pShadeVariant[i] !== variant) continue;
+                            if (colorSourceArr[i] !== colorIdx || pShadeVariant[i] !== variant) continue;
 
                             const bx = px[i];
                             const by = py[i];
@@ -3164,16 +3936,7 @@
         }
 
         function renderIntroOverlay() {
-            const plate = getIntroPlateGeometry();
-            let nutAlpha = 1;
-            if (detailLayerAnimActive && detailLayerStage === 'intro') {
-                const totalLayers = Math.max(1, detailLayerWaves.length);
-                const nutStart = 0.14 + (totalLayers - 1) * 0.66 + 2.15 + 0.10;
-                nutAlpha = easeInOutCubic(Math.max(0, Math.min(1, (detailLayerAnimTime - nutStart) / 1.35)));
-            }
-            if (nutAlpha > 0.01) {
-                drawCentralNut(plate.cx, plate.cy, nutAlpha);
-            }
+            // La portada muestra la arena continua sin elemento metálico en el centro
         }
 
         function renderPictogramCatalogOverlay() {
@@ -3392,15 +4155,19 @@
         }
 
         function renderDetailPlateOverlay() {
-            const plate = getSinglePlateGeometry();
+            const wheelGeom = getDetailWheelGeometry();
+            const plate = wheelGeom.activePlate;
             const filtered = getFilteredPeopleInActivePlace();
             const haloBg = isDarkTheme ? '#121110' : '#F4F1EA';
             const orbitR = plate.radius * 1.045;
+            const isPlaceMorphing = stageAnimActive && (stageAnimMode === 'detailClock' || stageAnimMode === 'overviewToDetail');
+            const isDetailDissolving = detailLayerAnimActive && detailLayerStage === 'detail' && detailHasDissolve && detailLayerAnimTime < detailDissolveDuration;
+            if (isDetailDissolving) return;
+            const clockAlpha = isPlaceMorphing ? stageRevealAlpha : 1;
 
-            ctx.save();
-
+            // Puntos orbitales de cada ficha del lugar activo (sin marcas grises ni miniaturas)
             filtered.forEach(person => {
-                let dotAlpha = 1;
+                let dotAlpha = clockAlpha;
                 let dotScale = 1;
                 if (detailLayerAnimActive && detailLayerStage === 'detail') {
                     const cIdx = WAVE_TYPES[person.wave].colorIndex;
@@ -3408,17 +4175,20 @@
                     dotScale = 0.55 + 0.45 * easeInOutCubic(dotAlpha);
                     if (dotAlpha <= 0.02) return;
                 }
+                if (dotAlpha <= 0.02) return;
 
-                const pxDot = plate.cx + Math.cos(person.angle) * orbitR;
-                const pyDot = plate.cy + Math.sin(person.angle) * orbitR;
+                const effAng = person.angle;
+                const pxDot = plate.cx + Math.cos(effAng) * orbitR;
+                const pyDot = plate.cy + Math.sin(effAng) * orbitR;
                 const isIso = isolatedPerson && isolatedPerson.id === person.id;
                 const isHov = hoveredItem && hoveredItem.type === 'person' && hoveredItem.person.id === person.id;
                 const w = WAVE_TYPES[person.wave];
                 const col = isDarkTheme ? w.hexDarkBg : w.hex;
                 const dotR = (isIso ? 6.4 : (isHov ? 5.6 : 4.2)) * dotScale;
+
+                ctx.save();
                 ctx.globalAlpha = dotAlpha;
 
-                // Halo del tono de fondo para despegar limpiamente el punto de la arena
                 ctx.beginPath();
                 ctx.arc(pxDot, pyDot, dotR + 2.2, 0, Math.PI * 2);
                 ctx.fillStyle = haloBg;
@@ -3439,9 +4209,9 @@
                     const fHz = getFichaHz(person);
                     if (fHz !== null) {
                         const labelOutward = orbitR + 14;
-                        const lx = plate.cx + Math.cos(person.angle) * labelOutward;
-                        const ly = plate.cy + Math.sin(person.angle) * labelOutward;
-                        ctx.textAlign = Math.cos(person.angle) >= 0 ? 'left' : 'right';
+                        const lx = plate.cx + Math.cos(effAng) * labelOutward;
+                        const ly = plate.cy + Math.sin(effAng) * labelOutward;
+                        ctx.textAlign = Math.cos(effAng) >= 0 ? 'left' : 'right';
                         ctx.textBaseline = 'middle';
                         ctx.font = '700 11px Montserrat';
                         ctx.fillStyle = col;
@@ -3450,8 +4220,6 @@
                 }
                 ctx.restore();
             });
-
-            ctx.restore();
         }
 
         function renderHarmonicEmblemSVG() {
@@ -3490,30 +4258,31 @@
         function renderAboutChladniPlates() {
             const palette = isDarkTheme ? PIGMENT_RGB.dark : PIGMENT_RGB.light;
             const plateDpr = Math.min(window.devicePixelRatio || 1, 2);
-            const size = 132;
+            const size = 180;
             const cx = size * 0.5;
             const cy = size * 0.5;
             const radius = size * 0.45;
 
             WAVE_KEYS.forEach(wKey => {
-                const tagEl = document.getElementById(`aboutModeTag-${wKey}`);
-                if (tagEl) tagEl.textContent = getShortChladniTag(wKey, aboutRefRing);
+                const countEl = document.getElementById(`aboutCount-${wKey}`);
+                if (countEl) {
+                    const count = globalWaveCounts[wKey] || 0;
+                    const realStats = globalHzByWave[wKey];
+                    countEl.textContent = `${count} · ${realStats.avg} Hz`;
+                }
 
                 const hzEl = document.getElementById(`aboutHz-${wKey}`);
                 if (hzEl) {
                     const realStats = globalHzByWave[wKey];
-                    const ringStats = globalHzByWaveRing[wKey] && globalHzByWaveRing[wKey][aboutRefRing];
-                    const ringName = RING_LABELS[aboutRefRing].toLowerCase();
-                    const ringAvg = ringStats && ringStats.avg !== null ? `${ringStats.avg} Hz` : `${realStats.avg} Hz`;
-
+                    const shortMode = getShortChladniTag(wKey, aboutRefRing);
                     const aboutHzCopy = {
-                        transito: `Las fichas de flujo vehicular van de ${realStats.min} a ${realStats.max} Hz (${realStats.avg} Hz de media), situándose cerca de ${ringAvg} en ${ringName}.`,
-                        obras: `Las faenas y herramientas callejeras registran entre ${realStats.min} y ${realStats.max} Hz, con ${ringAvg} promedio al observarlas en ${ringName}.`,
-                        personas: `La actividad humana oscila entre ${realStats.min} y ${realStats.max} Hz (${realStats.avg} Hz de media), marcando ${ringAvg} en ${ringName}.`,
-                        naturaleza: `El borde natural ofrece las lecturas más serenas, de ${realStats.min} a ${realStats.max} Hz, rondando ${ringAvg} en ${ringName}.`
+                        transito: `${shortMode}. Retícula recta asociada a ejes viales y flujo vehicular (${realStats.min} a ${realStats.max} Hz).`,
+                        obras: `${shortMode}. Rayos divergentes que traducen golpes secos y faenas puntuales (${realStats.min} a ${realStats.max} Hz).`,
+                        personas: `${shortMode}. Curvas opuestas que reflejan voces, pasos y encuentro en terrazas (${realStats.min} a ${realStats.max} Hz).`,
+                        naturaleza: `${shortMode}. Trazos orgánicos y abiertos ligados al viento, el agua y las aves (${realStats.min} a ${realStats.max} Hz).`
                     };
 
-                    hzEl.textContent = preventOrphans(aboutHzCopy[wKey] || '');
+                    hzEl.textContent = aboutHzCopy[wKey] || '';
                 }
 
                 const refCanvas = document.getElementById(`aboutPlate-${wKey}`);
@@ -3553,9 +4322,9 @@
                                 const tone = frac > 0.5 ? rgb : rgbLight;
                                 const jx = ((frac * 17) % 1 - 0.5) * 1.1;
                                 const jy = ((frac * 31) % 1 - 0.5) * 1.1;
-                                const alpha = (0.38 + density * 0.60).toFixed(2);
+                                const alpha = (0.42 + density * 0.56).toFixed(2);
                                 rCtx.fillStyle = `rgba(${tone[0]}, ${tone[1]}, ${tone[2]}, ${alpha})`;
-                                const sz = 1.15 + density * 0.75;
+                                const sz = 1.2 + density * 0.85;
                                 rCtx.fillRect(x + jx - sz * 0.5, y + jy - sz * 0.5, sz, sz);
                             }
                         }
@@ -3564,217 +4333,539 @@
             });
         }
 
-        function triggerSmoothTextReveal(el) {
-            if (!el) return;
-            el.classList.remove('stage-fade-in');
-            void el.offsetWidth;
-            el.classList.add('stage-fade-in');
+        // Generador determinista para grano fino reproducible en los círculos translúcidos del mapa
+        function createMapSeedRng(seed) {
+            let a = seed >>> 0;
+            return function () {
+                a |= 0;
+                a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
         }
 
-        const SHORT_ES_WORDS = new Set([
-            'a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las',
-            'lo', 'los', 'o', 'para', 'por', 'que', 'se', 'sin', 'su',
-            'sus', 'u', 'un', 'una', 'y'
-        ]);
+        // Dibuja un círculo translúcido con textura de grano fino tipo risografía/arena
+        function drawGrainyTranslucentCircle(mCtx, cx, cy, radius, rgb, fillAlpha, grainCount, seed, isHighlighted = false) {
+            const rng = createMapSeedRng(seed);
+            const [r, g, b] = rgb;
 
-        function preventOrphans(rawText, isTitle = false) {
-            if (!rawText) return '';
-            let text = String(rawText).trim().replace(/\s+/g, ' ');
+            mCtx.save();
 
-            text = text.replace(/(\d+)\s+([A-Za-zÁÉÍÓÚáéíóúÑñ%]+)/g, '$1\u00A0$2');
+            // Halo translúcido suave con degradado radial
+            const grad = mCtx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius);
+            const coreA = Math.min(0.42, fillAlpha * (isHighlighted ? 1.45 : 1.0));
+            const midA = Math.min(0.32, fillAlpha * (isHighlighted ? 1.12 : 0.78));
+            grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${coreA.toFixed(3)})`);
+            grad.addColorStop(0.68, `rgba(${r}, ${g}, ${b}, ${midA.toFixed(3)})`);
+            grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0.02)`);
 
-            text = text
-                .replace(/Plaza\s+Sotomayor/g, 'Plaza\u00A0Sotomayor')
-                .replace(/Muelle\s+Prat/g, 'Muelle\u00A0Prat')
-                .replace(/Muelle\s+de\s+la\s+Mujer/g, 'Muelle\u00A0de\u00A0la\u00A0Mujer')
-                .replace(/Plaza\s+de\s+Mayo/g, 'Plaza\u00A0de\u00A0Mayo')
-                .replace(/Buenos\s+Aires/g, 'Buenos\u00A0Aires')
-                .replace(/Grupo\s+2/g, 'Grupo\u00A02');
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+            mCtx.fillStyle = grad;
+            mCtx.fill();
 
-            const tokens = text.split(' ');
-            if (tokens.length <= 1) return text;
+            // Contorno muy sutil que acentúa la superposición de círculos
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+            mCtx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(isHighlighted ? 0.62 : 0.30).toFixed(2)})`;
+            mCtx.lineWidth = isHighlighted ? 1.1 : 0.7;
+            mCtx.stroke();
 
-            const minChars = isTitle ? 12 : 18;
-            const maxChars = isTitle ? 24 : 32;
-            const maxTailWords = isTitle ? 3 : 4;
+            // Textura interna de grano fino distribuida orgánicamente dentro del círculo
+            for (let k = 0; k < grainCount; k++) {
+                const ang = rng() * Math.PI * 2;
+                // Concentración ligeramente mayor hacia el interior y borde difuminado
+                const distNorm = Math.pow(rng(), 0.56);
+                const rad = distNorm * radius * 0.99;
+                const gx = cx + Math.cos(ang) * rad;
+                const gy = cy + Math.sin(ang) * rad;
+                const edgeFade = 1 - distNorm * 0.45;
+                const ga = (0.14 + rng() * 0.34) * edgeFade * (isHighlighted ? 1.25 : 1.0);
+                const gSize = 0.75 + rng() * 1.15;
 
-            let idx = tokens.length - 1;
-            let tailLen = tokens[idx].length;
-            let gluedCount = 1;
-
-            while (idx > 0 && gluedCount < maxTailWords) {
-                const prevWord = tokens[idx - 1];
-                const cleanPrev = prevWord.toLowerCase().replace(/[.,;:«»¿?¡!()]/g, '');
-                const candidateLen = tailLen + 1 + prevWord.length;
-
-                const mustGlue = gluedCount < 2 || tailLen < minChars || SHORT_ES_WORDS.has(cleanPrev);
-                if (!mustGlue) break;
-                if (gluedCount >= 2 && candidateLen > maxChars) break;
-
-                tokens[idx - 1] = `${prevWord}\u00A0${tokens[idx]}`;
-                tokens.pop();
-                idx--;
-                tailLen = tokens[idx].length;
-                gluedCount++;
+                mCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(0.75, ga).toFixed(3)})`;
+                mCtx.fillRect(gx - gSize * 0.5, gy - gSize * 0.5, gSize, gSize);
             }
 
-            return tokens.join(' ');
+            mCtx.restore();
         }
 
+        function renderAboutMaps() {
+            const mapCanvas = document.getElementById('aboutMap-america');
+            if (!mapCanvas) return;
+
+            const box = mapCanvas.parentElement;
+            const w = Math.max(300, Math.floor(box ? box.clientWidth : 900));
+            const h = Math.max(280, Math.floor(box ? box.clientHeight : 560));
+            const mapDpr = Math.min(window.devicePixelRatio || 1, 2);
+            const isNarrow = w < 640;
+
+            mapCanvas.width = Math.floor(w * mapDpr);
+            mapCanvas.height = Math.floor(h * mapDpr);
+            const mCtx = mapCanvas.getContext('2d');
+            mCtx.setTransform(mapDpr, 0, 0, mapDpr, 0, 0);
+            mCtx.clearRect(0, 0, w, h);
+
+            const palette = isDarkTheme ? PIGMENT_RGB.dark : PIGMENT_RGB.light;
+            const dotBaseRgb = isDarkTheme ? [225, 220, 210] : [65, 62, 57];
+            const inkStrong = isDarkTheme ? 'rgba(250, 246, 238, 0.94)' : 'rgba(20, 19, 17, 0.92)';
+            const inkSub = isDarkTheme ? 'rgba(250, 246, 238, 0.62)' : 'rgba(20, 19, 17, 0.62)';
+            const inkMuted = isDarkTheme ? 'rgba(250, 246, 238, 0.44)' : 'rgba(20, 19, 17, 0.46)';
+            const leaderCol = isDarkTheme ? 'rgba(250, 246, 238, 0.56)' : 'rgba(20, 19, 17, 0.58)';
+
+            // Proyección completa de América (73.5°N a 57.5°S) sin recortes en ningún borde
+            const latMax = 73.5;
+            const latMin = -57.5;
+            const centerXRatio = isNarrow ? 0.48 : 0.43;
+            const lonSpan = isNarrow ? 152 : 162;
+            const topPad = h * 0.055;
+            const mapSpanH = h * 0.89;
+
+            const project = (lon, lat) => {
+                const v = (latMax - lat) / (latMax - latMin);
+                const latRad = (lat * Math.PI) / 180;
+                const cosFactor = 0.56 + 0.44 * Math.cos(latRad * 0.85);
+                const persp = 0.84 + 0.24 * v;
+                const lonCentered = (lon - (-88)) * cosFactor * persp;
+                return {
+                    x: w * centerXRatio + (lonCentered / lonSpan) * w,
+                    y: topPad + v * mapSpanH,
+                    v
+                };
+            };
+
+            const unproject = (sx, sy) => {
+                const v = (sy - topPad) / mapSpanH;
+                if (v < -0.02 || v > 1.02) return null;
+                const lat = latMax - v * (latMax - latMin);
+                const latRad = (lat * Math.PI) / 180;
+                const cosFactor = 0.56 + 0.44 * Math.cos(latRad * 0.85);
+                const persp = 0.84 + 0.24 * v;
+                const lon = -88 + (((sx - w * centerXRatio) / w) * lonSpan) / (cosFactor * persp);
+                return { lon, lat, v };
+            };
+
+            // Precalcula los 4 puntos de anclaje y sus colores predominantes
+            const anchors = {};
+            PLACE_ORDER.forEach(pKey => {
+                const coord = PLACE_COORDS[pKey];
+                const summary = placeHarmonicSummary[pKey];
+                const domWave = WAVE_TYPES[summary.dominantWave];
+                const rgb = palette[domWave.colorIndex][0];
+                const hex = isDarkTheme ? domWave.hexDarkBg : domWave.hex;
+                const pt = project(coord.mapLon, coord.mapLat);
+                anchors[pKey] = {
+                    key: pKey,
+                    x: pt.x,
+                    y: pt.y,
+                    rgb,
+                    hex,
+                    domWave,
+                    summary,
+                    coord,
+                    place: PLACES_DATA[pKey]
+                };
+            });
+
+            // 1. Matriz uniforme de puntos (halftone) de América completa
+            const stepPx = isNarrow ? 5.2 : 6.0;
+            const influenceRadius = Math.max(24, w * 0.052);
+
+            for (let sy = topPad; sy <= topPad + mapSpanH; sy += stepPx) {
+                for (let sx = 10; sx <= w - 10; sx += stepPx) {
+                    const geo = unproject(sx, sy);
+                    if (!geo) continue;
+                    if (geo.lon < -170 || geo.lon > -32 || geo.lat > 73 || geo.lat < -57) continue;
+                    if (!isInAmerica(geo.lon, geo.lat)) continue;
+
+                    let bestAnchor = null;
+                    let bestDist = Infinity;
+                    for (let k = 0; k < PLACE_ORDER.length; k++) {
+                        const a = anchors[PLACE_ORDER[k]];
+                        const d = Math.hypot(sx - a.x, sy - a.y);
+                        if (d < bestDist) {
+                            bestDist = d;
+                            bestAnchor = a;
+                        }
+                    }
+
+                    let r = dotBaseRgb[0];
+                    let g = dotBaseRgb[1];
+                    let b = dotBaseRgb[2];
+                    let alpha = isDarkTheme ? (0.20 + geo.v * 0.16) : (0.24 + geo.v * 0.18);
+
+                    if (bestAnchor && bestDist < influenceRadius) {
+                        const mix = Math.pow(1 - bestDist / influenceRadius, 1.35);
+                        const boost = hoveredAboutMapPlace === bestAnchor.key ? 1.0 : 0.80;
+                        const m = mix * boost;
+                        r = Math.round(r + (bestAnchor.rgb[0] - r) * m);
+                        g = Math.round(g + (bestAnchor.rgb[1] - g) * m);
+                        b = Math.round(b + (bestAnchor.rgb[2] - b) * m);
+                        alpha = Math.min(0.86, alpha + m * 0.36);
+                    }
+
+                    const dotR = (isNarrow ? 1.05 : 1.25) + geo.v * (isNarrow ? 0.35 : 0.45);
+                    mCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
+                    mCtx.beginPath();
+                    mCtx.arc(sx, sy, dotR, 0, Math.PI * 2);
+                    mCtx.fill();
+                }
+            }
+
+            // 2. Arco geodésico tenue uniendo Valparaíso y Buenos Aires sobre el Cono Sur
+            const valpoMid = project(-71.63, -33.04);
+            const baMid = project(-58.37, -34.61);
+            mCtx.save();
+            mCtx.setLineDash([2.5, 4]);
+            mCtx.strokeStyle = isDarkTheme ? 'rgba(250, 246, 238, 0.28)' : 'rgba(20, 19, 17, 0.24)';
+            mCtx.lineWidth = 0.9;
+            mCtx.beginPath();
+            mCtx.moveTo(valpoMid.x, valpoMid.y);
+            mCtx.quadraticCurveTo((valpoMid.x + baMid.x) * 0.5, Math.min(valpoMid.y, baMid.y) - 16, baMid.x, baMid.y);
+            mCtx.stroke();
+            mCtx.restore();
+
+            // 3. Círculos translúcidos con grano en el color predominante de cada lugar sobre las coordenadas
+            PLACE_ORDER.forEach((pKey, idx) => {
+                const a = anchors[pKey];
+                const isHov = hoveredAboutMapPlace === pKey;
+                const isDim = hoveredAboutMapPlace !== null && !isHov;
+                const baseR = (isNarrow ? 13 : 18) + (a.summary.total / 16) * (isNarrow ? 5 : 8);
+
+                mCtx.save();
+                mCtx.globalAlpha = isDim ? 0.35 : 1;
+                drawGrainyTranslucentCircle(
+                    mCtx,
+                    a.x,
+                    a.y,
+                    baseR,
+                    a.rgb,
+                    isHov ? 0.28 : 0.21,
+                    isNarrow ? 130 : 230,
+                    5100 + idx * 173,
+                    isHov
+                );
+                mCtx.restore();
+            });
+
+            // 4. Líneas ortogonales y fichas editoriales ubicadas sobre el Pacífico (izq.) y el Atlántico (der.)
+            const calloutSpecs = [
+                { key: 'muelle',      yRatio: 0.57, endXRatio: 0.38, dir: -1 },
+                { key: 'sotomayor',   yRatio: 0.77, endXRatio: 0.38, dir: -1 },
+                { key: 'plazamayo',   yRatio: 0.70, endXRatio: 0.74, dir:  1 },
+                { key: 'muellemujer', yRatio: 0.85, endXRatio: 0.74, dir:  1 }
+            ];
+
+            aboutMapHotspots = [];
+
+            calloutSpecs.forEach(spec => {
+                const a = anchors[spec.key];
+                const isHov = hoveredAboutMapPlace === spec.key;
+                const isDim = hoveredAboutMapPlace !== null && !isHov;
+                const lineY = h * spec.yRatio;
+                const endX = w * spec.endXRatio;
+
+                mCtx.save();
+                mCtx.globalAlpha = isDim ? 0.34 : 1;
+
+                // Punto sólido en el color predominante sobre la coordenada
+                mCtx.beginPath();
+                mCtx.arc(a.x, a.y, isHov ? 4.2 : 3.2, 0, Math.PI * 2);
+                mCtx.fillStyle = a.hex;
+                mCtx.fill();
+
+                if (!isNarrow) {
+                    // Trazo ortogonal limpio: sube/baja desde el punto y quiebra hacia el océano despejado
+                    mCtx.beginPath();
+                    mCtx.moveTo(a.x, a.y);
+                    mCtx.lineTo(a.x, lineY);
+                    mCtx.lineTo(endX, lineY);
+                    mCtx.strokeStyle = isHov ? a.hex : leaderCol;
+                    mCtx.lineWidth = isHov ? 1.45 : 0.95;
+                    mCtx.stroke();
+
+                    const textPad = 9;
+                    const tx = endX + spec.dir * textPad;
+                    const alignRight = spec.dir < 0;
+                    mCtx.textAlign = alignRight ? 'right' : 'left';
+                    mCtx.textBaseline = 'middle';
+
+                    mCtx.font = '700 12px Montserrat';
+                    mCtx.fillStyle = inkStrong;
+                    mCtx.fillText(a.place.name, tx, lineY);
+
+                    mCtx.font = '600 10px Montserrat';
+                    mCtx.fillStyle = a.hex;
+                    mCtx.fillText(`${a.domWave.pictogramName} · ${a.summary.hzStats.avg} Hz · ${a.summary.total} fichas`, tx, lineY + 15);
+
+                    mCtx.font = '400 10px Montserrat';
+                    mCtx.fillStyle = inkSub;
+                    mCtx.fillText(`${a.coord.cityName} · ${a.coord.sector.split(' · ')[1] || a.coord.sector}`, tx, lineY + 29);
+
+                    mCtx.font = '500 9.5px Montserrat';
+                    mCtx.fillStyle = inkMuted;
+                    mCtx.fillText(a.coord.dms, tx, lineY + 43);
+
+                    const boxW = 205;
+                    aboutMapHotspots.push({
+                        key: spec.key,
+                        x: a.x,
+                        y: a.y,
+                        radius: 26,
+                        rect: {
+                            x: alignRight ? (tx - boxW) : tx,
+                            y: lineY - 12,
+                            w: boxW,
+                            h: 66
+                        }
+                    });
+                } else {
+                    const mobileEndX = spec.dir < 0 ? w * 0.34 : w * 0.72;
+                    const mobileY = h * (spec.key === 'muelle' ? 0.64 : spec.key === 'sotomayor' ? 0.82 : spec.key === 'plazamayo' ? 0.72 : 0.88);
+                    mCtx.beginPath();
+                    mCtx.moveTo(a.x, a.y);
+                    mCtx.lineTo(a.x, mobileY);
+                    mCtx.lineTo(mobileEndX, mobileY);
+                    mCtx.strokeStyle = isHov ? a.hex : leaderCol;
+                    mCtx.lineWidth = 0.9;
+                    mCtx.stroke();
+
+                    mCtx.textAlign = spec.dir < 0 ? 'right' : 'left';
+                    mCtx.textBaseline = 'middle';
+                    mCtx.font = '700 9.5px Montserrat';
+                    mCtx.fillStyle = inkStrong;
+                    mCtx.fillText(a.place.name, mobileEndX + spec.dir * 5, mobileY);
+
+                    aboutMapHotspots.push({
+                        key: spec.key,
+                        x: a.x,
+                        y: a.y,
+                        radius: 24,
+                        rect: null
+                    });
+                }
+
+                mCtx.restore();
+            });
+        }
+
+        function bindAboutMapInteractions() {
+            const el = document.getElementById('aboutMap-america');
+            if (!el || el.dataset.bound === '1') return;
+            el.dataset.bound = '1';
+
+            const findHit = (clientX, clientY) => {
+                const rect = el.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+
+                for (let i = 0; i < aboutMapHotspots.length; i++) {
+                    const s = aboutMapHotspots[i];
+                    if (s.rect && x >= s.rect.x && x <= s.rect.x + s.rect.w && y >= s.rect.y && y <= s.rect.y + s.rect.h) {
+                        return s.key;
+                    }
+                }
+
+                let best = null;
+                let bestDist = Infinity;
+                aboutMapHotspots.forEach(s => {
+                    const d = Math.hypot(x - s.x, y - s.y);
+                    if (d <= s.radius && d < bestDist) {
+                        best = s.key;
+                        bestDist = d;
+                    }
+                });
+                return best;
+            };
+
+            el.addEventListener('mousemove', e => {
+                const hit = findHit(e.clientX, e.clientY);
+                if (hit !== hoveredAboutMapPlace) {
+                    hoveredAboutMapPlace = hit;
+                    const hint = document.getElementById('aboutMapHoverHint');
+                    if (hint) {
+                        if (hit && PLACE_COORDS[hit] && PLACES_DATA[hit]) {
+                            const c = PLACE_COORDS[hit];
+                            const s = placeHarmonicSummary[hit];
+                            const dom = WAVE_TYPES[s.dominantWave].pictogramName;
+                            hint.textContent = `${PLACES_DATA[hit].name} · Predomina ${dom} · ${c.dec}`;
+                        } else {
+                            hint.textContent = 'América · Valparaíso y Buenos Aires';
+                        }
+                    }
+                    renderAboutMaps();
+                }
+                el.style.cursor = hit ? 'pointer' : 'default';
+            });
+
+            el.addEventListener('mouseleave', () => {
+                if (hoveredAboutMapPlace !== null) {
+                    hoveredAboutMapPlace = null;
+                    const hint = document.getElementById('aboutMapHoverHint');
+                    if (hint) hint.textContent = 'América · Valparaíso y Buenos Aires';
+                    renderAboutMaps();
+                }
+            });
+
+            el.addEventListener('click', e => {
+                const hit = findHit(e.clientX, e.clientY);
+                if (hit) {
+                    enterPlaceDetail(hit);
+                }
+            });
+        }
         function applyOrphanPreventionToStaticEditorial() {
             const aboutRoot = document.getElementById('aboutOverlay');
             if (!aboutRoot) return;
-            aboutRoot.querySelectorAll('p.editorial-body').forEach(p => {
-                p.textContent = preventOrphans(p.textContent, false);
-            });
-            aboutRoot.querySelectorAll('h1.editorial-title, h2.editorial-title').forEach(h => {
-                h.textContent = preventOrphans(h.textContent, true);
-            });
+            const aboutMetaRight = document.getElementById('aboutHeroMetaRight');
+            if (aboutMetaRight) {
+                aboutMetaRight.textContent = `Valparaíso y Buenos Aires · ${globalTotalSurveys} fichas`;
+            }
+            const aboutIntro = document.getElementById('aboutIntroPara');
+            if (aboutIntro) {
+                aboutIntro.textContent = `Este proyecto parte de una pregunta simple: cómo pueden las personas entender y visualizar el sonido de los lugares que habitan. Para responderla levantamos ${globalTotalSurveys} fichas de escucha en terreno en cuatro espacios públicos de Valparaíso y Buenos Aires, comparando dos plazas cívicas rodeadas de tránsito frente a dos muelles abiertos al agua.`;
+            }
+
+            const plazasStat = document.getElementById('aboutPlazasStat');
+            const plazasDesc = document.getElementById('aboutPlazasDesc');
+            if (plazasStat) {
+                plazasStat.textContent = `${plazasSummaryStats.total} fichas · ${plazasSummaryStats.avgHz} Hz`;
+            }
+            if (plazasDesc) {
+                plazasDesc.textContent = `En Plaza Sotomayor y Plaza de Mayo el tránsito y las obras concentran el ${plazasSummaryStats.mechPct}% de las escuchas. Las líneas rectas azules y los rayos rojos densifican la placa, mostrando un pulso constante que empuja a cruzar.`;
+            }
+
+            const muellesStat = document.getElementById('aboutMuellesStat');
+            const muellesDesc = document.getElementById('aboutMuellesDesc');
+            if (muellesStat) {
+                muellesStat.textContent = `${muellesSummaryStats.total} fichas · ${muellesSummaryStats.avgHz} Hz`;
+            }
+            if (muellesDesc) {
+                muellesDesc.textContent = `En Muelle Prat y Muelle de la Mujer la naturaleza y las voces reúnen el ${muellesSummaryStats.calmPct}% de los registros. Las curvas verdes y los arcos amarillos arman una huella más abierta que invita a detenerse junto al agua.`;
+            }
+
+            const placesList = document.getElementById('aboutPlacesList');
+            if (placesList) {
+                placesList.innerHTML = PLACE_ORDER.map(pKey => {
+                    const place = PLACES_DATA[pKey];
+                    const summary = placeHarmonicSummary[pKey];
+                    const coord = PLACE_COORDS[pKey];
+                    const domWave = WAVE_TYPES[summary.dominantWave];
+                    const domHex = isDarkTheme ? domWave.hexDarkBg : domWave.hex;
+                    return `
+                        <button type="button" onclick="enterPlaceDetail('${pKey}')" class="text-left group cursor-pointer bg-transparent border-0 p-0 space-y-1">
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span class="font-semibold inline-flex items-center gap-1.5 group-hover:underline underline-offset-4">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${domHex}; opacity: 0.72;"></span>
+                                    <span>${place.name}</span>
+                                </span>
+                                <span class="opacity-55 about-coord-mono">${summary.total} · ${summary.hzStats.avg} Hz</span>
+                            </div>
+                            <p class="text-[10.5px] font-medium m-0" style="color: ${domHex};">Predomina ${domWave.pictogramName}</p>
+                            <p class="text-[10.5px] opacity-55 about-coord-mono m-0">${coord.dms}</p>
+                            <p class="text-[10.5px] opacity-62 m-0">${coord.cityName} · ${coord.sector.split(' · ')[1] || coord.sector}</p>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderOverviewSummaryBars() {
+            const plazasMeta = document.getElementById('barMeta-plazas');
+            const muellesMeta = document.getElementById('barMeta-muelles');
+            const midLabel = document.getElementById('dotAxisMidLabel');
+
+            if (plazasMeta) {
+                plazasMeta.textContent = `${plazasSummaryStats.mechPct}% tránsito y obras, ${plazasSummaryStats.avgHz} Hz`;
+            }
+            if (muellesMeta) {
+                muellesMeta.textContent = `${muellesSummaryStats.calmPct}% naturaleza y voces, ${muellesSummaryStats.avgHz} Hz`;
+            }
+            if (midLabel && globalHzOverall.avg !== null) {
+                midLabel.textContent = `${globalHzOverall.avg} Hz media`;
+            }
+
+            const minHz = 50;
+            const maxHz = 90;
+            const padX = 10;
+            const usableW = 340;
+            const toX = hz => padX + Math.max(0, Math.min(1, (hz - minHz) / (maxHz - minHz))) * usableW;
+            const axisStroke = isDarkTheme ? 'rgba(250, 246, 238, 0.18)' : 'rgba(20, 19, 17, 0.16)';
+            const avgStroke = isDarkTheme ? 'rgba(250, 246, 238, 0.42)' : 'rgba(20, 19, 17, 0.36)';
+
+            const renderDotAxis = (svgId, peopleList, groupAvgHz) => {
+                const svg = document.getElementById(svgId);
+                if (!svg) return;
+                const avgX = toX(groupAvgHz || 70).toFixed(1);
+                const sorted = [...peopleList].sort((a, b) => (b.ring || 2) - (a.ring || 2));
+                const circles = sorted.map(p => {
+                    const hz = getFichaHz(p);
+                    if (hz === null) return '';
+                    const w = WAVE_TYPES[p.wave] || WAVE_TYPES.transito;
+                    const col = isDarkTheme ? w.hexDarkBg : w.hex;
+                    const cx = toX(hz).toFixed(1);
+                    const r = p.ring === 1 ? 3.8 : (p.ring === 3 ? 7.8 : 5.7);
+                    return `<circle class="dot-axis-circle" cx="${cx}" cy="15" r="${r}" fill="${col}" fill-opacity="0.50" stroke="${col}" stroke-opacity="0.72" stroke-width="0.75"><title>${p.id} · ${w.pictogramName} · ${hz} Hz</title></circle>`;
+                }).join('');
+
+                svg.innerHTML = `
+                    <line x1="${padX}" y1="15" x2="${padX + usableW}" y2="15" stroke="${axisStroke}" stroke-width="1" />
+                    <line x1="${avgX}" y1="3" x2="${avgX}" y2="27" stroke="${avgStroke}" stroke-width="1" stroke-dasharray="2 2" />
+                    ${circles}
+                `;
+            };
+
+            renderDotAxis('dotAxis-plazas', [...PLACES_DATA.sotomayor.people, ...PLACES_DATA.plazamayo.people], plazasSummaryStats.avgHz);
+            renderDotAxis('dotAxis-muelles', [...PLACES_DATA.muelle.people, ...PLACES_DATA.muellemujer.people], muellesSummaryStats.avgHz);
+        }
+
+        function updateOverviewBarsHighlight() {
+            const plazasRow = document.getElementById('barRow-plazas');
+            const muellesRow = document.getElementById('barRow-muelles');
+            if (!plazasRow || !muellesRow) return;
+
+            if (currentStage === 'overview' && hoveredItem && hoveredItem.type === 'zone') {
+                const isPlaza = hoveredItem.key === 'sotomayor' || hoveredItem.key === 'plazamayo';
+                plazasRow.style.opacity = isPlaza ? '1' : '0.32';
+                muellesRow.style.opacity = isPlaza ? '0.32' : '1';
+            } else {
+                plazasRow.style.opacity = '1';
+                muellesRow.style.opacity = '1';
+            }
         }
 
         function setBalancedLine(el, text) {
             if (!el) return;
-            if (!text) {
+            const clean = (text || '').trim();
+            if (!clean) {
                 el.textContent = '';
                 el.classList.add('hidden');
                 return;
             }
+            el.textContent = clean.replace(/\s+([^\s]{1,12})$/, '\u00A0$1');
             el.classList.remove('hidden');
-            const isTitle = el.id === 'posterTitle' || el.classList.contains('editorial-title');
-            el.textContent = preventOrphans(text, isTitle);
         }
 
-        function renderOverviewSummaryBars() {
-            const svgW = 360;
-            const svgH = 30;
-            const padX = 12;
-            const baseY = 15;
-            const minHz = 50;
-            const maxHz = 90;
-            const meanHz = globalHzOverall && globalHzOverall.avg ? globalHzOverall.avg : 70;
-
-            const hzToX = (hz) => {
-                const clamped = Math.max(minHz, Math.min(maxHz, hz));
-                return padX + ((clamped - minHz) / (maxHz - minHz)) * (svgW - padX * 2);
-            };
-
-            const buildDotAxis = (svgId, placeKeys) => {
-                const svg = document.getElementById(svgId);
-                if (!svg) return;
-
-                // Recopila cada escucha real de los lugares de la categoría
-                const records = [];
-                placeKeys.forEach(pKey => {
-                    const place = PLACES_DATA[pKey];
-                    if (!place) return;
-                    place.people.forEach((p, idx) => {
-                        records.push({
-                            ...p,
-                            placeKey: pKey,
-                            placeName: place.name,
-                            idx
-                        });
-                    });
-                });
-
-                // Dibuja círculos mayores atrás y menores delante para preservar todas las superposiciones
-                records.sort((a, b) => (b.ring - a.ring) || (a.hz - b.hz));
-
-                const ticks = [50, 60, 70, 80, 90];
-                const meanX = hzToX(meanHz);
-                const radiusByRing = { 1: 2.9, 2: 5.2, 3: 8.2 };
-                const yBiasByRing = { 1: 2.2, 2: 0, 3: -1.7 };
-                const wavePatterns = [-1.6, 1.5, -0.9, 1.9, -2.0, 1.0, -0.5, 1.6];
-
-                let markup = '';
-
-                // Eje horizontal base
-                markup += `<line x1="${padX}" y1="${baseY}" x2="${svgW - padX}" y2="${baseY}" stroke="var(--text-muted)" stroke-opacity="0.48" stroke-width="0.8" />`;
-
-                // Marcas sutiles de escala cada 10 Hz
-                ticks.forEach(tHz => {
-                    const tx = hzToX(tHz).toFixed(2);
-                    markup += `<line x1="${tx}" y1="${baseY - 2.2}" x2="${tx}" y2="${baseY + 2.2}" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-width="0.75" />`;
-                });
-
-                // Referencia vertical punteada en la media global
-                markup += `<line x1="${meanX.toFixed(2)}" y1="2" x2="${meanX.toFixed(2)}" y2="${svgH - 2}" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-width="0.8" stroke-dasharray="1.8 2.2" />`;
-
-                // Círculos translúcidos con borde fino contrastado
-                records.forEach((rec, i) => {
-                    const cx = hzToX(rec.hz);
-                    const r = radiusByRing[rec.ring] || 5.2;
-                    const microOffset = wavePatterns[(i + rec.idx) % wavePatterns.length];
-                    const cy = Math.max(r + 1.2, Math.min(svgH - r - 1.2, baseY + (yBiasByRing[rec.ring] || 0) + microOffset));
-                    const wName = WAVE_TYPES[rec.wave] ? WAVE_TYPES[rec.wave].pictogramName : rec.wave;
-                    const ringLabel = RING_LABELS[rec.ring] || '';
-
-                    markup += `<circle class="dot-axis-circle" data-place="${rec.placeKey}" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(1)}" fill="var(--c-${rec.wave})" fill-opacity="0.62" stroke="var(--bg-plate)" stroke-opacity="0.88" stroke-width="0.85"><title>${rec.placeName} · ${wName} · ${rec.hz} Hz · ${ringLabel}</title></circle>`;
-                });
-
-                svg.innerHTML = markup;
-            };
-
-            buildDotAxis('dotAxis-plazas', ['sotomayor', 'plazamayo']);
-            buildDotAxis('dotAxis-muelles', ['muelle', 'muellemujer']);
-
-            const midLabel = document.getElementById('dotAxisMidLabel');
-            if (midLabel) {
-                midLabel.textContent = `${meanHz} Hz media`;
-            }
-
-            const metaPlazas = document.getElementById('barMeta-plazas');
-            const metaMuelles = document.getElementById('barMeta-muelles');
-            if (metaPlazas) {
-                metaPlazas.textContent = `${plazasSummaryStats.mechPct}% tránsito y obras, ${plazasSummaryStats.avgHz} Hz`;
-            }
-            if (metaMuelles) {
-                metaMuelles.textContent = `${muellesSummaryStats.calmPct}% naturaleza y voces, ${muellesSummaryStats.avgHz} Hz`;
-            }
-        }
-
-        function updateOverviewBarsHighlight() {
-            const rowPlazas = document.getElementById('barRow-plazas');
-            const rowMuelles = document.getElementById('barRow-muelles');
-            if (!rowPlazas || !rowMuelles) return;
-
-            const activeHoverZone = (currentStage === 'overview' && hoveredItem && hoveredItem.type === 'zone')
-                ? hoveredItem.key
-                : null;
-
-            if (activeHoverZone) {
-                const isPlaza = activeHoverZone === 'sotomayor' || activeHoverZone === 'plazamayo';
-                rowPlazas.style.opacity = isPlaza ? '1' : '0.32';
-                rowMuelles.style.opacity = isPlaza ? '0.32' : '1';
-            } else {
-                rowPlazas.style.opacity = '1';
-                rowMuelles.style.opacity = '1';
-            }
-
-            document.querySelectorAll('#overviewSummaryBars .dot-axis-circle').forEach(circle => {
-                if (!activeHoverZone) {
-                    circle.style.opacity = '1';
-                } else {
-                    const matchPlace = circle.getAttribute('data-place') === activeHoverZone;
-                    circle.style.opacity = matchPlace ? '1' : '0.24';
-                }
+        function triggerSmoothTextReveal(el) {
+            if (!el) return;
+            el.style.opacity = '0';
+            requestAnimationFrame(() => {
+                el.style.opacity = '1';
             });
         }
 
-        function showTopHeader(autoHideDelayMs = 0) {
-            const header = document.getElementById('topHeader');
-            const cue = document.getElementById('topNavCue');
+        function showTopHeader(autoHideMs = 0) {
             if (headerHideTimer) {
                 clearTimeout(headerHideTimer);
                 headerHideTimer = null;
             }
+            const header = document.getElementById('topHeader');
+            const cue = document.getElementById('topNavCue');
             if (header) header.classList.remove('is-receded');
             if (cue) cue.classList.add('is-hidden');
-
-            if (autoHideDelayMs > 0 && !isPointerInTopZone && !isHeaderPinnedOpen) {
-                headerHideTimer = setTimeout(() => {
-                    hideTopHeader();
-                }, autoHideDelayMs);
+            if (autoHideMs > 0 && !isPointerInTopZone && !isHeaderPinnedOpen) {
+                scheduleHeaderHide(autoHideMs);
             }
         }
 
@@ -3899,6 +4990,8 @@
 
             updateCatalogButtonsUI();
             updateDetailFilterUI();
+            updateDetailClockUI();
+            positionDetailClockControls();
             updateBottomLeftTypography();
 
             if (currentStage !== 'overviewVisual') {
@@ -3990,7 +5083,7 @@
                 );
                 setBalancedLine(
                     p1,
-                    'Esta visualización responde esa pregunta a partir de 35 escuchas levantadas en Valparaíso y Buenos Aires: Plaza Sotomayor, Muelle Prat, Muelle de la Mujer y Plaza de Mayo.'
+                    `Esta visualización responde esa pregunta a partir de ${globalTotalSurveys} escuchas levantadas en Valparaíso y Buenos Aires: Plaza Sotomayor, Muelle Prat, Muelle de la Mujer y Plaza de Mayo.`
                 );
                 setBalancedLine(
                     p2,
@@ -4039,11 +5132,12 @@
                 const pers = hoveredItem.person;
                 const w = WAVE_TYPES[pers.wave];
                 const fHz = getFichaHz(pers);
+                const sourceDetail = pers.source ? `«${pers.source}»` : w.nounPlural;
 
                 setBalancedLine(titleEl, `${pers.id} · ${w.pictogramName}`);
                 setBalancedLine(
                     p1,
-                    `Registro individual de ${fHz} Hz en ${ringShort[pers.ring]}, asociado a ${w.nounPlural}.`
+                    `Registro individual de ${fHz} Hz en ${ringShort[pers.ring]}, asociado a ${sourceDetail}.`
                 );
                 setBalancedLine(
                     p2,
@@ -4074,7 +5168,7 @@
                 setBalancedLine(titleEl, 'Superposición Total');
                 setBalancedLine(
                     p1,
-                    'Esta matriz reúne las 35 escuchas levantadas en terreno para comparar a simple vista la huella sonora de plazas y muelles en ambas ciudades.'
+                    `Esta matriz reúne las ${globalTotalSurveys} escuchas levantadas en terreno para comparar a simple vista la huella sonora de plazas y muelles en ambas ciudades.`
                 );
                 setBalancedLine(
                     p2,
@@ -4092,32 +5186,54 @@
             const summary = placeHarmonicSummary[activePlaceKey];
             if (!place || !summary) return;
 
+            const placeEditorialHeaders = {
+                sotomayor: 'Explanada cívica y tránsito en Valparaíso',
+                muelle: 'Borde costero y paseo marítimo en Valparaíso',
+                muellemujer: 'Paseo peatonal sobre el dique en Buenos Aires',
+                plazamayo: 'Eje cívico y flujo urbano en Buenos Aires'
+            };
+
             if (isolatedPerson) {
                 const w = WAVE_TYPES[isolatedPerson.wave];
                 const fHz = getFichaHz(isolatedPerson);
+                const sourceDetail = isolatedPerson.source ? `«${isolatedPerson.source}»` : w.nounPlural;
                 setBalancedLine(titleEl, `${place.name} · ${isolatedPerson.id}`);
                 setBalancedLine(
                     p1,
-                    `Onda aislada de ${w.lowerName} en ${ringShort[isolatedPerson.ring]} (${fHz} Hz), correspondiente a ${w.nounPlural}.`
+                    `Onda aislada de ${w.lowerName} en ${ringShort[isolatedPerson.ring]} (${fHz} Hz), correspondiente a ${sourceDetail}.`
                 );
                 setBalancedLine(
                     p2,
-                    'Haz clic nuevamente sobre la placa o pulsa «Restaurar grupo» para volver a la superposición completa del lugar.'
+                    'Pulsa «Restaurar grupo» o haz clic en la placa para volver a ver cómo conviven todas las capas sonoras del espacio.'
                 );
                 return;
             }
 
             const filtered = getFilteredPeopleInActivePlace();
             const fStats = computeSubsetHzStats(filtered);
+            const mechCount = (summary.waveCounts.transito || 0) + (summary.waveCounts.obras || 0);
+            const calmCount = (summary.waveCounts.naturaleza || 0) + (summary.waveCounts.personas || 0);
             const placeNarratives = {
-                sotomayor: `Con ${summary.total} fichas, Plaza Sotomayor concentra el paso vehicular y las faenas urbanas (${summary.hzStats.avg} Hz de media), reduciendo los momentos de pausa.`,
-                muelle: `En Muelle Prat (${summary.total} fichas), el viento, el mar y las conversaciones marcan el pulso (${summary.hzStats.avg} Hz promedio) y favorecen la detención frente al borde costero.`,
-                muellemujer: `En Muelle de la Mujer (${summary.total} fichas), predominan las voces humanas junto al agua abierta (${summary.hzStats.avg} Hz de media), manteniendo una atmósfera de paseo.`,
-                plazamayo: `En Plaza de Mayo (${summary.total} fichas), el tránsito y las obras imponen un fondo sostenido de ${summary.hzStats.avg} Hz propio del centro cívico.`
+                sotomayor: {
+                    p1: `El paso de micros, autos y faenas urbanas ocupa gran parte de la arena en tonos azules y rojos (${mechCount} de las ${summary.total} escuchas, con ${summary.hzStats.avg} Hz de media), generando un pulso denso que empuja a cruzar.`,
+                    p2: `Las voces y la brisa marina aparecen en trazos más delgados entre ${summary.hzStats.min} y ${summary.hzStats.max} Hz, mostrando cómo la edificación abierta deja entrar el tráfico y acorta la detención.`
+                },
+                muelle: {
+                    p1: `El oleaje, el viento costero y las conversaciones dominan la figura en verde y amarillo (${calmCount} de las ${summary.total} escuchas, promediando ${summary.hzStats.avg} Hz), abriendo un paisaje amplio que invita a quedarse.`,
+                    p2: `El ruido mecánico queda relegado a trazos secundarios entre ${summary.hzStats.min} y ${summary.hzStats.max} Hz, permitiendo distinguir con claridad el encuentro peatonal frente al mar.`
+                },
+                muellemujer: {
+                    p1: `Conversaciones en terrazas, música, viento y el golpe del agua sobre el dique concentran ${calmCount} de las ${summary.total} escuchas en amarillo y verde (${summary.hzStats.avg} Hz de media).`,
+                    p2: `El tránsito lejano de la ciudad aparece solo en ${mechCount} registros entre ${summary.hzStats.min} y ${summary.hzStats.max} Hz, sosteniendo una atmósfera peatonal abierta frente al agua.`
+                },
+                plazamayo: {
+                    p1: `Autos, taxis y colectivos en Av. Rivadavia y calle Bolívar acaparan ${mechCount} de las ${summary.total} escuchas en una trama azul tensa (${summary.hzStats.avg} Hz de media).`,
+                    p2: `Solo ${calmCount} registro de grupos tomando mate suaviza el rango de ${summary.hzStats.min} a ${summary.hzStats.max} Hz, reflejando cómo el perímetro vehicular impone un ritmo de paso.`
+                }
             };
 
             const isFiltered = activeWaveFilter !== 'todas' || activeRingFilter !== 'todos';
-            setBalancedLine(titleEl, place.name);
+            setBalancedLine(titleEl, placeEditorialHeaders[activePlaceKey] || place.name);
 
             if (isFiltered) {
                 const waveLabel = activeWaveFilter === 'todas'
@@ -4130,28 +5246,26 @@
                 if (filtered.length === 0) {
                     setBalancedLine(
                         p1,
-                        `No hay fichas registradas para ${waveLabel} en ${ringLabel} dentro de ${place.name}.`
+                        `No se registraron escuchas de ${waveLabel} en ${ringLabel} durante el levantamiento en ${place.name}.`
                     );
                     setBalancedLine(
                         p2,
-                        'Selecciona otra combinación de fuente o intensidad en los controles inferiores para explorar el lugar.'
+                        'El vacío en la placa muestra precisamente la ausencia de este tipo de sonido en el paisaje habitual del lugar.'
                     );
                 } else {
                     setBalancedLine(
                         p1,
-                        `Mostrando ${filtered.length} de ${summary.total} fichas filtradas por ${waveLabel} en ${ringLabel}, con un promedio de ${fStats.avg} Hz (entre ${fStats.min} y ${fStats.max} Hz).`
+                        `Se observan ${filtered.length} de las ${summary.total} escuchas correspondientes a ${waveLabel} en ${ringLabel}, con una media de ${fStats.avg} Hz (entre ${fStats.min} y ${fStats.max} Hz).`
                     );
                     setBalancedLine(
                         p2,
-                        'Cada punto alrededor de la arena representa una escucha individual; haz clic en cualquiera para aislar su patrón.'
+                        'La densidad del trazo revela cuánto peso tiene esta capa sonora dentro de la experiencia cotidiana del espacio.'
                     );
                 }
             } else {
-                setBalancedLine(p1, placeNarratives[activePlaceKey] || place.subtitle);
-                setBalancedLine(
-                    p2,
-                    `Rango registrado entre ${summary.hzStats.min} y ${summary.hzStats.max} Hz. Filtra abajo por fuente o intensidad, o pulsa cualquier punto del borde para aislar una ficha.`
-                );
+                const narrative = placeNarratives[activePlaceKey];
+                setBalancedLine(p1, narrative ? narrative.p1 : place.subtitle);
+                setBalancedLine(p2, narrative ? narrative.p2 : '');
             }
         }
 
@@ -4164,39 +5278,183 @@
             isDarkTheme = !isDarkTheme;
             document.body.classList.toggle('theme-dark', isDarkTheme);
 
-            const dotColor = isDarkTheme ? '#FAF6EE' : '#141311';
-            const labelTxt = isDarkTheme ? 'Fondo: Negro' : 'Fondo: Blanco';
-
-            const themeDot = document.getElementById('themeDot');
-            const themeLabel = document.getElementById('themeLabel');
-            const aboutDot = document.getElementById('aboutThemeDot');
-            const aboutLabel = document.getElementById('aboutThemeLabel');
-
-            if (themeDot) themeDot.style.backgroundColor = dotColor;
-            if (themeLabel) themeLabel.textContent = labelTxt;
-            if (aboutDot) aboutDot.style.backgroundColor = dotColor;
-            if (aboutLabel) aboutLabel.textContent = labelTxt;
+            const checkedStr = isDarkTheme ? 'true' : 'false';
+            const mainSwitch = document.getElementById('themeSwitch');
+            const aboutSwitch = document.getElementById('aboutThemeSwitch');
+            if (mainSwitch) mainSwitch.setAttribute('aria-checked', checkedStr);
+            if (aboutSwitch) aboutSwitch.setAttribute('aria-checked', checkedStr);
 
             renderHarmonicEmblemSVG();
+            renderOverviewSummaryBars();
             if (isAboutOpen) {
+                applyOrphanPreventionToStaticEditorial();
                 renderAboutChladniPlates();
+                renderAboutMaps();
             }
+            if (currentStage === 'detail') {
+                updateDetailFilterUI();
+            }
+            updateBottomLeftTypography();
         }
 
-        function toggleAbout(open) {
-            isAboutOpen = Boolean(open);
+        function enterPlaceDetail(placeKey, clockDir = null) {
+            if (!PLACES_DATA[placeKey]) return;
+            if (isAboutOpen) {
+                toggleAbout(false);
+            }
+
+            const prevStage = currentStage;
+            const wasInDetail = prevStage === 'detail';
+            const wasInOverview = (prevStage === 'overview' || prevStage === 'overviewVisual') && activeParticleCount > 0;
+            const prevPlaceKey = activePlaceKey;
+
+            if (wasInDetail && placeKey === activePlaceKey && !isolatedPerson) {
+                return;
+            }
+
+            const targetIdx = Math.max(0, PLACE_ORDER.indexOf(placeKey));
+            const targetAng = -targetIdx * WHEEL_STEP_ANGLE;
+
+            // Captura la posición y color actuales de los granos para disolverlos hacia la forma base neutra
+            let transitionOpts = null;
+            if (wasInDetail && prevPlaceKey !== placeKey && activeParticleCount > 0) {
+                const isMidDissolve = detailLayerAnimActive && detailHasDissolve && detailLayerAnimTime < detailDissolveDuration;
+                const activeColorSrc = isMidDissolve ? pPrevWaveColor : pWaveColor;
+                transitionOpts = {
+                    prevCount: activeParticleCount,
+                    prevX: new Float32Array(px.subarray(0, activeParticleCount)),
+                    prevY: new Float32Array(py.subarray(0, activeParticleCount)),
+                    prevColor: new Uint8Array(activeColorSrc.subarray(0, activeParticleCount)),
+                    fromWheelAngle: wheelAngle,
+                    toWheelAngle: targetAng,
+                    dissolveDuration: 0.45,
+                    holdDuration: 0.12,
+                    initialColorMix: isMidDissolve ? detailDissolveColorMix : 1
+                };
+            } else if (wasInOverview) {
+                // Toma primero las partículas del disco elegido en Superposición Total para que viajen a la base neutra
+                const selX = [];
+                const selY = [];
+                const selC = [];
+                for (let k = 0; k < activeParticleCount; k++) {
+                    if (pZoneAssign[k] === targetIdx) {
+                        selX.push(px[k]);
+                        selY.push(py[k]);
+                        selC.push(pWaveColor[k]);
+                    }
+                }
+                const useAll = selX.length === 0;
+                transitionOpts = {
+                    prevCount: useAll ? activeParticleCount : selX.length,
+                    prevX: useAll ? new Float32Array(px.subarray(0, activeParticleCount)) : new Float32Array(selX),
+                    prevY: useAll ? new Float32Array(py.subarray(0, activeParticleCount)) : new Float32Array(selY),
+                    prevColor: useAll ? new Uint8Array(pWaveColor.subarray(0, activeParticleCount)) : new Uint8Array(selC),
+                    fromWheelAngle: targetAng,
+                    toWheelAngle: targetAng,
+                    dissolveDuration: 0.50,
+                    holdDuration: 0.14,
+                    initialColorMix: 1
+                };
+            }
+
+            hoveredItem = null;
+            isolatedPerson = null;
+            activeWaveFilter = 'todas';
+            activeRingFilter = 'todos';
+            stageAnimActive = false;
+            morphAnimActive = false;
+            detailLayerAnimActive = false;
+            detailHasDissolve = false;
+
+            currentStage = 'detail';
+            activePlaceKey = placeKey;
+
+            assignParticlesToCurrentContext();
+
+            if (!transitionOpts) {
+                wheelAngle = targetAng;
+                wheelFromAngle = targetAng;
+                wheelTargetAngle = targetAng;
+                startDetailSuperpositionAnimation('detail', {
+                    fromWheelAngle: targetAng,
+                    toWheelAngle: targetAng,
+                    dissolveDuration: 0,
+                    holdDuration: 0.22
+                });
+            } else {
+                startDetailSuperpositionAnimation('detail', transitionOpts);
+            }
+
+            updateUIForStage();
+        }
+
+        function stepPlaceClock(dir) {
+            if (currentStage !== 'detail') return;
+            const currentIdx = PLACE_ORDER.indexOf(activePlaceKey);
+            const baseIdx = currentIdx === -1 ? 0 : currentIdx;
+            const nextIdx = (baseIdx + dir + PLACE_ORDER.length) % PLACE_ORDER.length;
+            enterPlaceDetail(PLACE_ORDER[nextIdx], dir);
+        }
+
+        function positionDetailClockControls() {
+            const isDetail = currentStage === 'detail';
+            const wheelGeom = getDetailWheelGeometry();
+            const isMobile = width < 768;
+            const listAlpha = (isDetail && stageAnimActive && stageAnimMode === 'overviewToDetail')
+                ? stageRevealAlpha
+                : 1;
+
+            PLACE_ORDER.forEach((key, idx) => {
+                const btn = document.getElementById(`wheelLabel-${key}`);
+                if (!btn) return;
+                btn.classList.toggle('hidden', !isDetail || isMobile);
+                if (!isDetail || isMobile) return;
+
+                // Separación angular estrictamente uniforme entre los 4 nombres en todo momento
+                const slotAng = wheelAngle + idx * WHEEL_STEP_ANGLE;
+                const distFromFocus = Math.abs(slotAng);
+                const alpha = Math.max(0.28, 1 - distFromFocus * 0.65) * listAlpha;
+
+                const lx = wheelGeom.hubX + Math.cos(slotAng) * wheelGeom.arcRadius;
+                const ly = wheelGeom.hubY + Math.sin(slotAng) * wheelGeom.arcRadius;
+                const tiltDeg = (slotAng * 180) / Math.PI * 0.72;
+
+                btn.style.left = `${lx}px`;
+                btn.style.top = `${ly}px`;
+                btn.style.opacity = alpha.toFixed(2);
+                btn.style.pointerEvents = alpha > 0.2 ? 'auto' : 'none';
+                btn.style.transform = `translate(0, -50%) rotate(${tiltDeg.toFixed(2)}deg)`;
+                btn.style.transformOrigin = 'left center';
+            });
+        }
+
+        function updateDetailClockUI() {
+            PLACE_ORDER.forEach(key => {
+                const btn = document.getElementById(`wheelLabel-${key}`);
+                if (!btn) return;
+                const isActive = key === activePlaceKey;
+                btn.classList.toggle('is-active', isActive);
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+
+        function toggleAbout(openState) {
+            isAboutOpen = typeof openState === 'boolean' ? openState : !isAboutOpen;
             const overlay = document.getElementById('aboutOverlay');
             const cue = document.getElementById('topNavCue');
             const header = document.getElementById('topHeader');
-
-            if (overlay) {
-                overlay.classList.toggle('is-open', isAboutOpen);
-            }
+            if (!overlay) return;
+            overlay.classList.toggle('is-open', isAboutOpen);
             if (isAboutOpen) {
                 isHeaderPinnedOpen = false;
                 if (cue) cue.classList.add('is-hidden');
                 if (header) header.classList.add('is-receded');
+                applyOrphanPreventionToStaticEditorial();
                 setAboutRefRing(aboutRefRing);
+                requestAnimationFrame(() => {
+                    bindAboutMapInteractions();
+                    renderAboutMaps();
+                });
             } else {
                 if (cue && header && header.classList.contains('is-receded')) {
                     cue.classList.remove('is-hidden');
@@ -4259,28 +5517,6 @@
                 }
             }
 
-            updateUIForStage();
-        }
-
-        function enterPlaceDetail(placeKey) {
-            if (!PLACES_DATA[placeKey]) return;
-            if (isAboutOpen) {
-                toggleAbout(false);
-            }
-
-            hoveredItem = null;
-            isolatedPerson = null;
-            activeWaveFilter = 'todas';
-            activeRingFilter = 'todos';
-            stageAnimActive = false;
-            morphAnimActive = false;
-            detailLayerAnimActive = false;
-
-            currentStage = 'detail';
-            activePlaceKey = placeKey;
-
-            assignParticlesToCurrentContext();
-            startDetailSuperpositionAnimation('detail');
             updateUIForStage();
         }
 
@@ -4385,7 +5621,8 @@
             }
 
             if (currentStage === 'detail') {
-                const plate = getSinglePlateGeometry();
+                const wheelGeom = getDetailWheelGeometry();
+                const plate = wheelGeom.activePlate;
                 const orbitR = plate.radius * 1.045;
                 const filtered = getFilteredPeopleInActivePlace();
                 for (let i = 0; i < filtered.length; i++) {
@@ -4409,6 +5646,21 @@
             pointerY = y;
             pointerActive = true;
 
+            if (isDraggingClockDial && currentStage === 'detail') {
+                const wheelGeom = getDetailWheelGeometry();
+                const curAng = Math.atan2(y - wheelGeom.hubY, x - wheelGeom.hubX);
+                const delta = getShortestAngleDelta(wheelDragStartAng, curAng);
+                if (Math.abs(delta) > 0.015) {
+                    wheelDragMoved = true;
+                }
+                const minAng = -(PLACE_ORDER.length - 1) * WHEEL_STEP_ANGLE - 0.18;
+                const maxAng = 0.18;
+                wheelAngle = Math.max(minAng, Math.min(maxAng, wheelDragStartRot + delta));
+                positionDetailClockControls();
+                canvas.style.cursor = 'grabbing';
+                return;
+            }
+
             const hit = hitTestCanvas(x, y);
             const prevKey = hoveredItem ? `${hoveredItem.type}-${hoveredItem.key || (hoveredItem.person && hoveredItem.person.id)}` : '';
             const nextKey = hit ? `${hit.type}-${hit.key || (hit.person && hit.person.id)}` : '';
@@ -4423,6 +5675,10 @@
 
         function handleCanvasClick(clientX, clientY) {
             if (isAboutOpen) return;
+            if (wheelDragMoved) {
+                wheelDragMoved = false;
+                return;
+            }
             if (isHeaderPinnedOpen) {
                 isHeaderPinnedOpen = false;
                 hideTopHeader();
@@ -4492,8 +5748,10 @@
             overviewZonesAlpha = 1;
             overviewSandAlpha = 1;
             distributeParticlesForCurrentStage(true);
+            positionDetailClockControls();
             if (isAboutOpen) {
                 renderAboutChladniPlates();
+                renderAboutMaps();
             }
         }
 
@@ -4510,6 +5768,10 @@
                     stepOverviewRevealAnimation();
                 } else if (stageAnimMode === 'overviewHideInfo') {
                     stepVisualFromOverviewAnimation();
+                } else if (stageAnimMode === 'detailClock') {
+                    stepDetailClockTransition();
+                } else if (stageAnimMode === 'overviewToDetail') {
+                    stepOverviewToDetailTransition();
                 } else {
                     stepOverviewCenterFadeAnimation();
                 }
@@ -4596,6 +5858,58 @@
 
             window.addEventListener('resize', resizeCanvas);
 
+            canvas.addEventListener('mousedown', e => {
+                if (currentStage !== 'detail' || isAboutOpen) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const wheelGeom = getDetailWheelGeometry();
+                const distFromHub = Math.hypot(x - wheelGeom.hubX, y - wheelGeom.hubY);
+                if (distFromHub >= wheelGeom.arcRadius * 0.85 && distFromHub <= wheelGeom.arcRadius * 1.95 && x >= wheelGeom.hubX && y <= wheelGeom.maxSafeBottom) {
+                    isDraggingClockDial = true;
+                    wheelDragMoved = false;
+                    wheelDragStartAng = Math.atan2(y - wheelGeom.hubY, x - wheelGeom.hubX);
+                    wheelDragStartRot = wheelAngle;
+                }
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isDraggingClockDial) {
+                    isDraggingClockDial = false;
+                    const nearestIdx = Math.max(0, Math.min(PLACE_ORDER.length - 1, Math.round(-wheelAngle / WHEEL_STEP_ANGLE)));
+                    const targetKey = PLACE_ORDER[nearestIdx];
+                    if (targetKey && targetKey !== activePlaceKey) {
+                        enterPlaceDetail(targetKey);
+                    } else {
+                        wheelFromAngle = wheelAngle;
+                        wheelTargetAngle = -nearestIdx * WHEEL_STEP_ANGLE;
+                        wheelAngle = wheelTargetAngle;
+                        positionDetailClockControls();
+                    }
+                }
+            });
+
+            canvas.addEventListener('wheel', e => {
+                if (currentStage !== 'detail' || isAboutOpen) return;
+                e.preventDefault();
+                const minAng = -(PLACE_ORDER.length - 1) * WHEEL_STEP_ANGLE - 0.10;
+                const maxAng = 0.10;
+                wheelAngle = Math.max(minAng, Math.min(maxAng, wheelAngle - e.deltaY * 0.0011));
+                positionDetailClockControls();
+
+                if (wheelSnapTimer) clearTimeout(wheelSnapTimer);
+                wheelSnapTimer = setTimeout(() => {
+                    const nearestIdx = Math.max(0, Math.min(PLACE_ORDER.length - 1, Math.round(-wheelAngle / WHEEL_STEP_ANGLE)));
+                    const targetKey = PLACE_ORDER[nearestIdx];
+                    if (targetKey && targetKey !== activePlaceKey) {
+                        enterPlaceDetail(targetKey);
+                    } else {
+                        wheelAngle = -nearestIdx * WHEEL_STEP_ANGLE;
+                        positionDetailClockControls();
+                    }
+                }, 140);
+            }, { passive: false });
+
             canvas.addEventListener('mousemove', e => {
                 handleCanvasPointerMove(e.clientX, e.clientY);
             });
@@ -4616,6 +5930,40 @@
                 if (e.touches && e.touches.length > 0) {
                     const t = e.touches[0];
                     handleCanvasPointerMove(t.clientX, t.clientY);
+                    if (currentStage === 'detail' && !isAboutOpen) {
+                        const rect = canvas.getBoundingClientRect();
+                        const x = t.clientX - rect.left;
+                        const y = t.clientY - rect.top;
+                        const wheelGeom = getDetailWheelGeometry();
+                        const distFromHub = Math.hypot(x - wheelGeom.hubX, y - wheelGeom.hubY);
+                        if (distFromHub >= wheelGeom.arcRadius * 0.85 && distFromHub <= wheelGeom.arcRadius * 1.95 && x >= wheelGeom.hubX && y <= wheelGeom.maxSafeBottom) {
+                            isDraggingClockDial = true;
+                            wheelDragMoved = false;
+                            wheelDragStartAng = Math.atan2(y - wheelGeom.hubY, x - wheelGeom.hubX);
+                            wheelDragStartRot = wheelAngle;
+                        }
+                    }
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', e => {
+                if (isDraggingClockDial && e.touches && e.touches.length > 0) {
+                    const t = e.touches[0];
+                    handleCanvasPointerMove(t.clientX, t.clientY);
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', () => {
+                if (isDraggingClockDial) {
+                    isDraggingClockDial = false;
+                    const nearestIdx = Math.max(0, Math.min(PLACE_ORDER.length - 1, Math.round(-wheelAngle / WHEEL_STEP_ANGLE)));
+                    const targetKey = PLACE_ORDER[nearestIdx];
+                    if (targetKey && targetKey !== activePlaceKey) {
+                        enterPlaceDetail(targetKey);
+                    } else {
+                        wheelAngle = -nearestIdx * WHEEL_STEP_ANGLE;
+                        positionDetailClockControls();
+                    }
                 }
             }, { passive: true });
 
@@ -4625,6 +5973,12 @@
                         toggleAbout(false);
                     } else if (currentStage !== 'intro') {
                         stepBack();
+                    }
+                } else if (currentStage === 'detail' && !isAboutOpen) {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                        stepPlaceClock(1);
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        stepPlaceClock(-1);
                     }
                 }
             });
